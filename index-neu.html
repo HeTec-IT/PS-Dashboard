@@ -705,6 +705,7 @@
             pausedTs = snapTime();
             paused = pausedTs > 0;
             if (paused) {
+                try { if (window.PSZaehler) PSZaehler.status('pausiert'); } catch (e) {} // Statistik v5: nur Status
                 try {
                     localStorage.setItem(PAUSE_KEY, JSON.stringify({
                         ts: pausedTs, uid: String(window.__PS_USER_UID || '').trim()
@@ -1100,7 +1101,7 @@
          Bei neuer Version: APP_VERSION unten hochsetzen. Fertig.
          ══════════════════════════════════════════════════════════════════════ -->
     <script>
-    window.APP_VERSION = '56.0-beta.8';
+    window.APP_VERSION = '56.0-beta.9';
     // ── v55.20: gemeinsame Helfer (Flacker-Fix / Wiederherstellung) ─────────
     // Frist der automatischen Wiederherstellung: EIN Wert fuer Pruefung UND Anzeige.
     window.__PS_RESTORE_WINDOW_MS = 5 * 60 * 1000;
@@ -1198,6 +1199,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
     <!-- FIX Archivierung: Archiv-Ausgang (eindeutige Archivierungen, Bestätigung aus SharePoint, kein Datenverlust) -->
     <script src="archive-queue.js?v=4"></script>
+    <script src="ps-stats.js?v=5.0.0"></script>
     <!-- pdf-lib: Unterschrift in bestehendes Angebots-PDF stempeln (v51.4 "PDF finalisieren") -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
     <!-- pdf.js: PDF-Vorschau vor der Unterschrift (v51.5) -->
@@ -10023,11 +10025,24 @@ const buildCanvasStatsFromDrawnStrokes = (drawnStrokes, textData = {}, extra = {
     ensure(key);
     if (getTextLen(cfg.getter()) >= cfg.min) stats[key].used = true;
   }
+  // Statistik v5: Bedarfsermittlungs-Felder exakt wie der grüne Punkt auf Seite 1 (≥ 3 Zeichen/Netto-Striche, Anbieter ≥ 2;
+  // radierte Striche zählen nicht mehr). Regel „bestanden ab 8 von 10“ unverändert.
+  try { if (window.PSQualitaet) PSQualitaet.korrigiere(stats, drawnStrokes, textData); } catch (e) {}
   return stats;
 };
+// ═══ Statistik v5: EINHEITLICHE Zählerlogik (o2 = Telekom) ═══
+// Zählung genau einmal beim ersten Wechsel Seite 1 → Seite 2 (PSZaehler.seite2). Alle späteren Schritte aktualisieren
+// denselben Datensatz (gleiche Dokument-ID) – dauerhafte Warteschlange, automatische Wiederholung, keine Doppelzählung.
+window.PSZaehler = window.PSZaehler || (window.PSStatistik ? PSStatistik.createZaehler({ brand: 'o2', getDb: () => getStatsDb(), getShop: () => ({ id: CURRENT_SHOP.id, name: CURRENT_SHOP.name }) }) : null);
+try { if (window.PSZaehler && !window.__psZaehlStart) { window.__psZaehlStart = true; PSZaehler.start(); } } catch (e) {}
 const appendAnalyticsRow = row => {
-  // Nur Firebase – kein localStorage
-  pushRowToFirebase(row);
+  try {
+    if (window.PSZaehler) {
+      const id = PSZaehler.abschluss(row, { quelle: row && row._quelle || 'final' });
+      return Object.assign({}, row, { id });
+    }
+  } catch (e) { console.warn('[Statistik] Zähler:', e && e.message); }
+  pushRowToFirebase(row); // Rückfall: Modul nicht geladen
   return row;
 };
 const downloadTextFile = (filename, text, mime = 'text/plain') => {
@@ -26521,6 +26536,125 @@ const PsStatsMehr = ({ id, auf, zu, children }) => {
     open ? React.Children.toArray(children) : null);
 };
 
+// ═════════════════════════════════════════════════════════════════
+// STATISTIK v5 (30.11.2026): bildschirmfüllende Statistik (ps-stats.js). Die bisherige Ansicht bleibt vollständig
+// erhalten und ist über „Weitere Auswertungen“ erreichbar (Skip-Verwaltung, Exporte, Archiv-Diagnose, Coaching).
+// Die Statistik verändert keine laufende Beratung (reines Overlay, keine Zustandsänderung der App).
+// ═════════════════════════════════════════════════════════════════
+const PS_STATS_V5_STICHTAG = '30.11.2026';
+const psStatsV5Api = () => ({
+  ladeZeilen: async ({ admin, leitung }) => {
+    const fehlerText = () => 'Zentrale Statistik nicht erreichbar (' + String(window.__statsLastErrorCode || 'unbekannt') + '). Angezeigt werden nur Beratungen dieses Tablets, die noch übertragen werden.';
+    if (admin) {
+      const r = await loadRowsFromFirebase(null);
+      return r === null ? { rows: [], fehler: fehlerText() } : { rows: r };
+    }
+    if (leitung) {
+      try {
+        const db = getStatsDb();
+        const snap = await db.collection('analytics').where('shopId', '==', CURRENT_SHOP.id).get();
+        return { rows: (snap.docs || []).map(d => d.data()) };
+      } catch (e) {
+        const own = await loadRowsFromFirebase(window.__PS_PROFILE_NAME || LINK_EMPLOYEE || 'me');
+        return { rows: own || [], umfang: 'Die Standortauswertung ist für Ihr Profil nicht freigegeben – angezeigt werden Ihre eigenen Beratungen.' };
+      }
+    }
+    const r = await loadRowsFromFirebase(window.__PS_PROFILE_NAME || LINK_EMPLOYEE || 'me');
+    return r === null ? { rows: [], fehler: fehlerText() } : { rows: r };
+  },
+  // Archivierungen: Suchindex (Standort/eigene), Status aus Monitor (eigene bzw. Admin), Archiv-Ausgang dieses Tablets
+  // und – für noch unbestätigte Einträge – Bestätigung über den Prüfdienst (SharePoint "exists").
+  ladeArchiv: async ({ umfang, shopId, seit, admin }) => {
+    const uid = String(window.__PS_USER_UID || '').trim();
+    const db = getStatsDb();
+    if (!db || !uid) return { liste: [], fehler: 'Archiv nicht erreichbar (nicht angemeldet).' };
+    const N = x => (window.PSArchivQueue ? PSArchivQueue.normalizeIndexEntry(x) : x);
+    const map = new Map();
+    let fehler = '';
+    const nimm = d => { const x = d.data(); const n = N(x); if (n && n.fileName && n.src === 'app' && (n.ts || 0) >= seit) map.set(psIdxId(n.fileName), n); };
+    try {
+      if (admin) {
+        let q = db.collection(PS_IDX_COLL);
+        if (shopId) q = q.where('shopId', '==', shopId);
+        let snap;
+        try { snap = await q.where('ts', '>=', seit).limit(3000).get(); } catch (e) { snap = await q.limit(5000).get(); }
+        snap.forEach(nimm);
+      } else if (umfang === 'standort') {
+        (await psIdxShopAll(db, String(shopId || CURRENT_SHOP.id))).forEach(nimm);
+      } else {
+        let q = db.collection(PS_IDX_COLL).where('uid', '==', uid), snap;
+        try { snap = await q.where('ts', '>=', seit).limit(2000).get(); } catch (e) { snap = await q.limit(5000).get(); }
+        snap.forEach(nimm);
+      }
+    } catch (e) { fehler = 'Archivliste konnte nicht geladen werden (Verbindung oder Berechtigung).'; }
+    const liste = Array.from(map.values());
+    // Status je Datei
+    const st = new Map();
+    const JS = j => (j.status === 'verified' ? (j.complete === true ? 'archiviert' : 'abgelegt') : j.status === 'failed' ? 'fehlgeschlagen' : j.status === 'discarded' ? 'verworfen' : 'offen');
+    try {
+      if (window.PSArchivQueue) {
+        const keys = await Promise.all(liste.map(e => PSArchivQueue.fileKeyOf(e.fileName).catch(() => '')));
+        liste.forEach((e, i) => { e.fileKey = keys[i]; });
+        let jobs = [];
+        try {
+          let q = db.collection(PS_ARCH_JOBS_COLL);
+          q = admin ? q.where('createdAt', '>=', seit) : q.where('uid', '==', uid);
+          const snap = await q.limit(5000).get();
+          snap.forEach(d => jobs.push(d.data()));
+        } catch (e) {}
+        const byKey = new Map(jobs.filter(j => j && j.fileKey).map(j => [j.fileKey, j]));
+        liste.forEach(e => { const j = e.fileKey && byKey.get(e.fileKey); if (j) st.set(psIdxId(e.fileName), JS(j)); });
+        try {
+          const out = await PSArchivQueue.queue(PS_ARCH_BRAND).listForUser(uid);
+          out.forEach(r => { const id = psIdxId(r.fileName); if (map.has(id)) st.set(id, JS({ status: r.status, complete: r.complete })); });
+        } catch (e) {}
+      }
+      const ok = psArchOkGet();
+      liste.forEach(e => { const id = psIdxId(e.fileName); if (!st.has(id) && ok[id]) st.set(id, 'archiviert'); });
+      const offen = liste.filter(e => !st.has(psIdxId(e.fileName))).sort((a, b) => b.ts - a.ts).slice(0, 60);
+      if (offen.length) {
+        const cfg = (window.__psArchCfgGetter && window.__psArchCfgGetter()) || {};
+        const v = await psArchVerify(cfg, offen.map(e => e.fileName));
+        if (v && v.available) offen.forEach(e => { if (v.found.has(psIdxId(e.fileName))) st.set(psIdxId(e.fileName), 'archiviert'); });
+      }
+    } catch (e) {}
+    return {
+      fehler,
+      liste: liste.filter(e => st.get(psIdxId(e.fileName)) !== 'verworfen').map(e => ({ fileName: e.fileName, fileKey: e.fileKey || '', kunde: e.kunde, ruf: e.ruf, agent: e.agent, shopId: e.shopId, ts: e.ts, typ: e.typ, uid: e.uid, status: st.get(psIdxId(e.fileName)) || 'unbekannt' }))
+    };
+  },
+  oeffnen: async (e, setViewer) => {
+    try {
+      const buf = await psArchGet((window.__psArchCfgGetter && window.__psArchCfgGetter()) || {}, e.fileName);
+      setViewer({ buf, name: e.fileName });
+    } catch (err) {
+      try { window.__psToast && window.__psToast('⚠️ PDF konnte nicht geöffnet werden: ' + psArchErrText(err)); } catch (_) {}
+    }
+  },
+  Viewer: PsArchivPdfViewer
+});
+const PsStatsHost = props => {
+  const [alt, setAlt] = React.useState(false);
+  React.useEffect(() => { if (!props.isOpen) setAlt(false); }, [props.isOpen]);
+  if (!props.isOpen) return null;
+  if (alt || !window.PSStatistikVoll) {
+    return React.createElement(StatsModal, Object.assign({}, props, { onClose: () => { if (alt && window.PSStatistikVoll) setAlt(false); else props.onClose(); } }));
+  }
+  const admin = !props.employeeMode && PS_IS_ADMIN();
+  return React.createElement(window.PSStatistikVoll, {
+    brand: 'o2',
+    isAdmin: admin,
+    isLeitung: !admin && String(window.__PS_PROFILE_ROLE || '') === 'filialleiter',
+    employeeMode: !!props.employeeMode,
+    shopId: CURRENT_SHOP.id,
+    shopName: CURRENT_SHOP.name,
+    shops: Object.keys(SHOPS).map(k => ({ id: SHOPS[k].id || k, name: SHOPS[k].name || k })),
+    api: psStatsV5Api(),
+    stichtag: PS_STATS_V5_STICHTAG,
+    onClose: props.onClose,
+    onWeitere: () => setAlt(true)
+  });
+};
 const StatsModal = ({
   isOpen,
   onClose,
@@ -36763,6 +36897,7 @@ function App() {
       drawnStrokes: JSON.parse(JSON.stringify(drawnStrokes)),
       emailText,
       beratungsId,
+      psZaehl: window.PSZaehler ? PSZaehler.aktiv() : null,
       view,
       customerType,
       providerSelect,
@@ -36910,6 +37045,7 @@ function App() {
     try { archiveSentRef.current = false; archiveInFlightRef.current = false; } catch (_) {}
     try { archivTokenRef.current = {}; } catch (_) {} // FIX Archivierung: neue Beratung → neuer eindeutiger Dateiname
     try { analyticsLoggedRef.current = false; analyticsRowIdRef.current = null; } catch (_) {}
+    try { if (window.PSZaehler) PSZaehler.neueBeratung(); } catch (_) {} // Statistik v5: nicht fertiggestellt = abgebrochen (bleibt gezählt)
     try { sessionIdRef.current = null; } catch (_) {}
     if (!keepOfferLinks) {
       setLoadedOfferId(null);
@@ -36952,6 +37088,7 @@ function App() {
   }, [textData, sessionOfferId, buildOfferObject, triggerToast]);
   const handleSaveOffer = useCallback(async (customName, overwriteId) => {
     setOfferSaving(true);
+    try { if (window.PSZaehler) PSZaehler.status('pausiert'); } catch (_) {} // Statistik v5: gespeichert = pausiert (keine Zählung)
     try {
       const kundenName = textData?.Kundenname || textData?.CustomerName || '';
       const id = overwriteId || sessionOfferId || ('offer_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
@@ -37022,6 +37159,7 @@ function App() {
       if (offer.drawnStrokes) setDrawnStrokes(offer.drawnStrokes);
       if (offer.emailText != null) setEmailText(offer.emailText);
       if (offer.beratungsId != null) setBeratungsId(offer.beratungsId);
+      try { if (window.PSZaehler) PSZaehler.fortsetzen(offer.psZaehl && offer.psZaehl.id || '', offer.psZaehl || {}); } catch (_) {} // Statistik v5
       if (offer.view) setView(offer.view);
       if (offer.customerType != null) setCustomerType(offer.customerType);
       if (offer.providerSelect != null) setProviderSelect(offer.providerSelect);
@@ -37133,7 +37271,8 @@ function App() {
       displayLanguage, translatedText, staticTranslations, showSecondYear,
       gutschriftBetrag, gutschriftManuell, gutschriftRateManuell,
       showSavingsBlock, dismissSavingsHint, showCostSection,
-      sitLayoutMode, offerLayoutMode, view
+      sitLayoutMode, offerLayoutMode, view,
+      psZaehl: window.PSZaehler ? PSZaehler.aktiv() : null
     };
     const key = getAutosaveKey();
     try {
@@ -37277,6 +37416,7 @@ function App() {
       if (snap.speedRecommendation !== undefined) setSpeedRecommendation(snap.speedRecommendation);
       if (snap.emailText !== undefined) setEmailText(snap.emailText);
       if (snap.beratungsId !== undefined) setBeratungsId(snap.beratungsId);
+      try { if (window.PSZaehler) PSZaehler.fortsetzen(snap.psZaehl && snap.psZaehl.id || '', snap.psZaehl || {}); } catch (_) {} // Statistik v5
       if (snap.skipReason !== undefined) setSkipReason(snap.skipReason);
       if (snap.customerSignature !== undefined) setCustomerSignature(snap.customerSignature);
       if (snap.canvasHtml) {
@@ -37403,13 +37543,22 @@ function App() {
   // (Zum Angebot ODER Ueberspringen). App oeffnen, Archiv, Statistik, Portierungsformular
   // und andere Hilfsmittel starten KEINE Beratung. Idempotent: pro Beratung nur einmal;
   // erst resetCustomerState (echter Neustart) setzt sessionIdRef zurueck.
-  function startBeratungSession() {
+  function startBeratungSession(skipOverride) {
+    // Statistik v5: zentrale, idempotente Zählung beim Wechsel Seite 1 → Seite 2 (Zum Angebot oder Überspringen).
+    // Ersetzt die frühere lokale 2-Stunden-Sitzung (verzögerte "Abgebrochen"-Zeilen). App öffnen, Seite 3, PDF,
+    // Archivieren, Pausieren, Fortsetzen und Neuladen zählen nicht.
     try {
-      if (sessionIdRef.current || !window.psStartSession) return;
-      var agent = window.__PS_PROFILE_NAME || window.__LINK_EMPLOYEE || 'Unbekannt';
-      var uid = window.__PS_USER_UID || '';
-      sessionIdRef.current = window.psStartSession(agent, '', uid);
-    } catch (e) {}
+      if (!window.PSZaehler) return;
+      const _sr = typeof skipOverride === 'string' ? skipOverride : skipReason;
+      PSZaehler.seite2({
+        result: computeResultFromActivity(drawnStrokes, textData, false),
+        canvasStats: buildCanvasStatsFromDrawnStrokes(drawnStrokes, textData, { skipReason: _sr, offerData }),
+        beratungsId: beratungsId || '',
+        exempt: PS_IS_ADMIN() || isExemptEmployee,
+        skipReasonText: typeof _sr === 'string' && _sr.trim() && _sr !== 'Übersprungen (Admin)' ? _sr.trim().slice(0, 200) : '',
+        user: textData && textData.AgentName || ''
+      });
+    } catch (e) { console.warn('[Statistik] Seite-2-Zählung:', e && e.message); }
   }
 
   // === Inhalterkennung Offer-Canvas (Status nur bei Inhalt erforderlich) ===
@@ -38837,7 +38986,7 @@ function App() {
     }
     setSkipReason(reasonData);
     setShowSkipReasonModal(false);
-    startBeratungSession();
+    startBeratungSession(reasonData);
     setView('offer');
     setViewOfferCounter(c => c + 1);
     if (isHandyFinanzierung) {
@@ -45425,6 +45574,7 @@ input::placeholder,textarea::placeholder{color:transparent!important;opacity:0!i
     restoreIndex: rec => psArchRestoreIndex(rec), // v4: Reparatur aus der zentralen Sicherung (nicht vom Ursprungs-Tablet abhängig)
     syncJob: summary => psArchSyncJob(summary), // v3: zentraler Archivierungsmonitor (ohne Kundendaten)
     onEvent: ev => {
+      try { if (window.PSZaehler && ev && ev.rec) PSZaehler.archivEreignis(ev.rec.archiveId, ev.type); } catch (e) {} // Statistik v5
       try {
         const r = ev.rec || {};
         const was = (r.type === 'abschluss' ? 'Abschluss ' : 'Angebot ') + (r.kunde || r.ruf || '');
@@ -45508,6 +45658,7 @@ input::placeholder,textarea::placeholder{color:transparent!important;opacity:0!i
       try { triggerToast('⛔ Archivierung NICHT gestartet: Gerätespeicher nicht verfügbar (voll oder gesperrt). Ohne lokale Sicherung wird nichts gesendet. Vorgang bleibt geöffnet – bitte App neu laden und erneut archivieren; bleibt es so, Administrator informieren.'); } catch (_) {}
       return { ok: false, status: 'failed', storageError: true, error: new Error('Gerätespeicher nicht verfügbar – Archivierung nicht gestartet') };
     }
+    try { if (window.PSZaehler && rec && rec.archiveId && !rec.duplicate) PSZaehler.linkArchiv(rec.archiveId, rec.fileKey || ''); } catch (e) {} // Statistik v5
     if (rec.duplicate) {
       if (rec.status === 'handed' || rec.status === 'verified' || rec.status === 'sending') {
         return { ok: true, handedToFlow: rec.status !== 'sending', archiveId: rec.archiveId, status: rec.status === 'verified' ? 'verified' : 'handed', duplicatePrevented: true };
@@ -46456,6 +46607,7 @@ input::placeholder,textarea::placeholder{color:transparent!important;opacity:0!i
         shopId: CURRENT_SHOP.id,
         beratungsId: beratungsId || '',
         result: computedResult,
+        _quelle: 'pdf', // Statistik v5
         dslProvider: _dslProvider,
         // v58: aktueller DSL-Anbieter des Kunden
         dslBedarf: _dslBedarf ? 'ja' : 'nein',
@@ -47316,7 +47468,7 @@ input::placeholder,textarea::placeholder{color:transparent!important;opacity:0!i
     }
   }), /*#__PURE__*/React.createElement(AdminSafeBoundary, {
     onClose: () => setShowStats(false)
-  }, /*#__PURE__*/React.createElement(StatsModal, {
+  }, /*#__PURE__*/React.createElement(PsStatsHost, {
     isOpen: showStats,
     onClose: () => setShowStats(false),
     onOpenAdmin: () => {
@@ -47327,7 +47479,7 @@ input::placeholder,textarea::placeholder{color:transparent!important;opacity:0!i
     }
   })), /*#__PURE__*/React.createElement(AdminSafeBoundary, {
     onClose: () => setShowMyStats(false)
-  }, /*#__PURE__*/React.createElement(StatsModal, {
+  }, /*#__PURE__*/React.createElement(PsStatsHost, {
     isOpen: showMyStats,
     onClose: () => setShowMyStats(false),
     employeeMode: true,
@@ -56347,6 +56499,7 @@ function __PS_startAuthGate(startAppFn) {
       window.__PS_IS_ADMIN = _isAdmin;
       window.__PS_USER_UID = (window.__betaAuth && window.__betaAuth.currentUser && window.__betaAuth.currentUser.uid) || '';
       window.__PS_PROFILE_NAME = (profile && profile.name) || '';
+      window.__PS_PROFILE_ROLE = (profile && profile.role) || '';
       localStorage.setItem('ps_link_agent', (profile && profile.name) || '');
     } catch (e) {}
     // CURRENT_SHOP_ID wird oben im Skript als const berechnet, BEVOR das

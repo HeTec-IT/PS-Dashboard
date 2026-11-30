@@ -431,9 +431,10 @@ test(`Archivierung V4 E2E – ${BRAND} ${FILE}`, { timeout: 900000 }, async t =>
       const keys = await caches.keys();
       const own = keys.find(k => /^pencil-(o2|tcr)-v\d+$/.test(k) && !/-v1$/.test(k));
       const c = await caches.open(own);
-      return { keys, mod: !!(await c.match('archive-queue.js?v=4')) };
+      return { keys, mod: !!(await c.match('archive-queue.js?v=4')), stats: !!(await c.match('ps-stats.js?v=5.0.0')) };
     });
     assert.ok(r.mod, 'archive-queue.js?v=4 vorab im Cache: ' + r.keys);
+    assert.ok(r.stats, 'ps-stats.js (Statistik v5) vorab im Cache: ' + r.keys);
     assert.ok(!r.keys.includes(BRAND === 'telekom' ? 'pencil-tcr-v1' : 'pencil-o2-v1'), 'alter eigener Cache entfernt: ' + r.keys);
     await T6.ctx.close();
   });
