@@ -77,7 +77,7 @@ def ftps_try(name):
     if not (FTP_USER and FTP_PASS): return {"name": name, "ergebnis": "keine Zugangsdaten"}
     cmd = ("set ftp:ssl-force true; set ftp:ssl-protect-data true; set ftp:ssl-protect-list true; set ssl:verify-certificate true; "
            "set ssl:check-hostname true; set ftp:passive-mode true; set net:max-retries 1; set net:timeout 20; set cmd:fail-exit true; "
-           "cls -1 --sort=name /; bye")
+           "cls -1 -F --sort=name /; set cmd:fail-exit false; echo ---public_html---; cls -1 -F --sort=name /public_html/ ; bye")
     try:
         p = subprocess.run(["lftp", "-u", f"{FTP_USER},{FTP_PASS}", "-e", cmd, f"ftp://{name}:{int(first('FTP_PORT') or 21)}"], capture_output=True, timeout=60)
         out = p.stdout.decode(errors="ignore"); err = p.stderr.decode(errors="ignore")
@@ -106,7 +106,7 @@ def banner(p, send=None):
 for p in (21, 22, 25, 587):
     b = banner(p)
     R.setdefault("banner", {})[str(p)] = b[:160]
-    extra += re.findall(r"[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.secureserver\.net", b)
+    extra += re.findall(r"[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.secureserver\.net", re.sub(r"(^|\n)\d{3}[- ]", r"\1", b))
 wild = [x[2:] for x in R["tls_ftp"].get("san", []) if x.startswith("*.")]
 R["kandidaten"] = []
 for x in dict.fromkeys(extra):
@@ -117,7 +117,7 @@ tried = []
 for n in [c["name"] for c in R["kandidaten"] if c["passt_zum_zertifikat"]] + [FTP_HOST] + R["tls_ftp"].get("san", []):
     if not n or n.startswith("*.") or n in tried: continue
     ips = resolve(n)
-    if n != FTP_HOST and (not isinstance(ips, list) or "92.205.174.201" not in ips and (not isinstance(resolve(target), list) or not set(ips) & set(resolve(target)))):
+    if n != FTP_HOST and (not isinstance(ips, list) or "92.205.174.201" not in ips):
         R["ftps"].append({"name": n, "ergebnis": "übersprungen (zeigt nicht auf denselben Server)", "ips": ips}); continue
     tried.append(n)
     r = ftps_try(n); R["ftps"].append(r)
