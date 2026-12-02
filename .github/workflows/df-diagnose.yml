@@ -1,0 +1,44 @@
+# Nur lesende Verbindungsdiagnose DomainFactory. Läuft ausschließlich auf dem Branch ops/domainfactory-diagnose.
+# Ergebnis wird verschlüsselt (nur der Empfänger kann es lesen) – das öffentliche Protokoll enthält keine Details.
+name: DomainFactory-Diagnose
+on:
+  push:
+    branches: ['ops/domainfactory-diagnose']
+    paths: ['ops/**', '.github/workflows/df-diagnose.yml']
+permissions:
+  contents: write
+concurrency: { group: df-diagnose, cancel-in-progress: false }
+jobs:
+  diagnose:
+    if: github.repository == 'HeTec-IT/PS-Dashboard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Werkzeuge
+        run: sudo apt-get install -y -q lftp >/dev/null 2>&1
+      - name: Diagnose (Ausgabe nur verschlüsselt)
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_PORT: ${{ secrets.FTP_PORT }}
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_PORT: ${{ secrets.DB_PORT }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        run: python3 ops/df-diagnose.py > /dev/null 2>&1; echo fertig
+      - name: Verschlüsseln und ablegen
+        run: |
+          test -f ergebnis.json || echo '{"fehler":"Diagnose ohne Ergebnis"}' > ergebnis.json
+          mkdir -p ops/ergebnisse
+          openssl cms -encrypt -aes256 -recip ops/ergebnis-empfaenger.pem -in ergebnis.json -outform PEM -out "ops/ergebnisse/diagnose-${GITHUB_RUN_ID}.cms"
+          shred -u ergebnis.json
+          git config user.name "hetec-diagnose"; git config user.email "actions@users.noreply.github.com"
+          git add ops/ergebnisse && git commit -q -m "Diagnose-Ergebnis (verschlüsselt) ${GITHUB_RUN_ID}" && git push -q
