@@ -1,16 +1,23 @@
 #!/bin/bash
-# Schonende Prüfung (eine FTPS-Sitzung je Schritt, TLS + Zertifikat + Hostname geprüft):
-# Ist das FTP-Wurzelverzeichnis das Webverzeichnis von ps.hetec-gmbh.de? Marker hochladen → per HTTPS abrufen → löschen.
+# Webverzeichnis suchen: Verzeichnisbaum (2 Ebenen) lesen, Marker in jedes Verzeichnis, HTTPS-Abruf, alle Marker löschen.
 set -u
 H="sxb1plzcpnl508182.prod.sxb1.secureserver.net"
-M="hetec-marker-$(openssl rand -hex 8).txt"; echo "hetec" > "/tmp/$M"
 F() { lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ftp:ssl-protect-list true; set ssl:verify-certificate true; set ssl:check-hostname true; set ftp:passive-mode true; set net:max-retries 1; set net:timeout 25; set cmd:fail-exit false; $1; bye" "ftp://$H:21" 2>&1 | sed -e "s/$FTP_PASSWORD/***/g" -e 's/ftp:\/\/[^@]*@/ftp:\/\/***@/g'; }
-A=$(F "put -O / /tmp/$M; cls -1 -F -a /; echo ===; cls -1 -F -a /_hetec/; echo ===; cls -1 -F -a /_hetec/config/")
-H1=$(curl -s -o /dev/null -w '%{http_code}' "https://ps.hetec-gmbh.de/$M"); H2=$(curl -s -o /dev/null -w '%{http_code}' "https://hetec-gmbh.de/$M"); H3=$(curl -s -o /dev/null -w '%{http_code}' "https://www.hetec-gmbh.de/$M")
-H4=$(curl -s "https://ps.hetec-gmbh.de/" | head -c 300 | tr -d '\n')
-B=$(F "rm -f /$M; rm -f /_hetec/config/config-o2-test.php; cls -1 -a /_hetec/config/")
-python3 - "$A" "$H1 $H2 $H3" "$H4" "$B" <<'PY' > ergebnis.json
+T=$(F "find -d 3 /" | grep -v '^/_hetec/\(src\|bin\|sql\)/' | head -120)
+DIRS=$(echo "$T" | grep '/$' | grep -v '^/_hetec' | head -25)
+M="hetec-marker-$(openssl rand -hex 8).txt"; echo hetec > "/tmp/$M"
+F "$(for d in $DIRS; do printf 'put -O %s /tmp/%s; ' "$d" "$M"; done)" > /dev/null
+HIT=""; for d in $DIRS; do :; done
+C1=$(curl -s -o /dev/null -w '%{http_code}' "https://ps.hetec-gmbh.de/$M")
+C2=$(curl -s -o /dev/null -w '%{http_code}' "https://ps.hetec-gmbh.de/o2-test/$M")
+C3=$(curl -s -o /dev/null -w '%{http_code}' "https://ps.hetec-gmbh.de/public/$M")
+if [ "$C1" = 200 ]; then for d in $DIRS; do F "rm -f $d$M" > /dev/null; [ "$(curl -s -o /dev/null -w '%{http_code}' "https://ps.hetec-gmbh.de/$M")" != 200 ] && { HIT="$d"; break; }; done; fi
+F "$(for d in $DIRS; do printf 'rm -f %s%s; ' "$d" "$M"; done)" > /dev/null
+R1=$(curl -s -D - -o /tmp/root.html "https://ps.hetec-gmbh.de/" | head -12 | tr -d '\r'); B1=$(head -c 400 /tmp/root.html | tr -d '\n')
+R2=$(curl -s -o /dev/null -w '%{http_code}' "https://ps.hetec-gmbh.de/o2-test/")
+python3 - "$T" "$C1 $C2 $C3" "$HIT" "$R1" "$B1" "$R2" <<'PY' > ergebnis.json
 import json, sys
-print(json.dumps({"liste": sys.argv[1], "marker_http_ps_haupt_www": sys.argv[2], "startseite_ps": sys.argv[3], "aufraeumen": sys.argv[4]}, ensure_ascii=False))
+a = sys.argv
+print(json.dumps({"baum": a[1], "marker_root_o2test_public": a[2], "treffer_verzeichnis": a[3], "root_header": a[4], "root_body": a[5], "o2test_status": a[6]}, ensure_ascii=False))
 PY
 echo fertig
