@@ -29,6 +29,10 @@ jobs:
       DB_APP_PASSWORD: ${{ secrets.DB_APP_PASSWORD }}
       O2TEST_PASSWORD: ${{ secrets.O2TEST_PASSWORD }}
       FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      PA_ARCHIV_UPLOAD_URL: ${{ secrets.PA_ARCHIV_UPLOAD_URL }}
+      PA_ARCHIV_API_URL: ${{ secrets.PA_ARCHIV_API_URL }}
+      PA_FOLGETERMIN_URL: ${{ secrets.PA_FOLGETERMIN_URL }}
+      PA_FOLGETERMIN12_URL: ${{ secrets.PA_FOLGETERMIN12_URL }}
     steps:
       - uses: actions/checkout@v4
       - name: Schlüssel bzw. Paket
