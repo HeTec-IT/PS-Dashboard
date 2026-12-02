@@ -1,0 +1,84 @@
+# Automatische Veröffentlichung auf DomainFactory (ps.hetec-gmbh.de) – Programm- UND Preisupdates.
+#  • Programmupdate: jeder Push auf main → Testversion /o2-test/ neu bauen + vollständige Funktionstests auf dem Server.
+#  • Preisupdate: nach jedem erfolgreichen Preis-Bot → neu bauen und veröffentlichen (ohne Funktionstests).
+#  • Produktiv (/o2/, /api/, /admin/): NUR wenn im verschlüsselten Paket eine Freigabe liegt (nach ausdrücklicher Freigabe),
+#    und bei Programmupdates nur, wenn die Funktionstests der Testversion bestanden sind. Bei Fehlern automatischer Rücksprung.
+# Programm und Ablauf liegen verschlüsselt im Branch ops/o2-test (kein Klartext im öffentlichen Repository); Bericht verschlüsselt.
+name: DomainFactory
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'index-neu.html', '*.js', '*.json', 'manifest.webmanifest', 'icon-*.png', 'smart-scan/**', 'ocr/**', 'vendor/**']
+  workflow_run:
+    workflows: ['Netflix-Preise aktualisieren', 'Disney+-Preise aktualisieren', 'Kabel-TV-Preis aktualisieren', 'TV-Preise aktualisieren', 'Telekom-TV-Preise aktualisieren', 'Vodafone-TV-Preise aktualisieren', 'Pixel-Geräte aktualisieren']
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: o2-test, cancel-in-progress: false }
+jobs:
+  veroeffentlichen:
+    if: github.repository == 'HeTec-IT/PS-Dashboard' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      DB_HOST: ${{ secrets.DB_HOST }}
+      DB_PORT: ${{ secrets.DB_PORT }}
+      DB_NAME: ${{ secrets.DB_NAME }}
+      DB_USER: ${{ secrets.DB_USER }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      DB_APP_USER: ${{ secrets.DB_APP_USER }}
+      DB_APP_PASSWORD: ${{ secrets.DB_APP_PASSWORD }}
+      ENTRA_TENANT_ID: ${{ secrets.ENTRA_TENANT_ID }}
+      ENTRA_CLIENT_ID: ${{ secrets.ENTRA_CLIENT_ID }}
+      ENTRA_CLIENT_SECRET: ${{ secrets.ENTRA_CLIENT_SECRET }}
+      O2TEST_PASSWORD: ${{ secrets.O2TEST_PASSWORD }}
+      PA_ARCHIV_UPLOAD_URL: ${{ secrets.PA_ARCHIV_UPLOAD_URL }}
+      PA_ARCHIV_API_URL: ${{ secrets.PA_ARCHIV_API_URL }}
+      PA_FOLGETERMIN_URL: ${{ secrets.PA_FOLGETERMIN_URL }}
+      PA_FOLGETERMIN12_URL: ${{ secrets.PA_FOLGETERMIN12_URL }}
+      RUN_E2E: ${{ github.event_name == 'workflow_run' && '0' || '1' }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: ops/o2-test, path: ops }
+      - name: Paket entschlüsseln
+        id: k
+        working-directory: ops
+        run: |
+          [ -f ops/o2-test/paket.enc ] || { echo "paket=0" >> "$GITHUB_OUTPUT"; exit 0; }
+          export KDF="${FTP_PASSWORD}|${DB_PASSWORD}|hetec-paket-v1"; umask 077
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 -pass env:KDF -in ops/o2-test/runner-priv.enc -out /tmp/priv.pem
+          openssl pkeyutl -decrypt -inkey /tmp/priv.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in ops/o2-test/paket.key.enc -out /tmp/k.bin
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -md sha256 -pass file:/tmp/k.bin -in ops/o2-test/paket.enc | tar -xz -C /tmp && mv /tmp/paket /tmp/b
+          shred -u /tmp/priv.pem /tmp/k.bin
+          echo "paket=1" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.k.outputs.paket == '1'
+        with: { ref: main, path: app }
+      - uses: actions/checkout@v4
+        if: steps.k.outputs.paket == '1'
+        with: { repository: HeTec-IT/Pencil-Selling-Administration, path: admin }
+      - uses: actions/setup-node@v4
+        if: steps.k.outputs.paket == '1'
+        with: { node-version: 22 }
+      - name: Werkzeuge
+        if: steps.k.outputs.paket == '1'
+        run: |
+          sudo apt-get install -y -q lftp >/dev/null 2>&1
+          cd app && npm i --no-save --no-audit --no-fund playwright@1.63.0 react@18.3.1 react-dom@18.3.1 html2pdf.js@0.10.1 pdf-lib@1.17.1 pdfjs-dist@2.16.105 >/dev/null 2>&1
+      - name: Veröffentlichen und testen (Ausgabe nur verschlüsselt)
+        if: steps.k.outputs.paket == '1'
+        run: BUNDLE=/tmp/b APPSRC="$GITHUB_WORKSPACE/app" ADMINSRC="$GITHUB_WORKSPACE/admin" REPORT=/tmp/bericht.json bash /tmp/b/platform/deploy/o2-test-deploy.sh > /dev/null 2>&1 || true
+      - name: Bericht verschlüsseln
+        if: always() && steps.k.outputs.paket == '1'
+        working-directory: ops
+        run: |
+          test -f /tmp/bericht.json || echo '[{"schritt":"bericht","ergebnis":"fehlt"}]' > /tmp/bericht.json
+          mkdir -p ops/o2-test/berichte
+          openssl cms -encrypt -aes256 -recip ops/ergebnis-empfaenger.pem -in /tmp/bericht.json -outform PEM -out "ops/o2-test/berichte/lauf-${GITHUB_RUN_ID}.cms"
+          shred -u /tmp/bericht.json; rm -rf /tmp/b
+          git config user.name "hetec-veroeffentlichung"; git config user.email "actions@users.noreply.github.com"
+          git add ops/o2-test/berichte && git commit -q -m "DomainFactory: Bericht (verschlüsselt) ${GITHUB_RUN_ID}" && git pull -q --rebase && git push -q
