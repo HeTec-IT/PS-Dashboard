@@ -1,12 +1,14 @@
 #!/bin/bash
-# Prüft nur, ob die FTP-Secrets seit 14:00 geändert wurden (Vergleich von Prüfsummen, keine Ausgabe der Werte)
+# Neuer FTP-Server aus Secret: Name, IP, Zertifikat, FTPS-Anmeldung mit voller Prüfung, Verzeichnisbaum (2 Ebenen)
 set -u
-U=$(printf %s "$FTP_USERNAME" | sha256sum | cut -c1-64)
-S=$(printf %s "$FTP_SERVER" | sed -E 's#^(ftps?|sftp)://##; s#/.*##')
-python3 - "$U" "501fcf1d73f94201ded8de14f4d9877f951812be279c266d114c554eb00ac2f0" "$S" <<'PY' > ergebnis.json
-import json, sys, re
-u, known, s = sys.argv[1:4]
-form = "IP 92.205.174.201" if s == "92.205.174.201" else ("IP" if re.match(r"^\d+(\.\d+){3}$", s) else ("Hostname " + s if s.endswith("secureserver.net") or s.endswith("hetec-gmbh.de") else "anderer Hostname"))
-print(json.dumps({"ftp_benutzer_unveraendert": u == known, "ftp_server_form": form}, ensure_ascii=False))
+S=$(printf %s "$FTP_SERVER" | sed -E 's#^(ftps?|sftp)://##; s#/.*##'); HOSTN=${S%%:*}; PORT=${S##*:}; [ "$PORT" = "$S" ] && PORT=21
+IP=$(getent ahostsv4 "$HOSTN" | awk 'NR==1{print $1}')
+CERT=$(echo | timeout 20 openssl s_client -starttls ftp -connect "$HOSTN:$PORT" -servername "$HOSTN" 2>&1 | grep -E 'subject=|issuer=|Verify return code' | head -4)
+SAN=$(echo | timeout 20 openssl s_client -starttls ftp -connect "$HOSTN:$PORT" -servername "$HOSTN" 2>/dev/null | openssl x509 -noout -ext subjectAltName 2>/dev/null | tail -1)
+L=$(lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ftp:ssl-protect-list true; set ssl:verify-certificate true; set ssl:check-hostname true; set ftp:passive-mode true; set net:max-retries 1; set net:timeout 25; set cmd:fail-exit false; find -d 2 /; bye" "ftp://$HOSTN:$PORT" 2>&1 | sed -e "s/$FTP_PASSWORD/***/g" -e 's/ftp:\/\/[^@]*@/ftp:\/\/***@/g' | grep -v '^/_hetec/\(src\|bin\|sql\)/' | head -80)
+python3 - "$HOSTN" "$PORT" "$IP" "$CERT" "$SAN" "$L" <<'PY' > ergebnis.json
+import json, sys
+k = ["host", "port", "ip", "zertifikat", "san", "ftps_baum"]
+print(json.dumps(dict(zip(k, sys.argv[1:])), ensure_ascii=False))
 PY
 echo fertig
