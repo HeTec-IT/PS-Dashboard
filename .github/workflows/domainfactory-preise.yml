@@ -28,7 +28,7 @@ jobs:
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           ZIELE: ${{ vars.DF_ZIELE || 'o2-test' }}
-          WEB: ${{ vars.DF_WEBDIR || '/public' }}
+          WEB: ${{ vars.DF_WEBDIR || '' }}   # Webverzeichnis = FTP-Wurzel (geprüft 02.12.2026)
           HOST: ${{ vars.DF_FTPS_HOST || 'sxb1plzcpnl508182.prod.sxb1.secureserver.net' }}
         run: |
           sudo apt-get install -y -q lftp > /dev/null 2>&1
