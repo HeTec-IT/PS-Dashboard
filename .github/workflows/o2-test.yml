@@ -22,6 +22,9 @@ jobs:
       DB_NAME: ${{ secrets.DB_NAME }}
       DB_USER: ${{ secrets.DB_USER }}
       DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      ENTRA_TENANT_ID: ${{ secrets.ENTRA_TENANT_ID }}
+      ENTRA_CLIENT_ID: ${{ secrets.ENTRA_CLIENT_ID }}
+      ENTRA_CLIENT_SECRET: ${{ secrets.ENTRA_CLIENT_SECRET }}
     steps:
       - uses: actions/checkout@v4
       - name: Schlüssel bzw. Paket
@@ -57,7 +60,7 @@ jobs:
           cd app && npm i --no-save --no-audit --no-fund playwright@1.63.0 react@18.3.1 react-dom@18.3.1 html2pdf.js@0.10.1 pdf-lib@1.17.1 pdfjs-dist@2.16.105 >/dev/null 2>&1
       - name: Veröffentlichen und testen (Ausgabe nur verschlüsselt)
         if: steps.k.outputs.paket == '1'
-        run: BUNDLE=/tmp/b APPSRC="$GITHUB_WORKSPACE/app" REPORT=/tmp/bericht.json bash /tmp/b/platform/deploy/o2-test-deploy.sh > /dev/null 2>&1; echo fertig
+        run: BUNDLE=/tmp/b APPSRC="$GITHUB_WORKSPACE/app" REPORT=/tmp/bericht.json bash /tmp/b/platform/deploy/o2-test-deploy.sh > /dev/null 2>&1 || true
       - name: Bericht verschlüsseln
         if: always() && steps.k.outputs.paket == '1'
         run: |
