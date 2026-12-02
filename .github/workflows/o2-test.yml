@@ -54,6 +54,9 @@ jobs:
       - uses: actions/checkout@v4
         if: steps.k.outputs.paket == '1'
         with: { ref: main, path: app }
+      - uses: actions/checkout@v4
+        if: steps.k.outputs.paket == '1'
+        with: { repository: HeTec-IT/Pencil-Selling-Administration, path: admin }
       - uses: actions/setup-node@v4
         if: steps.k.outputs.paket == '1'
         with: { node-version: 22 }
@@ -64,7 +67,7 @@ jobs:
           cd app && npm i --no-save --no-audit --no-fund playwright@1.63.0 react@18.3.1 react-dom@18.3.1 html2pdf.js@0.10.1 pdf-lib@1.17.1 pdfjs-dist@2.16.105 >/dev/null 2>&1
       - name: Veröffentlichen und testen (Ausgabe nur verschlüsselt)
         if: steps.k.outputs.paket == '1'
-        run: BUNDLE=/tmp/b APPSRC="$GITHUB_WORKSPACE/app" REPORT=/tmp/bericht.json bash /tmp/b/platform/deploy/o2-test-deploy.sh > /dev/null 2>&1 || true
+        run: BUNDLE=/tmp/b APPSRC="$GITHUB_WORKSPACE/app" ADMINSRC="$GITHUB_WORKSPACE/admin" REPORT=/tmp/bericht.json bash /tmp/b/platform/deploy/o2-test-deploy.sh > /dev/null 2>&1 || true
       - name: Bericht verschlüsseln
         if: always() && steps.k.outputs.paket == '1'
         run: |
