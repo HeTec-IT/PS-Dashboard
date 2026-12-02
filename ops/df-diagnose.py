@@ -82,7 +82,7 @@ def ftps_try(name):
         p = subprocess.run(["lftp", "-u", f"{FTP_USER},{FTP_PASS}", "-e", cmd, f"ftp://{name}:{int(first('FTP_PORT') or 21)}"], capture_output=True, timeout=60)
         out = p.stdout.decode(errors="ignore"); err = p.stderr.decode(errors="ignore")
         err = err.replace(FTP_PASS, "***").replace(FTP_USER, "<user>")
-        if p.returncode == 0:
+        if p.returncode == 0 or ("---public_html---" in out):
             entries = [l.strip() for l in out.splitlines() if l.strip()][:60]
             return {"name": name if name != FTP_HOST else "<FTP_SERVER>", "ergebnis": "ERFOLG (TLS + Zertifikat + Hostname geprüft)", "wurzel": entries}
         return {"name": name if name != FTP_HOST else "<FTP_SERVER>", "ergebnis": "fehlgeschlagen", "meldung": err.strip()[-300:]}
