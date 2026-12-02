@@ -1,8 +1,8 @@
 {
   "quelle": "https://www.o2online.de/e-shop/google?ohne-tarif=ja&zielgruppe=privatkunden",
-  "geprueft": "01.12.2026",
-  "stand": "01.12.2026 01:00",
-  "geaendertAm": "24.11.2026",
+  "geprueft": "02.12.2026",
+  "stand": "02.12.2026 09:46",
+  "geaendertAm": "02.12.2026",
   "geraete": [
     {
       "gen": 11,
@@ -15,7 +15,7 @@
       "rate": 27.5,
       "anzahlung": 1,
       "url": "https://www.o2online.de/e-shop/google/google-pixel-11-256gb-frost-details?ohne-tarif=ja&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung",
-      "bild": "https://static2.o9.de/resource/blob/2320596/03c242ae485c4b967059aa84d331e673/png/article-item-frost-imagemed-mit-yt-stoerer-picture-data.webp",
+      "bild": "https://static2.o9.de/resource/blob/2320596/846fd960e877033173999f13dce979f4/png/article-item-frost-imagemed-mit-yt-stoerer-picture-data.webp",
       "rate24": 41,
       "anzahlung24": 7
     },
@@ -45,7 +45,7 @@
       "rate": 39,
       "anzahlung": 1,
       "url": "https://www.o2online.de/e-shop/google/google-pixel-11-pro-xl-256gb-canyon-details?ohne-tarif=ja&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung",
-      "bild": "https://static2.o9.de/resource/blob/2311666/79b79560ea77d6ab3e4afd0c564fc62a/png/article-item-canyon-imagemed-picture-data.webp",
+      "bild": "https://static2.o9.de/resource/blob/2311666/f8d66fbb35911affc2bf8c2e2a461a9b/png/article-item-canyon-imagemed-picture-data.webp",
       "rate24": 58.5,
       "anzahlung24": 1
     },
@@ -86,13 +86,13 @@
       "speicher": "128 GB",
       "speicherGb": 128,
       "name": "Google Pixel 10a",
-      "preis": 523,
-      "rate": 14.5,
+      "preis": 541,
+      "rate": 15,
       "anzahlung": 1,
       "url": "https://www.o2online.de/e-shop/google/google-pixel-10a-128gb-obsidian-details?ohne-tarif=ja&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung",
       "bild": "https://static2.o9.de/resource/blob/2188102/ecaeec87805c503a6a1fc960a63ca3ad/png/article-item-4510-320257-00-imagemed-picture-data.webp",
-      "rate24": 21.5,
-      "anzahlung24": 7
+      "rate24": 22.5,
+      "anzahlung24": 1
     },
     {
       "gen": 10,
