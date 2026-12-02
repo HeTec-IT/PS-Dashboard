@@ -1,0 +1,37 @@
+# Automatische Preis-/Produktaktualisierung auf DomainFactory (zusätzlich zu GitHub Pages, ändert dort nichts).
+# Läuft nach jedem erfolgreichen Preis-Bot (GITHUB_TOKEN-Commits lösen kein push aus → workflow_run).
+# Überträgt NUR die öffentlichen Preisdateien per FTPS (TLS erzwungen, Zertifikat + Hostname geprüft).
+# Ziele über Repository-Variable DF_ZIELE (Standard: o2-test). Live (o2) erst nach Freigabe: DF_ZIELE = "o2-test o2".
+name: DomainFactory-Preise
+on:
+  workflow_run:
+    workflows: [Netflix-Preise aktualisieren, Disney+-Preise aktualisieren, Kabel-TV-Preis aktualisieren, Pixel-Geräte aktualisieren, TV-Preise aktualisieren, Telekom-TV-Preise aktualisieren, Vodafone-TV-Preise aktualisieren]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: domainfactory, cancel-in-progress: false }
+jobs:
+  preise:
+    if: github.repository == 'HeTec-IT/PS-Dashboard' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Preisdateien prüfen (gültiges JSON)
+        run: |
+          for f in *-preise.json pixel-geraete.json; do python3 -m json.tool "$f" > /dev/null || { echo "ungültig: $f"; exit 1; }; done
+      - name: Übertragen (eine FTPS-Sitzung)
+        env:
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          ZIELE: ${{ vars.DF_ZIELE || 'o2-test' }}
+          WEB: ${{ vars.DF_WEBDIR || '/public' }}
+          HOST: ${{ vars.DF_FTPS_HOST || 'sxb1plzcpnl508182.prod.sxb1.secureserver.net' }}
+        run: |
+          sudo apt-get install -y -q lftp > /dev/null 2>&1
+          CMDS=""; for z in $ZIELE; do CMDS="$CMDS mirror -R --no-recursion --include-glob *-preise.json --include-glob pixel-geraete.json . $WEB/$z;"; done
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ftp:ssl-protect-list true; set ssl:verify-certificate true; set ssl:check-hostname true; set ftp:passive-mode true; set net:max-retries 2; set cmd:fail-exit true; $CMDS bye" "ftp://$HOST:21" > /tmp/l.txt 2>&1 || { echo "Übertragung fehlgeschlagen"; exit 1; }
+          echo "Preise übertragen nach: $ZIELE"
