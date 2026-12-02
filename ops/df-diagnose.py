@@ -9,7 +9,7 @@ VERIFY_IDENTITY; SSH nur Abruf des Hostschlüssels (keine Anmeldung, da Schlüss
 import json, os, socket, ssl, subprocess, datetime, re
 
 E = os.environ
-R = {"zeit": datetime.datetime.utcnow().isoformat() + "Z", "secrets": {}, "dns": {}, "ports": {}, "tls_ftp": {}, "ftps": [], "sftp": {}, "https": {}, "db": {}}
+R = {"zeit": datetime.datetime.now(datetime.timezone.utc).isoformat(), "secrets": {}, "dns": {}, "ports": {}, "tls_ftp": {}, "ftps": [], "sftp": {}, "https": {}, "db": {}}
 NAMES = ["FTP_SERVER", "FTP_HOST", "FTP_USERNAME", "FTP_USER", "FTP_PASSWORD", "FTP_PORT", "SFTP_HOST", "SFTP_USER", "SFTP_PASSWORD",
          "DB_HOST", "DB_PORT", "DB_NAME", "DB_USER", "DB_PASSWORD"]
 for n in NAMES:
@@ -89,8 +89,32 @@ def ftps_try(name):
     except Exception as e:
         return {"name": name, "ergebnis": "Fehler " + type(e).__name__}
 
+# Servername ermitteln (Reverse-DNS, Begrüßungszeilen), damit TLS gegen den RICHTIGEN Namen geprüft werden kann
+extra = []
+try:
+    ptr = socket.gethostbyaddr("92.205.174.201")[0]; R["reverse_dns"] = ptr; extra.append(ptr)
+except Exception as e:
+    R["reverse_dns"] = "keiner"
+def banner(p, send=None):
+    try:
+        with socket.create_connection(("92.205.174.201", p), timeout=8) as c:
+            c.settimeout(8)
+            if send: c.sendall(send)
+            return c.recv(400).decode(errors="ignore").strip()
+    except Exception as e:
+        return ""
+for p in (21, 22, 25, 587):
+    b = banner(p)
+    R.setdefault("banner", {})[str(p)] = b[:160]
+    extra += re.findall(r"[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.secureserver\.net", b)
+wild = [x[2:] for x in R["tls_ftp"].get("san", []) if x.startswith("*.")]
+R["kandidaten"] = []
+for x in dict.fromkeys(extra):
+    ok_wild = any(x.endswith("." + w) and x.count(".") == w.count(".") + 1 for w in wild) or x in R["tls_ftp"].get("san", [])
+    R["kandidaten"].append({"name": x, "passt_zum_zertifikat": ok_wild, "ip": resolve(x)})
+
 tried = []
-for n in [FTP_HOST] + R["tls_ftp"].get("san", []):
+for n in [c["name"] for c in R["kandidaten"] if c["passt_zum_zertifikat"]] + [FTP_HOST] + R["tls_ftp"].get("san", []):
     if not n or n.startswith("*.") or n in tried: continue
     ips = resolve(n)
     if n != FTP_HOST and (not isinstance(ips, list) or "92.205.174.201" not in ips and (not isinstance(resolve(target), list) or not set(ips) & set(resolve(target)))):
