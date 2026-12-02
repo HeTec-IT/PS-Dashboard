@@ -1,5 +1,6 @@
 #!/bin/bash
 # Webverzeichnis suchen: Verzeichnisbaum (2 Ebenen) lesen, Marker in jedes Verzeichnis, HTTPS-Abruf, alle Marker löschen.
+# (Lauf 2)
 set -u
 H="sxb1plzcpnl508182.prod.sxb1.secureserver.net"
 F() { lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ftp:ssl-protect-list true; set ssl:verify-certificate true; set ssl:check-hostname true; set ftp:passive-mode true; set net:max-retries 1; set net:timeout 25; set cmd:fail-exit false; $1; bye" "ftp://$H:21" 2>&1 | sed -e "s/$FTP_PASSWORD/***/g" -e 's/ftp:\/\/[^@]*@/ftp:\/\/***@/g'; }
