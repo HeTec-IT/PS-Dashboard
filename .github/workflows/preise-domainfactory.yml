@@ -33,17 +33,19 @@ jobs:
       - name: Nur Preisdateien übertragen (atomar per Umbenennen)
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
           sudo apt-get install -y -q lftp >/dev/null 2>&1
+          HOST="${FTP_HOST:-$FTP_SERVER}"; HOST="${HOST#*://}"; HOST="${HOST#*@}"; HOST="${HOST%%/*}"; HOST="${HOST%%:*}"
           OPTS="set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate true; set ftp:passive-mode true; set net:max-retries 2; set net:timeout 30; set cmd:fail-exit true"
           for z in $DF_ZIELE; do
             CMDS=""
             for f in *-preise.json pixel-geraete.json; do CMDS="$CMDS put $f -o $f.tmp; rm -f $f; mv $f.tmp $f;"; done
             ok=0
             for d in "$z" "public_html/$z"; do
-              if lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "$OPTS; cd $d; $CMDS bye" "ftp://$FTP_SERVER:21" > /tmp/out.txt 2>&1; then ok=1; echo "Preise nach $z übertragen" >> "$GITHUB_STEP_SUMMARY"; break; fi
+              if lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "$OPTS; cd $d; $CMDS bye" "ftp://$HOST:21" > /tmp/out.txt 2>&1; then ok=1; echo "Preise nach $z übertragen" >> "$GITHUB_STEP_SUMMARY"; break; fi
             done
             [ $ok = 1 ] || { [ -z "$FTP_SERVER" ] && echo "Secret FTP_SERVER fehlt"; sed -e "s/$FTP_PASSWORD/***/g" /tmp/out.txt | tail -5; }
             [ $ok = 1 ] || { echo "### Übertragung nach $z fehlgeschlagen – dort bleiben die bisherigen Preise" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
