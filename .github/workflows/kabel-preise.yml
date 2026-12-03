@@ -31,12 +31,14 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Kabel-TV-Preis lesen
         run: node scripts/kabel-preise.mjs
+      - name: Vollständigkeit und Plausibilität prüfen
+        run: node scripts/preise-pruefen.mjs kabel-preise.json
       - name: Speichern
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git add kabel-preise.json
+          git add kabel-preise.json preise-sicherung
           if [ -e kabel-debug.txt ]; then git add kabel-debug.txt; else git rm -q --cached --ignore-unmatch kabel-debug.txt; fi
           git diff --cached --quiet && exit 0
           git commit -m "Kabel-TV-Preis aktualisiert"

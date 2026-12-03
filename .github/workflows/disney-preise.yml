@@ -31,12 +31,14 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Disney+-Preise lesen
         run: node scripts/disney-preise.mjs
+      - name: Vollständigkeit und Plausibilität prüfen
+        run: node scripts/preise-pruefen.mjs disney-preise.json
       - name: Speichern
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git add disney-preise.json
+          git add disney-preise.json preise-sicherung
           if [ -e disney-debug.txt ]; then git add disney-debug.txt; else git rm -q --cached --ignore-unmatch disney-debug.txt; fi
           git diff --cached --quiet && exit 0
           git commit -m "Disney+-Preise aktualisiert"
