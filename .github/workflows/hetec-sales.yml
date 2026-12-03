@@ -33,6 +33,8 @@ jobs:
       FLOW_FOLGETERMIN: ${{ secrets.FLOW_FOLGETERMIN }}
       FLOW_FOLGETERMIN_12: ${{ secrets.FLOW_FOLGETERMIN_12 }}
       FLOW_TEST_EMPFAENGER: ${{ secrets.FLOW_TEST_EMPFAENGER }}
+      LIVE_PASSWORT_DIEGO: ${{ secrets.LIVE_PASSWORT_DIEGO }}
+      LIVE_PASSWORT_ANDREAS: ${{ secrets.LIVE_PASSWORT_ANDREAS }}
       FTP_SERVER: ${{ secrets.FTP_SERVER }}
     steps:
       - uses: actions/checkout@v4
