@@ -1,0 +1,70 @@
+# Geschützte HeTec-Sales-Integrationsumgebung https://ps.hetec-gmbh.de/sales-test/ – läuft NUR auf dem Branch ops/hetec-sales.
+# Getrennt von o2-test (eigener Programmordner, eigene Mandanten). Programm verschlüsselt in ops/hetec-sales/paket.enc.
+# Entschlüsseln kann nur dieser Workflow (Schlüssel geschützt durch die vorhandenen Secrets). Bericht verschlüsselt.
+name: HeTec-Sales-Integration
+on:
+  push:
+    branches: ['ops/hetec-sales']
+    paths: ['ops/hetec-sales/paket.enc', '.github/workflows/hetec-sales.yml']
+permissions:
+  contents: write
+concurrency: { group: hetec-sales, cancel-in-progress: false }
+jobs:
+  integration:
+    if: github.repository == 'HeTec-IT/PS-Dashboard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      DB_HOST: ${{ secrets.DB_HOST }}
+      DB_PORT: ${{ secrets.DB_PORT }}
+      DB_NAME: ${{ secrets.DB_NAME }}
+      DB_USER: ${{ secrets.DB_USER }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      ENTRA_TENANT_ID: ${{ secrets.ENTRA_TENANT_ID }}
+      ENTRA_CLIENT_ID: ${{ secrets.ENTRA_CLIENT_ID }}
+      ENTRA_CLIENT_SECRET: ${{ secrets.ENTRA_CLIENT_SECRET }}
+      DB_APP_USER: ${{ secrets.DB_APP_USER }}
+      DB_APP_PASSWORD: ${{ secrets.DB_APP_PASSWORD }}
+      O2TEST_PASSWORD: ${{ secrets.O2TEST_PASSWORD }}
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Schlüssel bzw. Paket
+        id: k
+        run: |
+          export KDF="${FTP_PASSWORD}|${DB_PASSWORD}|hetec-paket-v1"
+          [ -f ops/hetec-sales/paket.enc ] || { echo "paket=0" >> "$GITHUB_OUTPUT"; exit 0; }
+          umask 077
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 -pass env:KDF -in ops/hetec-sales/runner-priv.enc -out /tmp/priv.pem
+          openssl pkeyutl -decrypt -inkey /tmp/priv.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in ops/hetec-sales/paket.key.enc -out /tmp/k.bin
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -md sha256 -pass file:/tmp/k.bin -in ops/hetec-sales/paket.enc | tar -xz -C /tmp && mv /tmp/paket /tmp/b
+          shred -u /tmp/priv.pem /tmp/k.bin
+          echo "paket=1" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.k.outputs.paket == '1'
+        with: { ref: main, path: app }
+      - uses: actions/checkout@v4
+        if: steps.k.outputs.paket == '1'
+        with: { repository: HeTec-IT/Pencil-Selling-Administration, path: admin }
+      - uses: actions/setup-node@v4
+        if: steps.k.outputs.paket == '1'
+        with: { node-version: 22 }
+      - name: Werkzeuge
+        if: steps.k.outputs.paket == '1'
+        run: |
+          sudo apt-get install -y -q lftp >/dev/null 2>&1
+          cd app && npm i --no-save --no-audit --no-fund playwright@1.63.0 react@18.3.1 react-dom@18.3.1 html2pdf.js@0.10.1 pdf-lib@1.17.1 pdfjs-dist@2.16.105 qrcode-generator@1.4.4 html2canvas@1.4.1 jspdf@2.5.1 >/dev/null 2>&1
+      - name: Veröffentlichen und testen (Ausgabe nur verschlüsselt)
+        if: steps.k.outputs.paket == '1'
+        run: BUNDLE=/tmp/b APPSRC="$GITHUB_WORKSPACE/app" ADMINSRC="$GITHUB_WORKSPACE/admin" REPORT=/tmp/bericht.json bash /tmp/b/platform/deploy/sales-deploy.sh > /dev/null 2>&1 || true
+      - name: Bericht verschlüsseln
+        if: always() && steps.k.outputs.paket == '1'
+        run: |
+          test -f /tmp/bericht.json || echo '[{"schritt":"bericht","ergebnis":"fehlt"}]' > /tmp/bericht.json
+          mkdir -p ops/hetec-sales/berichte
+          openssl cms -encrypt -aes256 -recip ops/ergebnis-empfaenger.pem -in /tmp/bericht.json -outform PEM -out "ops/hetec-sales/berichte/lauf-${GITHUB_RUN_ID}.cms"
+          shred -u /tmp/bericht.json; rm -rf /tmp/b
+          git config user.name "hetec-sales-integration"; git config user.email "actions@users.noreply.github.com"
+          git add ops/hetec-sales/berichte && git commit -q -m "HeTec Sales: Bericht (verschlüsselt) ${GITHUB_RUN_ID}" && git pull -q --rebase && git push -q
