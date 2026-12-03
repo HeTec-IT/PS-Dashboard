@@ -38,7 +38,8 @@ jobs:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
           sudo apt-get install -y -q lftp >/dev/null 2>&1
-          HOST="${FTP_HOST:-$FTP_SERVER}"; HOST="${HOST#*://}"; HOST="${HOST#*@}"; HOST="${HOST%%/*}"; HOST="${HOST%%:*}"
+          [ -n "$FTP_HOST" ] || { echo "Secret FTP_HOST (Hostname laut Zertifikat) fehlt – Übertragung übersprungen" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          HOST="$FTP_HOST"; HOST="${HOST#*://}"; HOST="${HOST#*@}"; HOST="${HOST%%/*}"; HOST="${HOST%%:*}"
           OPTS="set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate true; set ftp:passive-mode true; set net:max-retries 2; set net:timeout 30; set cmd:fail-exit true"
           for z in $DF_ZIELE; do
             CMDS=""
