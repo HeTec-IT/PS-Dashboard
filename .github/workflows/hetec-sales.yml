@@ -28,6 +28,11 @@ jobs:
       DB_APP_USER: ${{ secrets.DB_APP_USER }}
       DB_APP_PASSWORD: ${{ secrets.DB_APP_PASSWORD }}
       O2TEST_PASSWORD: ${{ secrets.O2TEST_PASSWORD }}
+      FLOW_ARCHIV_UPLOAD: ${{ secrets.FLOW_ARCHIV_UPLOAD }}
+      FLOW_ARCHIV_API: ${{ secrets.FLOW_ARCHIV_API }}
+      FLOW_FOLGETERMIN: ${{ secrets.FLOW_FOLGETERMIN }}
+      FLOW_FOLGETERMIN_12: ${{ secrets.FLOW_FOLGETERMIN_12 }}
+      FLOW_TEST_EMPFAENGER: ${{ secrets.FLOW_TEST_EMPFAENGER }}
       FTP_SERVER: ${{ secrets.FTP_SERVER }}
     steps:
       - uses: actions/checkout@v4
