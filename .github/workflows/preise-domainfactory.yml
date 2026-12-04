@@ -43,7 +43,9 @@ jobs:
           HOST="$DF_FTP_HOST"   # Secret FTP_HOST wird nicht mehr benötigt
           # Prüfung: Hostname zeigt auf denselben Server wie FTP_SERVER; Zertifikat (Fingerabdruck, Ablauf) im Protokoll
           IP=$(getent ahostsv4 "$HOST" | awk 'NR==1{print $1}')
-          [ -n "$FTP_SERVER" ] && [ "$IP" != "$FTP_SERVER" ] && { echo "::error::$HOST zeigt auf $IP statt auf FTP_SERVER – keine Übertragung"; echo "### Abbruch: Hostname zeigt nicht auf den DomainFactory-Server" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          S="$(echo "$FTP_SERVER" | tr -d '[:space:]')"; S="${S#*://}"; S="${S#*@}"; S="${S%%/*}"; S="${S%%:*}"
+          SIP=$(getent ahostsv4 "$S" | awk 'NR==1{print $1}')
+          [ -n "$S" ] && [ "$IP" != "${SIP:-$S}" ] && { echo "::error::$HOST zeigt auf $IP statt auf FTP_SERVER – keine Übertragung"; echo "### Abbruch: Hostname zeigt nicht auf den DomainFactory-Server" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
           ZERT=$(echo | timeout 20 openssl s_client -starttls ftp -connect "$HOST:21" -servername "$HOST" -verify_return_error -verify_hostname "$HOST" 2>/dev/null | openssl x509 -noout -fingerprint -sha256 -enddate 2>/dev/null | tr '\n' ' ')
           [ -n "$ZERT" ] || { echo "::error::TLS-Zertifikat für $HOST nicht gültig oder nicht erreichbar"; echo "### Abbruch: Zertifikatsprüfung fehlgeschlagen" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
           echo "Zertifikat gültig für $HOST ($IP): $ZERT" | tee -a "$GITHUB_STEP_SUMMARY"
