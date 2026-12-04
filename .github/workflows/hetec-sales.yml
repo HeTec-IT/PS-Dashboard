@@ -72,7 +72,7 @@ jobs:
         run: |
           test -f /tmp/bericht.json || echo '[{"schritt":"bericht","ergebnis":"fehlt"}]' > /tmp/bericht.json
           mkdir -p ops/hetec-sales/berichte
-          openssl cms -encrypt -aes256 -recip ops/ergebnis-empfaenger.pem -in /tmp/bericht.json -outform PEM -out "ops/hetec-sales/berichte/lauf-${GITHUB_RUN_ID}.cms"
+          openssl cms -encrypt -aes256 -recip ops/ergebnis-empfaenger.pem -recip ops/ergebnis-empfaenger-2.pem -in /tmp/bericht.json -outform PEM -out "ops/hetec-sales/berichte/lauf-${GITHUB_RUN_ID}.cms"
           shred -u /tmp/bericht.json; rm -rf /tmp/b
           git config user.name "hetec-sales-integration"; git config user.email "actions@users.noreply.github.com"
           git add ops/hetec-sales/berichte && git commit -q -m "HeTec Sales: Bericht (verschlüsselt) ${GITHUB_RUN_ID}" && git pull -q --rebase && git push -q
