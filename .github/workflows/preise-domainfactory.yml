@@ -21,6 +21,9 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DF_ZIELE: "sales-test"
+      # Offizieller Hostname laut TLS-Zertifikat des DomainFactory-FTP-Servers (gleicher Server wie FTP_SERVER 92.205.174.201).
+      # Kein Geheimnis (steht im öffentlichen Zertifikat). Zertifikat und Hostname werden vollständig geprüft.
+      DF_FTP_HOST: "sxb1plzcpnl508182.prod.sxb1.secureserver.net"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,23 +36,23 @@ jobs:
       - name: Nur Preisdateien übertragen (atomar per Umbenennen)
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
           sudo apt-get install -y -q lftp >/dev/null 2>&1
-          if [ -z "$FTP_HOST" ]; then
-            { echo "### Preisabruf erfolgreich – Übertragung nach DomainFactory ÜBERSPRUNGEN"; echo "Secret FTP_HOST (Hostname laut TLS-Zertifikat) fehlt. Auf DomainFactory gelten weiterhin die zuletzt übertragenen Preise. Die Preisaktualisierung ist damit NICHT vollständig."; } >> "$GITHUB_STEP_SUMMARY"
-            echo "::error title=Preise nicht nach DomainFactory übertragen::FTP_HOST fehlt – Preisabruf ok, Übertragung übersprungen (nicht vollständig)"
-            exit 1
-          fi
-          HOST="$FTP_HOST"; HOST="${HOST#*://}"; HOST="${HOST#*@}"; HOST="${HOST%%/*}"; HOST="${HOST%%:*}"
+          HOST="$DF_FTP_HOST"   # Secret FTP_HOST wird nicht mehr benötigt
+          # Prüfung: Hostname zeigt auf denselben Server wie FTP_SERVER; Zertifikat (Fingerabdruck, Ablauf) im Protokoll
+          IP=$(getent ahostsv4 "$HOST" | awk 'NR==1{print $1}')
+          [ -n "$FTP_SERVER" ] && [ "$IP" != "$FTP_SERVER" ] && { echo "::error::$HOST zeigt auf $IP statt auf FTP_SERVER – keine Übertragung"; echo "### Abbruch: Hostname zeigt nicht auf den DomainFactory-Server" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          ZERT=$(echo | timeout 20 openssl s_client -starttls ftp -connect "$HOST:21" -servername "$HOST" -verify_return_error -verify_hostname "$HOST" 2>/dev/null | openssl x509 -noout -fingerprint -sha256 -enddate 2>/dev/null | tr '\n' ' ')
+          [ -n "$ZERT" ] || { echo "::error::TLS-Zertifikat für $HOST nicht gültig oder nicht erreichbar"; echo "### Abbruch: Zertifikatsprüfung fehlgeschlagen" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          echo "Zertifikat gültig für $HOST ($IP): $ZERT" | tee -a "$GITHUB_STEP_SUMMARY"
           OPTS="set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate true; set ftp:passive-mode true; set net:max-retries 2; set net:timeout 30; set cmd:fail-exit true"
           for z in $DF_ZIELE; do
             CMDS=""
             for f in *-preise.json pixel-geraete.json; do CMDS="$CMDS put $f -o $f.tmp; rm -f $f; mv $f.tmp $f;"; done
             ok=0
-            for d in "$z" "public_html/$z"; do
+            for d in "/$z"; do   # FTP-Startverzeichnis „/“ = Webverzeichnis von ps.hetec-gmbh.de
               if lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "$OPTS; cd $d; $CMDS bye" "ftp://$HOST:21" > /tmp/out.txt 2>&1; then ok=1; echo "### Preise vollständig aktualisiert: geprüft und nach $z übertragen" >> "$GITHUB_STEP_SUMMARY"; break; fi
             done
             [ $ok = 1 ] || { [ -z "$FTP_SERVER" ] && echo "Secret FTP_SERVER fehlt"; sed -e "s/$FTP_PASSWORD/***/g" /tmp/out.txt | tail -5; }
