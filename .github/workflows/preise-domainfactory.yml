@@ -1,7 +1,7 @@
 name: Preise nach DomainFactory
 
-# Überträgt NUR geprüfte Preisdateien (keine App-Dateien) in die HeTec-Sales-Testumgebung.
-# Weitere Ziele (Produktion) erst nach Freigabe in DF_ZIELE ergänzen.
+# Überträgt NUR geprüfte Preisdateien (keine App-Dateien) nach DomainFactory.
+# Ziele (Freigabe Diego 04.12.): Testumgebung /sales-test/ und Live-Verzeichnis / – dort ausschließlich bereits vorhandene Preisdateien.
 on:
   workflow_run:
     workflows: ["TV-Preise aktualisieren", "Kabel-TV-Preis aktualisieren", "Netflix-Preise aktualisieren", "Disney+-Preise aktualisieren", "Telekom-TV-Preise aktualisieren", "Vodafone-TV-Preise aktualisieren", "Pixel-Geräte aktualisieren"]
@@ -20,7 +20,7 @@ jobs:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     env:
-      DF_ZIELE: "sales-test"
+      DF_ZIELE: "/sales-test /"
       # Offizieller Hostname laut TLS-Zertifikat des DomainFactory-FTP-Servers (gleicher Server wie FTP_SERVER 92.205.174.201).
       # Kein Geheimnis (steht im öffentlichen Zertifikat). Zertifikat und Hostname werden vollständig geprüft.
       DF_FTP_HOST: "sxb1plzcpnl508182.prod.sxb1.secureserver.net"
@@ -53,18 +53,22 @@ jobs:
           if [ -n "$FTP_HOST" ]; then pruefe "$FTP_HOST" && echo "Hostname aus Secret FTP_HOST" | tee -a "$GITHUB_STEP_SUMMARY" || echo "::warning::Secret FTP_HOST nicht nutzbar – offizieller Zertifikatsname wird verwendet"; fi
           [ -n "$HOST" ] || pruefe "$DF_FTP_HOST" || { echo "::error::Keine gültige TLS-Verbindung – keine Übertragung"; echo "### Abbruch: Zertifikatsprüfung fehlgeschlagen" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
           OPTS="set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate true; set ftp:passive-mode true; set net:max-retries 2; set net:timeout 30; set cmd:fail-exit true"
+          ftpc() { lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "$OPTS; $1; bye" "ftp://$HOST:21"; }
           for z in $DF_ZIELE; do
-            CMDS=""
-            for f in *-preise.json pixel-geraete.json; do CMDS="$CMDS put $f -o $f.tmp; rm -f $f; mv $f.tmp $f;"; done
-            ok=0
-            for d in "/$z"; do   # FTP-Startverzeichnis „/“ = Webverzeichnis von ps.hetec-gmbh.de
-              if lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "$OPTS; cd $d; $CMDS bye" "ftp://$HOST:21" > /tmp/out.txt 2>&1; then ok=1; echo "### Preise vollständig aktualisiert: geprüft und nach $z übertragen" >> "$GITHUB_STEP_SUMMARY"; break; fi
-            done
-            [ $ok = 1 ] || { [ -z "$FTP_SERVER" ] && echo "Secret FTP_SERVER fehlt"; sed -e "s/$FTP_PASSWORD/***/g" /tmp/out.txt | tail -5; }
-            [ $ok = 1 ] || { echo "### Übertragung nach $z fehlgeschlagen – dort bleiben die bisherigen Preise" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
-            # Nachkontrolle: Inhalt auf dem Server = geprüfte Datei (Prüfsumme je Datei)
+            p="${z%/}"; d="${p:-/}"
+            # Nur Dateien ersetzen, die im Ziel bereits existieren (im Live-Verzeichnis keine neuen Dateien, keine App-Dateien)
+            vorhanden=" $(ftpc "cls -1 $d" 2>/dev/null | sed 's#.*/##' | tr '\n' ' ') "
+            CMDS=""; LISTE=""
             for f in *-preise.json pixel-geraete.json; do
-              r=$(lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "$OPTS; cat /$z/$f; bye" "ftp://$HOST:21" 2>/dev/null | sha256sum | cut -c1-16); l=$(sha256sum "$f" | cut -c1-16)
-              [ "$r" = "$l" ] && echo "geprüft: /$z/$f ($l)" | tee -a "$GITHUB_STEP_SUMMARY" || { echo "::error::/$z/$f weicht ab"; exit 1; }
+              if echo "$vorhanden" | grep -q " $f "; then CMDS="$CMDS put $f -o $f.tmp; rm -f $f; mv $f.tmp $f;"; LISTE="$LISTE $f"; else echo "::warning::$d$( [ "$d" = / ] || echo /)$f fehlt im Ziel – nicht angelegt"; fi
             done
+            [ -n "$CMDS" ] || { echo "::error::Keine Preisdateien in $d gefunden – nichts übertragen"; exit 1; }
+            if ftpc "cd $d; $CMDS" > /tmp/out.txt 2>&1; then echo "### Preise übertragen nach $d:$LISTE" >> "$GITHUB_STEP_SUMMARY"
+            else sed -e "s/$FTP_PASSWORD/***/g" /tmp/out.txt | tail -5; echo "### Übertragung nach $d fehlgeschlagen – dort bleiben die bisherigen Preise" >> "$GITHUB_STEP_SUMMARY"; exit 1; fi
+            # Nachkontrolle: Inhalt auf dem Server = geprüfte Datei (Prüfsumme je Datei), keine Reste
+            for f in $LISTE; do
+              r=$(ftpc "cat $p/$f" 2>/dev/null | sha256sum | cut -c1-16); l=$(sha256sum "$f" | cut -c1-16)
+              [ "$r" = "$l" ] && echo "geprüft: $p/$f ($l)" | tee -a "$GITHUB_STEP_SUMMARY" || { echo "::error::$p/$f weicht ab"; exit 1; }
+            done
+            if ftpc "cls -1 $d" 2>/dev/null | grep -q '\.json\.tmp$'; then echo "::error::temporäre Datei in $d verblieben"; exit 1; fi
           done
