@@ -35,6 +35,7 @@ jobs:
       FLOW_TEST_EMPFAENGER: ${{ secrets.FLOW_TEST_EMPFAENGER }}
       LIVE_PASSWORT_DIEGO: ${{ secrets.LIVE_PASSWORT_DIEGO }}
       LIVE_PASSWORT_ANDREAS: ${{ secrets.LIVE_PASSWORT_ANDREAS }}
+      LIVE_MODUS: ${{ vars.LIVE_MODUS }}   # offen | geschuetzt | entra (GitHub → Settings → Variables → Actions)
       FTP_SERVER: ${{ secrets.FTP_SERVER }}
     steps:
       - uses: actions/checkout@v4
