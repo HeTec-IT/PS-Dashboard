@@ -36,19 +36,22 @@ jobs:
       - name: Nur Preisdateien übertragen (atomar per Umbenennen)
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
           sudo apt-get install -y -q lftp >/dev/null 2>&1
-          HOST="$DF_FTP_HOST"   # Secret FTP_HOST wird nicht mehr benötigt
-          # Prüfung: Hostname zeigt auf denselben Server wie FTP_SERVER; Zertifikat (Fingerabdruck, Ablauf) im Protokoll
-          IP=$(getent ahostsv4 "$HOST" | awk 'NR==1{print $1}')
           S="$(echo "$FTP_SERVER" | tr -d '[:space:]')"; S="${S#*://}"; S="${S#*@}"; S="${S%%/*}"; S="${S%%:*}"
-          SIP=$(getent ahostsv4 "$S" | awk 'NR==1{print $1}')
-          [ -n "$S" ] && [ "$IP" != "${SIP:-$S}" ] && { echo "::error::$HOST zeigt auf $IP statt auf FTP_SERVER – keine Übertragung"; echo "### Abbruch: Hostname zeigt nicht auf den DomainFactory-Server" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
-          ZERT=$(echo | timeout 20 openssl s_client -starttls ftp -connect "$HOST:21" -servername "$HOST" -verify_return_error -verify_hostname "$HOST" 2>/dev/null | openssl x509 -noout -fingerprint -sha256 -enddate 2>/dev/null | tr '\n' ' ')
-          [ -n "$ZERT" ] || { echo "::error::TLS-Zertifikat für $HOST nicht gültig oder nicht erreichbar"; echo "### Abbruch: Zertifikatsprüfung fehlgeschlagen" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
-          echo "Zertifikat gültig für $HOST ($IP): $ZERT" | tee -a "$GITHUB_STEP_SUMMARY"
+          SIP=$(getent ahostsv4 "$S" | awk 'NR==1{print $1}'); SIP="${SIP:-$S}"
+          # Hostname: Secret FTP_HOST (bevorzugt), sonst offizieller Zertifikatsname. Jeweils: zeigt auf FTP_SERVER + Zertifikat inkl. Hostname gültig
+          pruefe() { local h="$1" ip z; h="${h#*://}"; h="${h#*@}"; h="${h%%/*}"; h="${h%%:*}"; [ -n "$h" ] || return 1
+            ip=$(getent ahostsv4 "$h" | awk 'NR==1{print $1}'); [ -z "$S" ] || [ "$ip" = "$SIP" ] || { echo "$h zeigt auf ${ip:-nichts} statt auf den DomainFactory-Server"; return 1; }
+            z=$(echo | timeout 20 openssl s_client -starttls ftp -connect "$h:21" -servername "$h" -verify_return_error -verify_hostname "$h" 2>/dev/null | openssl x509 -noout -fingerprint -sha256 -enddate 2>/dev/null | tr '\n' ' ')
+            [ -n "$z" ] || { echo "Zertifikat für $h ungültig oder Hostname passt nicht"; return 1; }
+            HOST="$h"; echo "Zertifikat gültig für $h ($ip): $z" | tee -a "$GITHUB_STEP_SUMMARY"; }
+          HOST=""
+          if [ -n "$FTP_HOST" ]; then pruefe "$FTP_HOST" && echo "Hostname aus Secret FTP_HOST" | tee -a "$GITHUB_STEP_SUMMARY" || echo "::warning::Secret FTP_HOST nicht nutzbar – offizieller Zertifikatsname wird verwendet"; fi
+          [ -n "$HOST" ] || pruefe "$DF_FTP_HOST" || { echo "::error::Keine gültige TLS-Verbindung – keine Übertragung"; echo "### Abbruch: Zertifikatsprüfung fehlgeschlagen" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
           OPTS="set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate true; set ftp:passive-mode true; set net:max-retries 2; set net:timeout 30; set cmd:fail-exit true"
           for z in $DF_ZIELE; do
             CMDS=""
