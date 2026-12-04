@@ -59,4 +59,9 @@ jobs:
             done
             [ $ok = 1 ] || { [ -z "$FTP_SERVER" ] && echo "Secret FTP_SERVER fehlt"; sed -e "s/$FTP_PASSWORD/***/g" /tmp/out.txt | tail -5; }
             [ $ok = 1 ] || { echo "### Übertragung nach $z fehlgeschlagen – dort bleiben die bisherigen Preise" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+            # Nachkontrolle: Inhalt auf dem Server = geprüfte Datei (Prüfsumme je Datei)
+            for f in *-preise.json pixel-geraete.json; do
+              r=$(lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "$OPTS; cat /$z/$f; bye" "ftp://$HOST:21" 2>/dev/null | sha256sum | cut -c1-16); l=$(sha256sum "$f" | cut -c1-16)
+              [ "$r" = "$l" ] && echo "geprüft: /$z/$f ($l)" | tee -a "$GITHUB_STEP_SUMMARY" || { echo "::error::/$z/$f weicht ab"; exit 1; }
+            done
           done
