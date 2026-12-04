@@ -1,0 +1,35 @@
+# Einmalige Übergabe des verschlüsselten HeTec-Sales-Pakets an eine neue Entwicklungssitzung (04.12.2026).
+# Entschlüsselt ops/hetec-sales/paket.enc mit den vorhandenen Secrets und verschlüsselt es neu
+# ausschließlich für den öffentlichen Schlüssel in ops/paket-uebergabe/empfaenger-pub.pem.
+# Kein Deployment, kein Zugriff auf Server oder Datenbank, kein Klartext im Repository oder im Protokoll.
+name: Paket-Übergabe HeTec Sales
+on:
+  push:
+    branches: ['ops/paket-uebergabe-20261204']
+    paths: ['ops/paket-uebergabe/empfaenger-pub.pem', '.github/workflows/paket-uebergabe.yml']
+permissions:
+  contents: write
+jobs:
+  export:
+    if: github.repository == 'HeTec-IT/PS-Dashboard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Neu verschlüsseln
+        run: |
+          set -e; umask 077
+          export KDF="${FTP_PASSWORD}|${DB_PASSWORD}|hetec-paket-v1"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 -pass env:KDF -in ops/hetec-sales/runner-priv.enc -out /tmp/priv.pem
+          openssl pkeyutl -decrypt -inkey /tmp/priv.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in ops/hetec-sales/paket.key.enc -out /tmp/k.bin
+          openssl rand -out /tmp/n.bin 32
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -md sha256 -pass file:/tmp/k.bin -in ops/hetec-sales/paket.enc \
+            | openssl enc -aes-256-cbc -pbkdf2 -iter 10000 -md sha256 -salt -pass file:/tmp/n.bin -out ops/paket-uebergabe/paket.enc
+          openssl pkeyutl -encrypt -pubin -inkey ops/paket-uebergabe/empfaenger-pub.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in /tmp/n.bin -out ops/paket-uebergabe/paket.key.enc
+          shred -u /tmp/priv.pem /tmp/k.bin /tmp/n.bin
+          git config user.name "hetec-sales-integration"; git config user.email "actions@users.noreply.github.com"
+          git add ops/paket-uebergabe/paket.enc ops/paket-uebergabe/paket.key.enc
+          git commit -q -m "Paket-Übergabe: neu verschlüsselt ${GITHUB_RUN_ID}" && git push -q
