@@ -1101,7 +1101,7 @@
          Bei neuer Version: APP_VERSION unten hochsetzen. Fertig.
          ══════════════════════════════════════════════════════════════════════ -->
     <script>
-    window.APP_VERSION = '56.0-beta.9';
+    window.APP_VERSION = '56.0-beta.10';
     // ── v55.20: gemeinsame Helfer (Flacker-Fix / Wiederherstellung) ─────────
     // Frist der automatischen Wiederherstellung: EIN Wert fuer Pruefung UND Anzeige.
     window.__PS_RESTORE_WINDOW_MS = 5 * 60 * 1000;
@@ -51518,7 +51518,7 @@ input::placeholder,textarea::placeholder{color:transparent!important;opacity:0!i
       flexShrink: 0
     }
   }, /*#__PURE__*/React.createElement(Icon, {
-    d: ICONS.Wifi,
+    d: ICONS.User,
     size: 11,
     style: {
       color: 'white'
@@ -51530,7 +51530,7 @@ input::placeholder,textarea::placeholder{color:transparent!important;opacity:0!i
       color: '#1e293b',
       letterSpacing: '0.01em'
     }
-  }, "WLAN-Planer")), /*#__PURE__*/React.createElement("div", {
+  }, "Beratung")), /*#__PURE__*/React.createElement("div", {
     className: "ps-tools",
     style: {
       padding: '7px 10px',
@@ -51585,7 +51585,71 @@ input::placeholder,textarea::placeholder{color:transparent!important;opacity:0!i
       fontWeight: 700,
       color: wlanRecommendation ? '#166534' : '#374151'
     }
-  }, wlanRecommendation ? 'WLAN-Empfehlung ✓' : 'WLAN-Planer öffnen')))), /*#__PURE__*/React.createElement("div", {
+  }, wlanRecommendation ? 'WLAN-Empfehlung ✓' : 'WLAN-Planer öffnen')), /*#__PURE__*/React.createElement("button", {
+    onClick: () => {
+      if (document.getElementById('hsAdvisor')) return;
+      const o = document.createElement('div');
+      o.id = 'hsAdvisor';
+      o.style.cssText = 'position:fixed;inset:0;z-index:99990;background:#e9f1fd;display:flex';
+      const f = document.createElement('iframe');
+      f.src = 'smart-advisor/index.html?v=14';
+      f.title = 'HeTec Smart Advisor';
+      f.style.cssText = 'flex:1;width:100%;height:100%;border:0';
+      const x = document.createElement('button');
+      x.type = 'button';
+      x.textContent = 'Beratung beenden';
+      x.style.cssText = 'position:fixed;top:14px;right:16px;z-index:99991;padding:10px 16px;border-radius:10px;border:1.5px solid #dbeafe;background:#fff;color:#1e293b;font:700 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(37,99,235,0.15)';
+      x.onclick = () => o.remove();
+      o.appendChild(f);
+      o.appendChild(x);
+      document.body.appendChild(o);
+    },
+    style: {
+      width: '100%',
+      gridColumn: '1 / -1',
+      display: 'flex',
+      alignItems: 'center',
+      gap: '9px',
+      padding: '7px 10px',
+      borderRadius: '9px',
+      border: '1.5px solid #f1f5f9',
+      background: '#fafafa',
+      cursor: 'pointer',
+      transition: 'all 0.15s',
+      textAlign: 'left'
+    },
+    onMouseEnter: e => {
+      e.currentTarget.style.borderColor = '#3b82f6';
+      e.currentTarget.style.background = '#eff6ff';
+    },
+    onMouseLeave: e => {
+      e.currentTarget.style.borderColor = '#f1f5f9';
+      e.currentTarget.style.background = '#fafafa';
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: '20px',
+      height: '20px',
+      borderRadius: '6px',
+      background: '#eff6ff',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      flexShrink: 0
+    }
+  }, /*#__PURE__*/React.createElement(Icon, {
+    d: ICONS.Smartphone,
+    size: 11,
+    style: {
+      color: '#3b82f6'
+    }
+  })), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: '11px',
+      fontWeight: 700,
+      color: '#374151'
+    }
+  }, 'Smart Advisor')))), /*#__PURE__*/React.createElement("div", {
     style: {
       background: '#ffffff',
       borderRadius: '12px',
