@@ -1,7 +1,7 @@
 # Geschützte HeTec-Sales-Integrationsumgebung https://ps.hetec-gmbh.de/sales-test/ – läuft NUR auf dem Branch ops/hetec-sales.
 # Getrennt von o2-test (eigener Programmordner, eigene Mandanten). Programm verschlüsselt in ops/hetec-sales/paket.enc.
 # Entschlüsseln kann nur dieser Workflow (Schlüssel geschützt durch die vorhandenen Secrets). Bericht verschlüsselt.
-# Lauf 05.12.2026 (3): Archiv-Synchronisierung (Server), tolerante Kundensuche, Nutzungserfassung – nur Testumgebung (Paketschalter ohne-live).
+# Lauf 05.12.2026 (4): Archiv-Synchronisierung (Server), tolerante Kundensuche, Nutzungserfassung – nur Testumgebung (Paketschalter ohne-live); Paket enthält Doku und lokale Tests.
 name: HeTec-Sales-Integration
 on:
   push:
