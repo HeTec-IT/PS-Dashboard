@@ -1,0 +1,72 @@
+# Laedt NUR den Ordner smart-advisor/ nach DomainFactory (eigenstaendige Unterseite,
+# keine Datei der App wird angefasst). Die Veroeffentlichung der App selbst laeuft
+# weiterhin ausschliesslich ueber HeTec-Sales-Integration.
+# Laeuft nur auf dem Branch ops/advisor-df. Die Ausgabe nennt keine Zugangsdaten.
+name: Smart Advisor nach DomainFactory
+on:
+  push:
+    branches: ['ops/advisor-df']
+    paths: ['smart-advisor/**', '.github/workflows/advisor-df.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: { group: advisor-df, cancel-in-progress: false }
+
+jobs:
+  hochladen:
+    if: github.repository == 'HeTec-IT/PS-Dashboard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DF_FTP_HOST: "sxb1plzcpnl508182.prod.sxb1.secureserver.net"
+      ZIELE: "/ /sales-test"
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Inhalt pruefen
+        run: |
+          test -f smart-advisor/index.html || { echo "::error::smart-advisor/index.html fehlt"; exit 1; }
+          test -f smart-advisor/avatar/rig.js || { echo "::error::avatar/rig.js fehlt"; exit 1; }
+          grep -q "HETEC_AVATAR_RIG" smart-advisor/avatar/rig.js || { echo "::error::rig.js unvollstaendig"; exit 1; }
+          n=$(find smart-advisor -type f | wc -l); g=$(du -sk smart-advisor | cut -f1)
+          echo "$n Dateien, ${g} KB" >> "$GITHUB_STEP_SUMMARY"
+          [ "$n" -ge 15 ] && [ "$g" -lt 4096 ] || { echo "::error::unerwarteter Umfang"; exit 1; }
+      - name: Werkzeuge
+        run: sudo apt-get install -y -q lftp >/dev/null 2>&1
+      - name: Uebertragen
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          set -u
+          S="$(echo "$FTP_SERVER" | tr -d '[:space:]')"; S="${S#*://}"; S="${S#*@}"; S="${S%%/*}"; S="${S%%:*}"
+          SIP=$(getent ahostsv4 "$S" | awk 'NR==1{print $1}'); SIP="${SIP:-$S}"
+          pruefe() { local h="$1" ip z; h="${h#*://}"; h="${h#*@}"; h="${h%%/*}"; h="${h%%:*}"; [ -n "$h" ] || return 1
+            ip=$(getent ahostsv4 "$h" | awk 'NR==1{print $1}'); [ -z "$S" ] || [ "$ip" = "$SIP" ] || return 1
+            z=$(echo | timeout 20 openssl s_client -starttls ftp -connect "$h:21" -servername "$h" -verify_return_error -verify_hostname "$h" 2>/dev/null | openssl x509 -noout -fingerprint -sha256 2>/dev/null)
+            [ -n "$z" ] || return 1; HOST="$h"; }
+          HOST=""
+          if [ -n "${FTP_HOST:-}" ]; then pruefe "$FTP_HOST" || true; fi
+          [ -n "$HOST" ] || pruefe "$DF_FTP_HOST" || { echo "::error::Keine gueltige TLS-Verbindung - nichts uebertragen"; exit 1; }
+          OPTS="set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate true; set ftp:passive-mode true; set net:max-retries 2; set net:timeout 40; set cmd:fail-exit true"
+          ftpc() { lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "$OPTS; $1; bye" "ftp://$HOST:21"; }
+          for z in $ZIELE; do
+            p="${z%/}"
+            # --delete wirkt ausschliesslich innerhalb von smart-advisor/
+            if ftpc "mirror -R --delete --parallel=2 smart-advisor $p/smart-advisor" > /tmp/out.txt 2>&1; then
+              echo "uebertragen nach ${p:-/}/smart-advisor" >> "$GITHUB_STEP_SUMMARY"
+            else
+              sed -e "s/$FTP_PASSWORD/***/g" /tmp/out.txt | tail -5
+              echo "::error::Uebertragung nach ${p:-/} fehlgeschlagen"; exit 1
+            fi
+            # Nachkontrolle: Startseite und Beraterin liegen oben und sind vollstaendig
+            for f in index.html avatar/rig.js; do
+              r=$(ftpc "cat $p/smart-advisor/$f" 2>/dev/null | sha256sum | cut -c1-16)
+              l=$(sha256sum "smart-advisor/$f" | cut -c1-16)
+              [ "$r" = "$l" ] && echo "geprueft: ${p:-/}/smart-advisor/$f" >> "$GITHUB_STEP_SUMMARY" || { echo "::error::${p:-/}/smart-advisor/$f weicht ab"; exit 1; }
+            done
+          done
