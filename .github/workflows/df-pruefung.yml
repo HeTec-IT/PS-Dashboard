@@ -1,0 +1,80 @@
+# Nur lesende Kontrolle: Liegt der aktuelle App-Stand auf DomainFactory?
+# Laedt nichts hoch und aendert nichts. Die Ausgabe enthaelt ausschliesslich ja/nein
+# zu vorher festgelegten Fragen - keine Verzeichnisnamen, keine Dateilisten, keine
+# Vorschau-Adressen, keine Zugangsdaten. Laeuft nur auf dem Branch ops/df-pruefung.
+name: DomainFactory-Pruefung
+on:
+  push:
+    branches: ['ops/df-pruefung']
+    paths: ['.github/workflows/df-pruefung.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: { group: df-pruefung, cancel-in-progress: false }
+
+jobs:
+  pruefen:
+    if: github.repository == 'HeTec-IT/PS-Dashboard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Offizieller Hostname laut TLS-Zertifikat des DomainFactory-FTP-Servers (steht im oeffentlichen Zertifikat).
+      DF_FTP_HOST: "sxb1plzcpnl508182.prod.sxb1.secureserver.net"
+      ZIELE: "/ /sales-test"
+      # Kennzeichen des neuen Stands: Abschnitt "Beratung" und die Kachel "Smart Advisor"
+      MARKE_A: '}, "Beratung")), '
+      MARKE_B: "smart-advisor/index.html"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Werkzeuge
+        run: sudo apt-get install -y -q lftp >/dev/null 2>&1
+      - name: Lesen und vergleichen
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          set -u
+          S="$(echo "$FTP_SERVER" | tr -d '[:space:]')"; S="${S#*://}"; S="${S#*@}"; S="${S%%/*}"; S="${S%%:*}"
+          SIP=$(getent ahostsv4 "$S" | awk 'NR==1{print $1}'); SIP="${SIP:-$S}"
+          pruefe() { local h="$1" ip z; h="${h#*://}"; h="${h#*@}"; h="${h%%/*}"; h="${h%%:*}"; [ -n "$h" ] || return 1
+            ip=$(getent ahostsv4 "$h" | awk 'NR==1{print $1}'); [ -z "$S" ] || [ "$ip" = "$SIP" ] || return 1
+            z=$(echo | timeout 20 openssl s_client -starttls ftp -connect "$h:21" -servername "$h" -verify_return_error -verify_hostname "$h" 2>/dev/null | openssl x509 -noout -fingerprint -sha256 2>/dev/null)
+            [ -n "$z" ] || return 1; HOST="$h"; }
+          HOST=""
+          if [ -n "${FTP_HOST:-}" ]; then pruefe "$FTP_HOST" || true; fi
+          [ -n "$HOST" ] || pruefe "$DF_FTP_HOST" || { echo "::error::Keine gueltige TLS-Verbindung - nichts geprueft"; exit 1; }
+          OPTS="set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate true; set ftp:passive-mode true; set net:max-retries 2; set net:timeout 30"
+          # Holt eine Datei vom Server. Gibt nur den Inhalt aus, nie die Ausgabe von lftp selbst.
+          hol() { lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "$OPTS; cat $1; bye" "ftp://$HOST:21" 2>/dev/null; }
+          ja() { [ "$1" = "1" ] && echo "ja" || echo "nein"; }
+          {
+            echo "## Stand auf dem Webserver"
+            echo
+            echo "Geprueft wird nur, ob der neue Abschnitt \"Beratung\" und der Ordner des Smart Advisors vorhanden sind."
+            echo
+            echo "| Ort | Datei | Abschnitt Beratung | Kachel verweist auf den Advisor | Advisor-Startseite | Beraterin (rig.js) |"
+            echo "|---|---|---|---|---|---|"
+          } >> "$GITHUB_STEP_SUMMARY"
+          for z in $ZIELE; do
+            p="${z%/}"; name="Live-Verzeichnis"; [ -z "$p" ] || name="Unterverzeichnis"
+            adv=0; rig=0
+            hol "$p/smart-advisor/index.html" | head -c 400 | grep -q "Smart Advisor" && adv=1
+            hol "$p/smart-advisor/avatar/rig.js" | head -c 200 | grep -q "HETEC_AVATAR_RIG" && rig=1
+            for f in index.html index-neu.html; do
+              roh=$(hol "$p/$f" | tr -d '\r')
+              if [ -z "$roh" ]; then
+                echo "| $name | $f | Datei nicht gefunden | - | $(ja $adv) | $(ja $rig) |" >> "$GITHUB_STEP_SUMMARY"
+                continue
+              fi
+              a=0; b=0
+              printf '%s' "$roh" | grep -qF "$MARKE_A" && a=1
+              printf '%s' "$roh" | grep -qF "$MARKE_B" && b=1
+              echo "| $name | $f | $(ja $a) | $(ja $b) | $(ja $adv) | $(ja $rig) |" >> "$GITHUB_STEP_SUMMARY"
+            done
+          done
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "Steht ueberall ja, ist der neue Stand oben. Steht irgendwo nein, fehlt er dort." >> "$GITHUB_STEP_SUMMARY"
