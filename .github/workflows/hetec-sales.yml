@@ -2,6 +2,7 @@
 # Getrennt von o2-test (eigener Programmordner, eigene Mandanten). Programm verschlüsselt in ops/hetec-sales/paket.enc.
 # Entschlüsseln kann nur dieser Workflow (Schlüssel geschützt durch die vorhandenen Secrets). Bericht verschlüsselt.
 # Lauf 05.12.2026 (4): Archiv-Synchronisierung (Server), tolerante Kundensuche, Nutzungserfassung – nur Testumgebung (Paketschalter ohne-live); Paket enthält Doku und lokale Tests.
+# Lauf 06.12.2026: direkte SharePoint-Anbindung über Microsoft Graph (vorbereitet, simuliert getestet) – nur Testumgebung (ohne-live).
 name: HeTec-Sales-Integration
 on:
   push:
@@ -39,6 +40,13 @@ jobs:
       LIVE_PASSWORT_ANDREAS: ${{ secrets.LIVE_PASSWORT_ANDREAS }}
       LIVE_MODUS: ${{ vars.LIVE_MODUS }}   # offen | geschuetzt | entra (GitHub → Settings → Variables → Actions)
       FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      GRAPH_CLIENT_ID: ${{ secrets.GRAPH_CLIENT_ID }}           # Microsoft Graph (PDF-Archiv): App-Registrierung „HeTec Sales Archiv“ – ohne Secrets nur Simulation
+      GRAPH_DRIVE_ID: ${{ secrets.GRAPH_DRIVE_ID }}             # Dokumentbibliothek des Pencil-Selling-Archivs
+      GRAPH_SITE_ID: ${{ secrets.GRAPH_SITE_ID }}
+      GRAPH_TENANT_ID: ${{ secrets.GRAPH_TENANT_ID }}           # optional, sonst ENTRA_TENANT_ID
+      GRAPH_CLIENT_SECRET: ${{ secrets.GRAPH_CLIENT_SECRET }}   # optional, nur falls kein Zertifikat (bevorzugt: Zertifikat, auf dem Server erzeugt)
+      GRAPH_ORDNER_VORLAGE: ${{ vars.GRAPH_ORDNER_VORLAGE }}     # optional, z. B. {shop}/{typ}/{jahr}/{monat}
+      GRAPH_LIVE_FREIGABE: ${{ vars.GRAPH_LIVE_FREIGABE }}       # erst nach Diegos Freigabe: ja
     steps:
       - uses: actions/checkout@v4
       - name: Schlüssel bzw. Paket
