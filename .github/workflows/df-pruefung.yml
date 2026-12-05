@@ -58,22 +58,22 @@ jobs:
             echo
             echo "| Ort | Datei | Abschnitt Beratung | Kachel verweist auf den Advisor | Advisor-Startseite | Beraterin (rig.js) |"
             echo "|---|---|---|---|---|---|"
-          } >> "$GITHUB_STEP_SUMMARY"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
           for z in $ZIELE; do
             p="${z%/}"; name="Live-Verzeichnis"; [ -z "$p" ] || name="Unterverzeichnis"
             adv=0; rig=0
-            hol "$p/smart-advisor/index.html" | head -c 400 | grep -q "Smart Advisor" && adv=1
-            hol "$p/smart-advisor/avatar/rig.js" | head -c 200 | grep -q "HETEC_AVATAR_RIG" && rig=1
+            case "$(hol "$p/smart-advisor/index.html" | head -c 400)" in *"Smart Advisor"*) adv=1;; esac
+            case "$(hol "$p/smart-advisor/avatar/rig.js" | head -c 200)" in *HETEC_AVATAR_RIG*) rig=1;; esac
             for f in index.html index-neu.html; do
               roh=$(hol "$p/$f" | tr -d '\r')
               if [ -z "$roh" ]; then
-                echo "| $name | $f | Datei nicht gefunden | - | $(ja $adv) | $(ja $rig) |" >> "$GITHUB_STEP_SUMMARY"
+                echo "| $name | $f | Datei nicht gefunden | - | $(ja $adv) | $(ja $rig) |" | tee -a "$GITHUB_STEP_SUMMARY"
                 continue
               fi
               a=0; b=0
-              printf '%s' "$roh" | grep -qF "$MARKE_A" && a=1
-              printf '%s' "$roh" | grep -qF "$MARKE_B" && b=1
-              echo "| $name | $f | $(ja $a) | $(ja $b) | $(ja $adv) | $(ja $rig) |" >> "$GITHUB_STEP_SUMMARY"
+              case "$roh" in *"$MARKE_A"*) a=1;; esac
+              case "$roh" in *"$MARKE_B"*) b=1;; esac
+              echo "| $name | $f | $(ja $a) | $(ja $b) | $(ja $adv) | $(ja $rig) |" | tee -a "$GITHUB_STEP_SUMMARY"
             done
           done
           echo "" >> "$GITHUB_STEP_SUMMARY"
