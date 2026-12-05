@@ -56,8 +56,8 @@ jobs:
             echo
             echo "Geprueft wird nur, ob der neue Abschnitt \"Beratung\" und der Ordner des Smart Advisors vorhanden sind."
             echo
-            echo "| Ort | Datei | Abschnitt Beratung | Kachel verweist auf den Advisor | Advisor-Startseite | Beraterin (rig.js) |"
-            echo "|---|---|---|---|---|---|"
+            echo "| Ort | Datei | Abschnitt Beratung | Kachel verweist auf den Advisor | Advisor-Startseite | Beraterin (rig.js) | unveraendert wie im Repo |"
+            echo "|---|---|---|---|---|---|---|"
           } | tee -a "$GITHUB_STEP_SUMMARY"
           for z in $ZIELE; do
             p="${z%/}"; name="Live-Verzeichnis"; [ -z "$p" ] || name="Unterverzeichnis"
@@ -67,13 +67,16 @@ jobs:
             for f in index.html index-neu.html; do
               roh=$(hol "$p/$f" | tr -d '\r')
               if [ -z "$roh" ]; then
-                echo "| $name | $f | Datei nicht gefunden | - | $(ja $adv) | $(ja $rig) |" | tee -a "$GITHUB_STEP_SUMMARY"
+                echo "| $name | $f | Datei nicht gefunden | - | $(ja $adv) | $(ja $rig) | - |" | tee -a "$GITHUB_STEP_SUMMARY"
                 continue
               fi
               a=0; b=0
               case "$roh" in *"$MARKE_A"*) a=1;; esac
               case "$roh" in *"$MARKE_B"*) b=1;; esac
-              echo "| $name | $f | $(ja $a) | $(ja $b) | $(ja $adv) | $(ja $rig) |" | tee -a "$GITHUB_STEP_SUMMARY"
+              gl=0; printf '%s' "$roh" | sha256sum | cut -c1-32 > /tmp/r.txt
+              sha256sum "$f" | cut -c1-32 > /tmp/l.txt 2>/dev/null || echo - > /tmp/l.txt
+              cmp -s /tmp/r.txt /tmp/l.txt && gl=1
+              echo "| $name | $f | $(ja $a) | $(ja $b) | $(ja $adv) | $(ja $rig) | $(ja $gl) |" | tee -a "$GITHUB_STEP_SUMMARY"
             done
           done
           echo "" >> "$GITHUB_STEP_SUMMARY"
