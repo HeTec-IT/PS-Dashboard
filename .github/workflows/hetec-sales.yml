@@ -1,7 +1,7 @@
 # Geschützte HeTec-Sales-Integrationsumgebung https://ps.hetec-gmbh.de/sales-test/ – läuft NUR auf dem Branch ops/hetec-sales.
 # Getrennt von o2-test (eigener Programmordner, eigene Mandanten). Programm verschlüsselt in ops/hetec-sales/paket.enc.
 # Entschlüsseln kann nur dieser Workflow (Schlüssel geschützt durch die vorhandenen Secrets). Bericht verschlüsselt.
-# Lauf 05.12.2026 (2): neuer Stand aus main (Abschnitt "Beratung", Kacheln nebeneinander).
+# Lauf 05.12.2026 (3): Archiv-Synchronisierung (Server), tolerante Kundensuche, Nutzungserfassung – nur Testumgebung (Paketschalter ohne-live).
 name: HeTec-Sales-Integration
 on:
   push:
@@ -34,6 +34,7 @@ jobs:
       FLOW_FOLGETERMIN: ${{ secrets.FLOW_FOLGETERMIN }}
       FLOW_FOLGETERMIN_12: ${{ secrets.FLOW_FOLGETERMIN_12 }}
       FLOW_TEST_EMPFAENGER: ${{ secrets.FLOW_TEST_EMPFAENGER }}
+      FLOW_ARCHIV_API_KEY: ${{ secrets.FLOW_ARCHIV_API_KEY }}   # optional: geheimer Wert für den Prüf-Flow (Kopfzeile X-HeTec-Flow-Key)
       LIVE_PASSWORT_DIEGO: ${{ secrets.LIVE_PASSWORT_DIEGO }}
       LIVE_PASSWORT_ANDREAS: ${{ secrets.LIVE_PASSWORT_ANDREAS }}
       LIVE_MODUS: ${{ vars.LIVE_MODUS }}   # offen | geschuetzt | entra (GitHub → Settings → Variables → Actions)
@@ -73,7 +74,7 @@ jobs:
         run: |
           test -f /tmp/bericht.json || echo '[{"schritt":"bericht","ergebnis":"fehlt"}]' > /tmp/bericht.json
           mkdir -p ops/hetec-sales/berichte
-          openssl cms -encrypt -aes256 -recip ops/ergebnis-empfaenger.pem -recip ops/ergebnis-empfaenger-2.pem -in /tmp/bericht.json -outform PEM -out "ops/hetec-sales/berichte/lauf-${GITHUB_RUN_ID}.cms"
+          openssl cms -encrypt -aes256 -recip ops/ergebnis-empfaenger.pem -recip ops/ergebnis-empfaenger-2.pem -recip ops/ergebnis-empfaenger-3.pem -in /tmp/bericht.json -outform PEM -out "ops/hetec-sales/berichte/lauf-${GITHUB_RUN_ID}.cms"
           shred -u /tmp/bericht.json; rm -rf /tmp/b
           git config user.name "hetec-sales-integration"; git config user.email "actions@users.noreply.github.com"
           git add ops/hetec-sales/berichte && git commit -q -m "HeTec Sales: Bericht (verschlüsselt) ${GITHUB_RUN_ID}" && git pull -q --rebase && git push -q
