@@ -1,0 +1,39 @@
+name: Geräte-Erkundung (temporär)
+on:
+  push:
+    branches: [geraete-erkundung]
+permissions:
+  contents: read
+jobs:
+  erkunden:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: o2-Katalogseiten abrufen
+        run: |
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36'
+          mkdir -p out
+          abruf() { curl --fail --silent --show-error --location --retry 2 --max-time 45 --user-agent "$UA" "$2" -o "out/$1.html" || echo "FEHLER $1"; ls -la "out/$1.html" || true; }
+          abruf samsung-vertrag 'https://www.o2online.de/e-shop/samsung?zielgruppe=bestandskunden'
+          abruf ohne-vertrag 'https://www.o2online.de/e-shop/handys-ohne-vertrag?ohne-tarif=ja&zielgruppe=bestandskunden'
+          abruf ohne-vertrag-36 'https://www.o2online.de/e-shop/handys-ohne-vertrag?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=36'
+          abruf ohne-vertrag-24 'https://www.o2online.de/e-shop/handys-ohne-vertrag?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24'
+          abruf samsung-ohne-24 'https://www.o2online.de/e-shop/samsung?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24'
+          abruf xiaomi-ohne-24 'https://www.o2online.de/e-shop/xiaomi?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24'
+          abruf google-ohne-24 'https://www.o2online.de/e-shop/google?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24'
+          for f in out/*.html; do
+            node -e '
+              const fs=require("fs"); const f=process.argv[1]; const h=fs.readFileSync(f,"utf8");
+              const m=h.match(/<script\b(?=[^>]*\bid=["\x27]pageValue["\x27])[^>]*>([\s\S]*?)<\/script>/i);
+              if(!m){console.log(f,"kein pageValue", h.length); process.exit(0);}
+              const j=JSON.parse(m[1]); fs.writeFileSync(f.replace(".html",".json"), JSON.stringify(j));
+              const hw=(j.tabs||[]).flatMap(t=>t.hwCatalogValue?.hardware||[]);
+              const by={}; for(const x of hw){const a=x.ecommerceProductValue?.attributes||{}; const k=(a.dimension165||"?")+"|"+(a.category||"?"); by[k]=(by[k]||0)+1;}
+              console.log(f, "hardware", hw.length, JSON.stringify(by));
+            ' "$f"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: o2-katalog
+          path: out/*.json
+          retention-days: 2
