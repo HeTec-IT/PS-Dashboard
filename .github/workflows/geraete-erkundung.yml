@@ -3,7 +3,7 @@ on:
   push:
     branches: [geraete-erkundung]
 permissions:
-  contents: read
+  contents: write
 jobs:
   erkunden:
     runs-on: ubuntu-latest
@@ -32,8 +32,22 @@ jobs:
               console.log(f, "hardware", hw.length, JSON.stringify(by));
             ' "$f"
           done
-      - uses: actions/upload-artifact@v4
-        with:
-          name: o2-katalog
-          path: out/*.json
-          retention-days: 2
+      - name: Kompakt sichern (temporärer Branch)
+        run: |
+          mkdir -p erkundung
+          for f in out/*.json; do
+            node -e '
+              const fs=require("fs"); const f=process.argv[1]; const j=JSON.parse(fs.readFileSync(f,"utf8"));
+              const hw=(j.tabs||[]).flatMap(t=>t.hwCatalogValue?.hardware||[]);
+              const base=require("path").basename(f,".json");
+              fs.writeFileSync("erkundung/"+base+"-beispiel.json", JSON.stringify(hw.slice(0,2),null,1));
+              const kurz=hw.map(h=>{const a=h.ecommerceProductValue?.attributes||{}; return {id:h.externalId,name:a.dimension164,marke:a.dimension165,kat:a.category,
+                preis:h.price, laufzeit:h.rateDurationValue, link:h.detailWwwAbsoluteCall?.constantPayload?.link?.uri, bild:h.imageUrl,
+                rest:Object.fromEntries(Object.entries(h).filter(([k])=>!["price","ecommerceProductValue","detailWwwAbsoluteCall","imageUrl","externalId","rateDurationValue"].includes(k)))};});
+              fs.writeFileSync("erkundung/"+base+"-kurz.json", JSON.stringify(kurz,null,1));
+              fs.writeFileSync("erkundung/"+base+"-schluessel.json", JSON.stringify({top:Object.keys(j), tab:Object.keys((j.tabs||[])[0]||{}), hwcat:Object.keys((j.tabs||[])[0]?.hwCatalogValue||{})},null,1));
+            ' "$f"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add erkundung && git commit -q -m "Erkundung: Katalogauszug" && git push -q
