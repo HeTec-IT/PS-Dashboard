@@ -87,7 +87,10 @@ export function geraetAus(h, marke) {
   const text = String(h.highlights || '').replace(/\s+/g, ' ').trim().slice(0, 400);
   const quelle = [h.imageUrl, h.imageUrlSmall].find(u => /^https:\/\/static\d*\.o9\.de\/[^?#]+\.(webp|png|jpe?g)$/i.test(String(u || ''))) || '';
   const slug = (marke + '-' + modell).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  return { id: String(h.externalId).replace(/\s+/g, ''), marke, modell, name, ...sp, preis, rate, anzahlung, uvp, bild: '', slug, bildQuelle: quelle,
+  // Produktfoto ohne Werbe-Aufkleber: Galeriebild 1 der Detailseite (Dateiname <urlName>-<farbe>-gallerybild-1)
+  const farbe = (/-\d{2,4}(?:gb|tb)-([a-z0-9-]+)-details$/i.exec(url.pathname) || [])[1] || '';
+  const galerie = h.urlName && farbe ? (String(h.urlName) + '-' + farbe + '-gallerybild-1').toLowerCase() : '';
+  return { id: String(h.externalId).replace(/\s+/g, ''), marke, modell, name, ...sp, preis, rate, anzahlung, uvp, bild: '', slug, bildQuelle: quelle, galerie,
     url: url.href, beliebt: Number(h.indexBySortingName?.BY_POPULARITY) || 999, profil: profil(marke, modell, preis, text) };
 }
 
@@ -129,7 +132,15 @@ const jetzt = () => {
 
 // Ein Foto je Modell aus dem o2 Shop laden und unter smart-advisor/bilder/<modell>.<endung> ablegen (nur neue Modelle).
 // Nicht mehr verwendete Fotos werden entfernt. Fehlt ein Foto, zeigt der Smart Advisor die Geräte-Illustration.
-export async function bilderLaden(geraete, laden) {
+export function galerieBild(html, name) {
+  if (!name) return '';
+  const re = /https:\/\/static\d*\.o9\.de\/resource\/blob\/\d+\/[0-9a-f]+\/png\/([a-z0-9-]+)-data\.webp/gi;
+  let m;
+  while ((m = re.exec(html))) if (m[1].toLowerCase() === name) return m[0];
+  return '';
+}
+
+export async function bilderLaden(geraete, laden, seite) {
   await mkdir(BILDER, { recursive: true });
   const vorhanden = new Set(await readdir(BILDER).catch(() => []));
   const benutzt = new Set();
@@ -137,7 +148,9 @@ export async function bilderLaden(geraete, laden) {
     const ext = (/\.(webp|png|jpe?g)$/i.exec(g.bildQuelle || '') || [])[1];
     const datei = ext ? g.slug + '.' + ext.toLowerCase().replace('jpeg', 'jpg') : '';
     if (datei && !vorhanden.has(datei) && laden) {
-      try { laden(g.bildQuelle, new URL(datei, BILDER)); const st = await stat(new URL(datei, BILDER)); if (st.size < 800 || st.size > 1500000) throw new Error('Größe'); vorhanden.add(datei); }
+      let quelle = g.bildQuelle;
+      if (seite && g.galerie && /\.webp$/.test(datei)) { try { quelle = galerieBild(seite(g.url), g.galerie) || quelle; } catch { /* Katalogbild */ } }
+      try { laden(quelle, new URL(datei, BILDER)); const st = await stat(new URL(datei, BILDER)); if (st.size < 800 || st.size > 1500000) throw new Error('Größe'); vorhanden.add(datei); }
       catch { await rm(new URL(datei, BILDER), { force: true }); }
     }
     if (datei && vorhanden.has(datei)) { g.bild = 'bilder/' + datei; benutzt.add(datei); }
@@ -146,7 +159,7 @@ export async function bilderLaden(geraete, laden) {
 }
 
 export async function speichern(geraete) {
-  geraete = geraete.map(({ slug, bildQuelle, ...g }) => g);
+  geraete = geraete.map(({ slug, bildQuelle, galerie, ...g }) => g);
   let alt = null;
   try { alt = JSON.parse(await readFile(DATEI, 'utf8')); } catch { alt = null; }
   pruefen(geraete, alt);
@@ -166,8 +179,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     };
     const geraete = sammle(Object.entries(QUELLEN).map(([marke, url]) => [marke, abruf(url)]));
     pruefen(geraete, null);
-    await bilderLaden(geraete, (url, ziel) => execFileSync('curl', ['--fail', '--silent', '--show-error', '--location', '--retry', '2', '--max-time', '30',
-      '--user-agent', UA, '--output', ziel.pathname, url]));
+    await bilderLaden(geraete, (url, ziel) => {
+      execFileSync('curl', ['--fail', '--silent', '--show-error', '--location', '--retry', '2', '--max-time', '30', '--user-agent', UA, '--output', ziel.pathname, url]);
+      // auf höchstens 360 px verkleinern (ImageMagick auf dem Runner); ohne ImageMagick bleibt das Original
+      try { execFileSync('convert', [ziel.pathname, '-resize', '360x360>', '-quality', '82', ziel.pathname]); } catch { /* Original behalten */ }
+    }, url => execFileSync('curl', ['--fail', '--silent', '--location', '--retry', '1', '--max-time', '45', '--user-agent', UA, url], { encoding: 'utf8', maxBuffer: 16000000 }));
     await speichern(geraete);
     await rm(DEBUG, { force: true });
     console.log(geraete.length + ' Geräte aktualisiert: ' + ['Google', 'Samsung', 'Xiaomi'].map(m => m + ' ' + geraete.filter(g => g.marke === m).length).join(', '));
