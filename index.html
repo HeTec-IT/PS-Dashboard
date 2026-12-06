@@ -1189,7 +1189,7 @@
          Bei neuer Version: APP_VERSION unten hochsetzen. Fertig.
          ══════════════════════════════════════════════════════════════════════ -->
     <script>
-    window.APP_VERSION = '55.174';
+    window.APP_VERSION = '55.175';
     // ── v55.20: gemeinsame Helfer (Flacker-Fix / Wiederherstellung) ─────────
     // Frist der automatischen Wiederherstellung: EIN Wert fuer Pruefung UND Anzeige.
     window.__PS_RESTORE_WINDOW_MS = 5 * 60 * 1000;
@@ -4465,6 +4465,18 @@ body:not(.pdf-share-mode) .sit-card-grid[data-sit-chips] .canvas-lines{ display:
 .sit-chip-block .sit-chip.p{ border-color:var(--b); color:var(--b); }
 .sit-chip-block .sit-chip.p.on{ background:var(--b); border-color:var(--b); color:#fff; }
 .sit-chip.o2{ --b:#1457E6; } .sit-chip.tk{ --b:#E20074; } .sit-chip.vf{ --b:#E60000; } .sit-chip.oo{ --b:#0A1F5C; } .sit-chip.an{ --b:#15803D; }
+/* v55.175: Schnellauswahl Vorschlag 4 – Bereiche einheitlich im Pencil-Selling-Navy, Marken als Logo-Kacheln (Logos lokal unter assets/logos/) */
+.sit-chip-block.c1,.sit-chip-block.c2,.sit-chip-block.c3{ --c:#E3E8EF; --cd:#142B44; --t:#EEF2F7; border:1.5px solid #E3E8EF; overflow:hidden; box-shadow:0 1px 3px rgba(15,27,45,.05); }
+.sit-chip-block > .sit-chip-title{ margin:-12px -14px 0; padding:10px 14px; background:#F3F6FA; border-bottom:1px solid #E3E8EF; color:#142B44; }
+.sit-chip-block > .sit-chip-title i{ background:transparent; color:#142B44; }
+.sit-chip-row:has(.sit-tile){ align-items:center; }
+.sit-tile{ position:relative; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; min-width:86px; min-height:74px; padding:8px 8px 6px; border-radius:14px; border:1.5px solid #e2e8f0; background:#fff; font-size:12px; font-weight:700; color:#0F1B2D; cursor:pointer; font-family:inherit; touch-action:manipulation; }
+.sit-tile img{ display:block; height:36px; width:auto; max-width:56px; object-fit:contain; pointer-events:none; -webkit-user-drag:none; }
+.sit-tile.samsung img{ height:auto; width:60px; max-width:60px; }
+.sit-tile.disney-plus img{ height:30px; }
+.sit-tile.xiaomi img, .sit-tile.\31 und1 img{ height:32px; }
+.sit-tile.on{ border:2px solid #142B44; padding:7.5px 7.5px 5.5px; box-shadow:0 0 0 3px rgba(20,43,68,.10); }
+.sit-tile.on::after{ content:''; position:absolute; top:4px; right:4px; width:15px; height:15px; border-radius:50%; background:#142B44 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/9px no-repeat; }
 .sit-hint{ display:flex; gap:9px; align-items:flex-start; margin-top:8px; background:#FFF7E6; border:1.5px solid #F5C26B; border-radius:11px; padding:8px 10px; font-size:12px; line-height:1.35; font-weight:600; color:#7A4A06; }
 .sit-hint i{ flex:none; width:18px; height:18px; border-radius:99px; background:#B45309; color:#fff; font-style:normal; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; }
 .sit-hh{ margin:8px 0 0; }
@@ -4483,6 +4495,8 @@ body:not(.pdf-share-mode) .sit-card-grid[data-sit-chips] .canvas-lines{ display:
   body:not(.pdf-share-mode) .situation-view-wrapper .sit-chips-panel{ --k:clamp(0px,calc(100vh - 800px),300px); overflow-y:auto; overscroll-behavior:contain; gap:10px; align-content:stretch; grid-auto-rows:1fr; padding-bottom:0; margin-bottom:56px; }
   body:not(.pdf-share-mode) .situation-view-wrapper .sit-chip-block > div:not(.sit-chip-title){ flex:1 1 auto; display:flex; flex-direction:column; justify-content:center; }
   body:not(.pdf-share-mode) .situation-view-wrapper .sit-chip-block{ padding:calc(6px + var(--k)*0.03) 10px; gap:calc(4px + var(--k)*0.02); }
+  body:not(.pdf-share-mode) .situation-view-wrapper .sit-chip-block > .sit-chip-title{ margin:calc(-6px - var(--k)*0.03) -10px 0; padding:calc(6px + var(--k)*0.02) 10px; }
+  body:not(.pdf-share-mode) .situation-view-wrapper .sit-tile{ min-height:calc(62px + var(--k)*0.05); padding-top:5px; padding-bottom:4px; }
   body:not(.pdf-share-mode) .situation-view-wrapper .sit-chip-title{ font-size:calc(12.5px + var(--k)*0.01); }
   body:not(.pdf-share-mode) .situation-view-wrapper .sit-chip-title i{ width:22px; height:22px; }
   body:not(.pdf-share-mode) .situation-view-wrapper .sit-chip-label{ margin-bottom:calc(3px + var(--k)*0.02); font-size:calc(10px + var(--k)*0.008); }
@@ -10371,6 +10385,9 @@ const SIT_CHIP_BLOCKS = [{
 }];
 // v55.106: Markenfarben der Anbieter-Chips
 const SIT_BRAND = { 'o2': 'o2', 'Telekom': 'tk', 'Vodafone': 'vf', '1&1': 'oo', 'Andere': 'an' };
+// v55.175: Logo-Kacheln (Vorschlag 4) – Dateien lokal unter assets/logos/<name>.png; Beschriftung bleibt unter dem Logo
+const SIT_LOGO = { 'o2': 'o2', 'Telekom': 'telekom', 'Vodafone': 'vodafone', '1&1': '1und1', 'iPhone': 'iphone', 'Samsung': 'samsung', 'Pixel': 'pixel', 'Xiaomi': 'xiaomi', 'Netflix': 'netflix', 'Disney+': 'disney-plus' };
+const SIT_LOGO_GROUPS = { anb: 1, handy: 1, tvwichtig: 1 };
 // Text in der Stift-Leiste je Thema (v55.90)
 const SIT_NOTE_LABELS = {
   'Anbieter': 'Anderer Anbieter / Notiz …',
@@ -11219,12 +11236,22 @@ function SitChipsPanel({ sel, onToggle, onNote, custom, ink, cost }) {
   return h('div', { className: 'sit-chips-panel custom-scrollbar' }, SIT_CHIP_BLOCKS.map(b => h('div', { key: b.title, className: 'sit-chip-block ' + (b.cat || '') }, h('div', { className: 'sit-chip-title' }, h('i', null, h(Icon, { d: b.icon, size: 15 })), sitT(b.title)), b.groups.map(gid => {
     const g = SIT_CHIP_GROUPS.find(x => x.id === gid);
     const cur = sel[g.id] || [];
-    return h('div', { key: g.id }, h('div', { className: 'sit-chip-label' }, sitT(g.label)), h('div', { className: 'sit-chip-row' }, g.opts.map(o => h('button', {
-      key: o[0],
-      type: 'button',
-      className: 'sit-chip' + (g.id === 'anb' ? ' p ' + (SIT_BRAND[o[0]] || '') : '') + (cur.includes(o[0]) ? ' on' : ''),
-      onClick: () => onToggle(g, o[0])
-    }, sitT(o[0])))), g.id === 'tv' && cur.includes('Kabel') ? h('div', { className: 'sit-hint' }, h('i', null, 'i'), h('span', null, sitT('Kabel zahlt der Kunde in der Regel separat (Kabelgebühren). Das spart er ggf., wenn er bei uns einen Vertrag abschließt.'))) : null, b.bars[gid] ? bar(b.bars[gid]) : null, b.plabel && b.plabel[gid] ? h('div', { className: 'sit-chip-label sit-hh' }, sitT(b.plabel[gid])) : null, prices(b, gid));
+    return h('div', { key: g.id }, h('div', { className: 'sit-chip-label' }, sitT(g.label)), h('div', { className: 'sit-chip-row' }, g.opts.map(o => {
+      const lg = SIT_LOGO_GROUPS[g.id] && SIT_LOGO[o[0]];
+      const on = cur.includes(o[0]);
+      return lg ? h('button', {
+        key: o[0],
+        type: 'button',
+        className: 'sit-tile ' + lg + (on ? ' on' : ''),
+        'aria-pressed': on,
+        onClick: () => onToggle(g, o[0])
+      }, h('img', { src: 'assets/logos/' + lg + '.png', alt: '', draggable: false, onError: e => { e.currentTarget.style.display = 'none'; } }), h('span', null, sitT(o[0]))) : h('button', {
+        key: o[0],
+        type: 'button',
+        className: 'sit-chip' + (on ? ' on' : ''),
+        onClick: () => onToggle(g, o[0])
+      }, sitT(o[0]));
+    })), g.id === 'tv' && cur.includes('Kabel') ? h('div', { className: 'sit-hint' }, h('i', null, 'i'), h('span', null, sitT('Kabel zahlt der Kunde in der Regel separat (Kabelgebühren). Das spart er ggf., wenn er bei uns einen Vertrag abschließt.'))) : null, b.bars[gid] ? bar(b.bars[gid]) : null, b.plabel && b.plabel[gid] ? h('div', { className: 'sit-chip-label sit-hh' }, sitT(b.plabel[gid])) : null, prices(b, gid));
   }))), cost && !cost.compact ? h(SitSumBar, { rows: cost.rows, pers: cost.pers }) : null);
 }
 // v55.91: Preisfelder direkt in der jeweiligen Kategorie (Stift schreibt ins Feld = Scribble, Tippen, Ziffernblock)
