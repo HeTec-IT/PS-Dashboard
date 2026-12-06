@@ -1,0 +1,48 @@
+name: Smart-Advisor-Geräte aktualisieren
+
+# HeTec Smart Advisor: Samsung, Xiaomi und Google aus dem o2 Online-Shop (Bestandskunden, ohne Tarif, 24 Monate).
+# Schreibt smart-advisor/geraete.json; bei unplausiblem Ergebnis bleibt die letzte gültige Datei.
+on:
+  schedule:
+    - cron: '15 11 * * *'   # 12:15 Uhr (Winterzeit), in der Sommerzeit 13:15 Uhr
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/smart-advisor-geraete.mjs'
+      - '.github/workflows/smart-advisor-geraete.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: smart-advisor-geraete
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Geräte vom o2 Shop holen
+        run: node scripts/smart-advisor-geraete.mjs
+      - name: Speichern
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add smart-advisor/geraete.json smart-advisor/bilder
+          if [ -e smart-advisor-debug.txt ]; then git add smart-advisor-debug.txt; else git rm -q --cached --ignore-unmatch smart-advisor-debug.txt; fi
+          git diff --cached --quiet && exit 0
+          git commit -m "Smart-Advisor-Geräte aktualisiert"
+          for i in 1 2 3 4 5 6; do
+            git pull --rebase -X theirs -q && git push && exit 0
+            echo "Push-Konflikt, Versuch $i - warte und versuche erneut"
+            git rebase --abort 2>/dev/null || true
+            sleep $((RANDOM % 12 + 4))
+          done
+          exit 1
