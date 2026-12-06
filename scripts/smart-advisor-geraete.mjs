@@ -3,7 +3,7 @@
 // Ergebnis: smart-advisor/geraete.json (wird täglich von der GitHub Action „Smart-Advisor-Geräte aktualisieren“ erneuert).
 // Ungültiges oder unplausibles Ergebnis: die zuletzt gültige Datei bleibt unverändert, der Schritt schlägt fehl.
 import { execFileSync } from 'node:child_process';
-import { readFile, writeFile, rm } from 'node:fs/promises';
+import { readFile, writeFile, rm, mkdir, readdir, stat } from 'node:fs/promises';
 
 export const MONATE = 24;
 export const QUELLEN = {
@@ -14,6 +14,7 @@ export const QUELLEN = {
 const BASIS = 'https://www.o2online.de';
 const DATEI = new URL('../smart-advisor/geraete.json', import.meta.url);
 const DEBUG = new URL('../smart-advisor-debug.txt', import.meta.url);
+const BILDER = new URL('../smart-advisor/bilder/', import.meta.url); // Gerätefotos lokal (keine externen Bild-URLs in der App)
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36';
 const PREIS_MIN = 80, PREIS_MAX = 3500;
 const MINDEST = { Samsung: 3, Xiaomi: 2, Google: 2 };
@@ -84,8 +85,9 @@ export function geraetAus(h, marke) {
   const modell = bereinigeModell(marke, roh);
   const name = (marke === 'Xiaomi' ? '' : marke + ' ') + modell;
   const text = String(h.highlights || '').replace(/\s+/g, ' ').trim().slice(0, 400);
-  const bild = /^https:\/\/static\d*\.o9\.de\//.test(String(h.imageUrl || '')) ? h.imageUrl : '';
-  return { id: String(h.externalId).replace(/\s+/g, ''), marke, modell, name, ...sp, preis, rate, anzahlung, uvp, bild,
+  const quelle = [h.imageUrlSmall, h.imageUrl].find(u => /^https:\/\/static\d*\.o9\.de\/[^?#]+\.(webp|png|jpe?g)$/i.test(String(u || ''))) || '';
+  const slug = (marke + '-' + modell).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return { id: String(h.externalId).replace(/\s+/g, ''), marke, modell, name, ...sp, preis, rate, anzahlung, uvp, bild: '', slug, bildQuelle: quelle,
     url: url.href, beliebt: Number(h.indexBySortingName?.BY_POPULARITY) || 999, profil: profil(marke, modell, preis, text) };
 }
 
@@ -125,7 +127,26 @@ const jetzt = () => {
   return { datum, stand: `${datum} ${zeit}` };
 };
 
+// Ein Foto je Modell aus dem o2 Shop laden und unter smart-advisor/bilder/<modell>.<endung> ablegen (nur neue Modelle).
+// Nicht mehr verwendete Fotos werden entfernt. Fehlt ein Foto, zeigt der Smart Advisor die Geräte-Illustration.
+export async function bilderLaden(geraete, laden) {
+  await mkdir(BILDER, { recursive: true });
+  const vorhanden = new Set(await readdir(BILDER).catch(() => []));
+  const benutzt = new Set();
+  for (const g of geraete) {
+    const ext = (/\.(webp|png|jpe?g)$/i.exec(g.bildQuelle || '') || [])[1];
+    const datei = ext ? g.slug + '.' + ext.toLowerCase().replace('jpeg', 'jpg') : '';
+    if (datei && !vorhanden.has(datei) && laden) {
+      try { laden(g.bildQuelle, new URL(datei, BILDER)); const st = await stat(new URL(datei, BILDER)); if (st.size < 800 || st.size > 1500000) throw new Error('Größe'); vorhanden.add(datei); }
+      catch { await rm(new URL(datei, BILDER), { force: true }); }
+    }
+    if (datei && vorhanden.has(datei)) { g.bild = 'bilder/' + datei; benutzt.add(datei); }
+  }
+  for (const f of vorhanden) if (!benutzt.has(f)) await rm(new URL(f, BILDER), { force: true });
+}
+
 export async function speichern(geraete) {
+  geraete = geraete.map(({ slug, bildQuelle, ...g }) => g);
   let alt = null;
   try { alt = JSON.parse(await readFile(DATEI, 'utf8')); } catch { alt = null; }
   pruefen(geraete, alt);
@@ -144,6 +165,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       return cache.get(u);
     };
     const geraete = sammle(Object.entries(QUELLEN).map(([marke, url]) => [marke, abruf(url)]));
+    pruefen(geraete, null);
+    await bilderLaden(geraete, (url, ziel) => execFileSync('curl', ['--fail', '--silent', '--show-error', '--location', '--retry', '2', '--max-time', '30',
+      '--user-agent', UA, '--output', ziel.pathname, url]));
     await speichern(geraete);
     await rm(DEBUG, { force: true });
     console.log(geraete.length + ' Geräte aktualisiert: ' + ['Google', 'Samsung', 'Xiaomi'].map(m => m + ' ' + geraete.filter(g => g.marke === m).length).join(', '));

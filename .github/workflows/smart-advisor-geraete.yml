@@ -7,7 +7,7 @@ on:
     - cron: '15 11 * * *'   # 12:15 Uhr (Winterzeit), in der Sommerzeit 13:15 Uhr
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, smart-advisor-geraete]   # Branch-Eintrag nur bis zum Merge (erste Fotos)
     paths:
       - 'scripts/smart-advisor-geraete.mjs'
       - '.github/workflows/smart-advisor-geraete.yml'
@@ -35,7 +35,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git add smart-advisor/geraete.json
+          git add smart-advisor/geraete.json smart-advisor/bilder
           if [ -e smart-advisor-debug.txt ]; then git add smart-advisor-debug.txt; else git rm -q --cached --ignore-unmatch smart-advisor-debug.txt; fi
           git diff --cached --quiet && exit 0
           git commit -m "Smart-Advisor-Geräte aktualisiert"
