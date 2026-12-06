@@ -85,7 +85,7 @@ export function geraetAus(h, marke) {
   const modell = bereinigeModell(marke, roh);
   const name = (marke === 'Xiaomi' ? '' : marke + ' ') + modell;
   const text = String(h.highlights || '').replace(/\s+/g, ' ').trim().slice(0, 400);
-  const quelle = [h.imageUrlSmall, h.imageUrl].find(u => /^https:\/\/static\d*\.o9\.de\/[^?#]+\.(webp|png|jpe?g)$/i.test(String(u || ''))) || '';
+  const quelle = [h.imageUrl, h.imageUrlSmall].find(u => /^https:\/\/static\d*\.o9\.de\/[^?#]+\.(webp|png|jpe?g)$/i.test(String(u || ''))) || '';
   const slug = (marke + '-' + modell).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   return { id: String(h.externalId).replace(/\s+/g, ''), marke, modell, name, ...sp, preis, rate, anzahlung, uvp, bild: '', slug, bildQuelle: quelle,
     url: url.href, beliebt: Number(h.indexBySortingName?.BY_POPULARITY) || 999, profil: profil(marke, modell, preis, text) };
