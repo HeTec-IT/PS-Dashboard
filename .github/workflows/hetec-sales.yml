@@ -40,6 +40,9 @@ jobs:
       LIVE_PASSWORT_ANDREAS: ${{ secrets.LIVE_PASSWORT_ANDREAS }}
       LIVE_MODUS: ${{ vars.LIVE_MODUS }}   # offen | geschuetzt | entra (GitHub → Settings → Variables → Actions)
       FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      NOTFALL_PFAD: ${{ secrets.NOTFALL_PFAD }}                 # Notfallzugang: geheimer Adressteil (≥ 24 Zeichen) – ohne Secret aus
+      NOTFALL_PASSWORT: ${{ secrets.NOTFALL_PASSWORT }}         # Notfallzugang: Passwort (auf dem Server nur als bcrypt-Hash)
+      NOTFALL_EMAIL: ${{ secrets.NOTFALL_EMAIL }}               # optional, Standard d.dasilva@hetec-gmbh.de
       GRAPH_CLIENT_ID: ${{ secrets.GRAPH_CLIENT_ID }}           # Microsoft Graph (PDF-Archiv): App-Registrierung „HeTec Sales Archiv“ – ohne Secrets nur Simulation
       GRAPH_DRIVE_ID: ${{ secrets.GRAPH_DRIVE_ID }}             # Dokumentbibliothek des Pencil-Selling-Archivs
       GRAPH_SITE_ID: ${{ secrets.GRAPH_SITE_ID }}
