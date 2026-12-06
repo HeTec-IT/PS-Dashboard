@@ -88,8 +88,7 @@ export function geraetAus(h, marke) {
   const quelle = [h.imageUrl, h.imageUrlSmall].find(u => /^https:\/\/static\d*\.o9\.de\/[^?#]+\.(webp|png|jpe?g)$/i.test(String(u || ''))) || '';
   const slug = (marke + '-' + modell).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   // Produktfoto ohne Werbe-Aufkleber: Galeriebild 1 der Detailseite (Dateiname <urlName>-<farbe>-gallerybild-1)
-  const farbe = (/-\d{2,4}(?:gb|tb)-([a-z0-9-]+)-details$/i.exec(url.pathname) || [])[1] || '';
-  const galerie = h.urlName && farbe ? (String(h.urlName) + '-' + farbe + '-gallerybild-1').toLowerCase() : '';
+  const galerie = ((/\/([a-z0-9-]+?)-\d{2,4}(?:gb|tb)-[a-z0-9-]+-details$/i.exec(url.pathname) || [])[1] || '').toLowerCase();
   return { id: String(h.externalId).replace(/\s+/g, ''), marke, modell, name, ...sp, preis, rate, anzahlung, uvp, bild: '', slug, bildQuelle: quelle, galerie,
     url: url.href, beliebt: Number(h.indexBySortingName?.BY_POPULARITY) || 999, profil: profil(marke, modell, preis, text) };
 }
@@ -132,12 +131,18 @@ const jetzt = () => {
 
 // Ein Foto je Modell aus dem o2 Shop laden und unter smart-advisor/bilder/<modell>.<endung> ablegen (nur neue Modelle).
 // Nicht mehr verwendete Fotos werden entfernt. Fehlt ein Foto, zeigt der Smart Advisor die Geräte-Illustration.
-export function galerieBild(html, name) {
-  if (!name) return '';
+// Galeriebild 1 des Geräts: Dateiname <modell>-<farbe>-gallerybild-1 (kürzester Treffer = das Gerät selbst, kein Zubehör)
+export function galerieBild(html, basis) {
+  if (!basis) return '';
   const re = /https:\/\/static\d*\.o9\.de\/resource\/blob\/\d+\/[0-9a-f]+\/png\/([a-z0-9-]+)-data\.webp/gi;
-  let m;
-  while ((m = re.exec(html))) if (m[1].toLowerCase() === name) return m[0];
-  return '';
+  let m, best = '', bestLen = 1e9;
+  while ((m = re.exec(html))) {
+    const n = m[1].toLowerCase();
+    if (!n.startsWith(basis + '-') || !n.endsWith('-gallerybild-1')) continue;
+    const rest = n.length - basis.length;
+    if (rest < bestLen) { best = m[0]; bestLen = rest; }
+  }
+  return best;
 }
 
 export async function bilderLaden(geraete, laden, seite) {
@@ -149,7 +154,8 @@ export async function bilderLaden(geraete, laden, seite) {
     const datei = ext ? g.slug + '.' + ext.toLowerCase().replace('jpeg', 'jpg') : '';
     if (datei && !vorhanden.has(datei) && laden) {
       let quelle = g.bildQuelle;
-      if (seite && g.galerie && /\.webp$/.test(datei)) { try { quelle = galerieBild(seite(g.url), g.galerie) || quelle; } catch { /* Katalogbild */ } }
+      if (seite && g.galerie && /\.webp$/.test(datei)) { try { quelle = galerieBild(seite(g.url), g.galerie) || quelle; } catch (e) { console.log('Detailseite nicht lesbar: ' + g.name + ' ' + e.message); } }
+      console.log('Foto ' + g.slug + ': ' + (quelle === g.bildQuelle ? 'Katalogbild' : 'Galeriebild') + ' (' + g.galerie + ')');
       try { laden(quelle, new URL(datei, BILDER)); const st = await stat(new URL(datei, BILDER)); if (st.size < 800 || st.size > 1500000) throw new Error('Größe'); vorhanden.add(datei); }
       catch { await rm(new URL(datei, BILDER), { force: true }); }
     }
