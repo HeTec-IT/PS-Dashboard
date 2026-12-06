@@ -1101,7 +1101,7 @@
          Bei neuer Version: APP_VERSION unten hochsetzen. Fertig.
          ══════════════════════════════════════════════════════════════════════ -->
     <script>
-    window.APP_VERSION = '56.0-beta.14';
+    window.APP_VERSION = '56.0-beta.15';
     // ── v55.20: gemeinsame Helfer (Flacker-Fix / Wiederherstellung) ─────────
     // Frist der automatischen Wiederherstellung: EIN Wert fuer Pruefung UND Anzeige.
     window.__PS_RESTORE_WINDOW_MS = 5 * 60 * 1000;
@@ -11211,7 +11211,7 @@ function PsHvModal() {
     h('span', { style: { flexShrink: 0, width: '16px', height: '16px', borderRadius: '50%', background: ok ? '#DCFCE7' : '#FEE2E2', color: ok ? '#15803D' : '#B91C1C', fontSize: '11px', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '1px' } }, ok ? '✓' : '×'), t)));
   const titel = t => h('div', { style: { fontSize: '10.5px', fontWeight: 800, letterSpacing: '.08em', textTransform: 'uppercase', color: MUTED, margin: '2px 0 7px' } }, t);
   const schnell = [499, 799, 1199, 1499, 1999];
-  return h('div', { className: 'no-print', onClick: () => setOffen(false), style: { position: 'fixed', inset: 0, zIndex: 10700, background: 'rgba(15,27,45,.55)', backdropFilter: 'blur(3px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' } },
+  return h('div', { className: 'no-print', onClick: () => setOffen(false), style: { position: 'fixed', inset: 0, zIndex: 100100, background: 'rgba(15,27,45,.55)', backdropFilter: 'blur(3px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' } },
     h('div', { role: 'dialog', 'aria-label': 'o2 Handy-Versicherung', onClick: e => e.stopPropagation(), style: { background: '#fff', width: '100%', maxWidth: '860px', maxHeight: '94vh', overflow: 'auto', borderRadius: '20px', boxShadow: '0 24px 60px rgba(0,0,0,.3)' } },
       h('div', { style: { background: NAVY, color: '#fff', padding: '16px 20px', display: 'flex', alignItems: 'center', gap: '12px', position: 'sticky', top: 0, zIndex: 1 } },
         h('div', { style: { width: '40px', height: '40px', borderRadius: '12px', background: 'rgba(255,255,255,.14)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }, dangerouslySetInnerHTML: { __html: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>' } }),
@@ -29572,7 +29572,7 @@ const psGeraetBlock = (g, gross) => psH("div", {
     fontSize: '12px',
     color: '#64748b'
   }
-}, 'Speicher ' + g.speicher + ' · ohne Tarif'), psH("div", {
+}, 'Speicher ' + g.speicher), psH("div", {
   style: {
     display: 'flex',
     alignItems: 'baseline',
@@ -29586,24 +29586,60 @@ const psGeraetBlock = (g, gross) => psH("div", {
     fontWeight: 900,
     color: '#0f172a'
   }
-}, psEmpGeld(g.rate)), psH("span", {
+}, 'ab ' + psEmpGeld(g.preis)), psH("span", {
   style: {
     fontSize: '13px',
     fontWeight: 700,
     color: '#475569'
   }
-}, '/ Monat · ' + PS_EMP_RATEN + ' Monate')), psH("div", {
+}, 'ohne Tarif')), psH("div", {
   style: {
     fontSize: '13px',
     fontWeight: 700,
     color: '#0f766e'
   }
-}, 'Einmalig ' + psEmpGeld(g.anzahlung) + ' Anzahlung'), psH("div", {
+}, 'oder ' + psEmpRatenText(g, PS_EMP_RATEN)), psH("div", {
   style: {
     fontSize: '11px',
     color: '#64748b'
   }
-}, 'Gerätepreis ' + psEmpGeld(g.preis) + (Number.isFinite(g.rate24) ? ' · 24 Monate: ' + psEmpGeld(g.rate24) + ' / Monat + ' + psEmpGeld(g.anzahlung24) + ' einmalig' : ''))));
+}, 'oder ' + psEmpRatenText(g, 24)), psEmpHvKnopf(g)));
+// v55.178: Raten aus dem o2 Shop (rate/anzahlung = 36 Monate, rate24/anzahlung24), sonst berechnet
+const psEmpRatenText = (g, monate) => {
+  const r = monate === 24 ? g.rate24 : g.rate;
+  const a = monate === 24 ? g.anzahlung24 : g.anzahlung;
+  const rate = r > 0 ? r : Math.round(((g.preis || 0) - 1) / monate * 100) / 100;
+  const anz = r > 0 && a >= 0 ? a : 1;
+  return psEmpGeld(rate) + ' / Monat · ' + monate + ' Monate' + (anz > 0 ? ' + ' + psEmpGeld(anz) + ' einmalig' : '');
+};
+// v55.178: o2 Handy-Versicherung zur Empfehlung (Beitrag laut Preisstaffel, öffnet die Verkaufshilfe)
+const psEmpHvKnopf = g => {
+  const st = typeof psHvStufe === 'function' && g.preis > 0 ? psHvStufe(g.preis) : null;
+  if (!st) return null;
+  return psH("button", {
+    type: 'button',
+    onClick: ev => {
+      ev.stopPropagation();
+      try {
+        if (window.psHvOeffnen) window.psHvOeffnen(g.preis);
+      } catch (_) {}
+    },
+    onDoubleClick: ev => ev.stopPropagation(),
+    style: {
+      alignSelf: 'flex-start',
+      marginTop: '4px',
+      padding: '4px 10px',
+      borderRadius: '999px',
+      border: '1px solid #cbd5e1',
+      background: '#ffffff',
+      color: '#0f172a',
+      fontSize: '12px',
+      fontWeight: 700,
+      cursor: 'pointer',
+      fontFamily: 'inherit'
+    }
+  }, 'o2 Handy-Versicherung: ' + psEmpGeld(st.monat) + ' / Monat');
+};
 const psEmpText = g => g.name + (g.speicher ? ' ' + g.speicher : '');
 // Zeile "Übernehmen in: Angebot 1 | 2 | 3": Gerät als Text ins gewählte Angebot, Anzahlung zu "Einmalig" (Monatlich bleibt frei)
 const psUebernehmenZeile = (td, onUebernehmen, g) => psH("div", {
