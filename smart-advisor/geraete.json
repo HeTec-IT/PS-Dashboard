@@ -7,7 +7,7 @@
  "zielgruppe": "bestandskunden",
  "monate": 24,
  "geprueft": "06.12.2026",
- "stand": "06.12.2026 21:56",
+ "stand": "06.12.2026 22:17",
  "geaendertAm": "06.12.2026",
  "geraete": [
   {
@@ -21,7 +21,7 @@
    "rate": 20,
    "anzahlung": 7,
    "uvp": 487,
-   "bild": "https://static2.o9.de/resource/blob/2188102/ecaeec87805c503a6a1fc960a63ca3ad/png/article-item-4510-320257-00-imagemed-picture-data.webp",
+   "bild": "bilder/google-pixel-10a.webp",
    "url": "https://www.o2online.de/e-shop/google/google-pixel-10a-128gb-obsidian-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 85,
    "profil": {
@@ -46,7 +46,7 @@
    "rate": 29,
    "anzahlung": 7,
    "uvp": 703,
-   "bild": "https://static2.o9.de/resource/blob/2069204/76b9d5bcdc48cfe680eaf0682d074088/png/article-item-4510-320211-00-imagemed-picture-data.webp",
+   "bild": "bilder/google-pixel-10.webp",
    "url": "https://www.o2online.de/e-shop/google/google-pixel-10-128gb-obsidian-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 68,
    "profil": {
@@ -71,7 +71,7 @@
    "rate": 37.5,
    "anzahlung": 1,
    "uvp": 901,
-   "bild": "https://static2.o9.de/resource/blob/2320596/846fd960e877033173999f13dce979f4/png/article-item-frost-imagemed-mit-yt-stoerer-picture-data.webp",
+   "bild": "bilder/google-pixel-11.webp",
    "url": "https://www.o2online.de/e-shop/google/google-pixel-11-256gb-frost-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 30,
    "profil": {
@@ -96,7 +96,7 @@
    "rate": 40.5,
    "anzahlung": 1,
    "uvp": 973,
-   "bild": "https://static2.o9.de/resource/blob/2069258/58a1ea7674a178a9bcdb274d1bedb38b/png/article-item-4510-320216-00-imagemed-picture-data.webp",
+   "bild": "bilder/google-pixel-10-pro.webp",
    "url": "https://www.o2online.de/e-shop/google/google-pixel-10-pro-128gb-obsidian-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 50,
    "profil": {
@@ -121,7 +121,7 @@
    "rate": 43.5,
    "anzahlung": 1,
    "uvp": 1045,
-   "bild": "https://static2.o9.de/resource/blob/2311270/9559b7d4720eee03a997b43c840b0b12/png/article-item-canyon-imagemed-picture-data.webp",
+   "bild": "bilder/google-pixel-11-pro.webp",
    "url": "https://www.o2online.de/e-shop/google/google-pixel-11-pro-256gb-canyon-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 28,
    "profil": {
@@ -146,7 +146,7 @@
    "rate": 52.5,
    "anzahlung": 1,
    "uvp": 1261,
-   "bild": "https://static2.o9.de/resource/blob/2311666/f8d66fbb35911affc2bf8c2e2a461a9b/png/article-item-canyon-imagemed-picture-data.webp",
+   "bild": "bilder/google-pixel-11-pro-xl.webp",
    "url": "https://www.o2online.de/e-shop/google/google-pixel-11-pro-xl-256gb-canyon-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 32,
    "profil": {
@@ -171,7 +171,7 @@
    "rate": 75,
    "anzahlung": 1,
    "uvp": 1801,
-   "bild": "https://static2.o9.de/resource/blob/2312024/a65a55b27aec1ab3f542597ca0643026/png/article-item-olive-imagemed-picture-data.webp",
+   "bild": "bilder/google-pixel-11-pro-fold.webp",
    "url": "https://www.o2online.de/e-shop/google/google-pixel-11-pro-fold-256gb-olive-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 26,
    "profil": {
@@ -196,7 +196,7 @@
    "rate": 11,
    "anzahlung": 7,
    "uvp": 271,
-   "bild": "https://static2.o9.de/resource/blob/2076618/831ddc7960797b0858c73e9c5d934187/png/article-item-4510-091124-00-imagemed-picture-data.webp",
+   "bild": "bilder/samsung-galaxy-a17.webp",
    "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-a17-128gb-5g-schwarz-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 38,
    "profil": {
@@ -221,7 +221,7 @@
    "rate": 14,
    "anzahlung": 7,
    "uvp": 343,
-   "bild": "https://static2.o9.de/resource/blob/2284160/77ba8f9b0c6305dbf71e966376b5194f/png/article-item-samsung-galaxy-a27-5g-schwarz-imagemed-picture-data.webp",
+   "bild": "bilder/samsung-galaxy-a27.webp",
    "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-a27-5g-128gb-schwarz-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 27,
    "profil": {
@@ -246,7 +246,7 @@
    "rate": 16.5,
    "anzahlung": 1,
    "uvp": 397,
-   "bild": "https://static2.o9.de/resource/blob/2230142/23b5af4b5a07752646afb581b003d3ca/png/article-item-samsung-galaxy-a37-awesome-charcoal-imagemed-picture-data.webp",
+   "bild": "bilder/samsung-galaxy-a37.webp",
    "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-a37-128gb-awesome-charcoal-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 39,
    "profil": {
@@ -271,7 +271,7 @@
    "rate": 16.5,
    "anzahlung": 1,
    "uvp": 397,
-   "bild": "https://static2.o9.de/resource/blob/2027264/28fb55ce4fddb73876463f3fe4fbff1a/png/article-item-4510-091045-00-imagemed-picture-data.webp",
+   "bild": "bilder/samsung-galaxy-a56.webp",
    "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-a56-128gb-awesome-graphite-5g-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 40,
    "profil": {
@@ -296,7 +296,7 @@
    "rate": 19,
    "anzahlung": 1,
    "uvp": 457,
-   "bild": "https://static2.o9.de/resource/blob/2396890/644387deeb01196429869bf921efe828/png/article-item-samung-galaxy-a57-awesome-navy-bk-imagemed-picture-data.webp",
+   "bild": "bilder/samsung-galaxy-a57.webp",
    "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-a57-128gb-awesome-navy-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 30,
    "profil": {
@@ -321,7 +321,7 @@
    "rate": 30,
    "anzahlung": 1,
    "uvp": 721,
-   "bild": "https://static2.o9.de/resource/blob/2113810/6c4314b8772ac1727612eca23a37a27b/png/article-item-4510-091129-00-imagemed-picture-data.webp",
+   "bild": "bilder/samsung-galaxy-s25-fe.webp",
    "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s25-fe-128gb-jetblack-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 33,
    "profil": {
@@ -346,7 +346,7 @@
    "rate": 30,
    "anzahlung": 1,
    "uvp": 721,
-   "bild": "https://static2.o9.de/resource/blob/1342330/eec30824c005a977347747bad09a68d8/png/article-item-galaxy-s23-pink-imagemedium-picture-data.webp",
+   "bild": "bilder/samsung-galaxy-s23.webp",
    "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s23-128gb-pink-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 88,
    "profil": {
@@ -371,7 +371,7 @@
    "rate": 33,
    "anzahlung": 1,
    "uvp": 793,
-   "bild": "https://static2.o9.de/resource/blob/1676612/36ef907eff752da347def83a9c69d30e/png/article-item-galaxy-s24-schwarz-imagemed-picture-data.webp",
+   "bild": "bilder/samsung-galaxy-s24.webp",
    "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s24-128gb-onyx-black-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 37,
    "profil": {
@@ -396,7 +396,7 @@
    "rate": 34.5,
    "anzahlung": 7,
    "uvp": 835,
-   "bild": "https://static2.o9.de/resource/blob/2333804/6aa581e6207d3ee37dfda7e36772ddf0/png/article-item-samsung-galaxy-s26-fe-pistachio-imagemed-picture-data.webp",
+   "bild": "bilder/samsung-galaxy-s26-fe.webp",
    "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s26-fe-128gb-pistachio-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 10,
    "profil": {
@@ -421,7 +421,7 @@
    "rate": 36.5,
    "anzahlung": 7,
    "uvp": 883,
-   "bild": "https://static2.o9.de/resource/blob/1944528/75b720f7f1889d9f991617082d81c7c2/png/article-item-galaxy-s25-navy-imagemed-picture-data.webp",
+   "bild": "bilder/samsung-galaxy-s25.webp",
    "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s25-128gb-navy-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 35,
    "profil": {
@@ -446,7 +446,7 @@
    "rate": 39.5,
    "anzahlung": 7,
    "uvp": 955,
-   "bild": "https://static2.o9.de/resource/blob/2074328/2df0a25eae944672c3f9b23205c4a00f/png/article-item-galaxy-s25-schwarz-imagemed-picture-data.webp",
+   "bild": "bilder/samsung-galaxy-s25.webp",
    "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s25-256gb-blueblack-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 36,
    "profil": {
@@ -471,7 +471,7 @@
    "rate": 45,
    "anzahlung": 1,
    "uvp": 1081,
-   "bild": "https://static2.o9.de/resource/blob/2194664/ff7c6072252142f2a2b71be7f2550347/png/article-item-samsung-galaxy-s26-violet-imagemed-picture-data.webp",
+   "bild": "bilder/samsung-galaxy-s26.webp",
    "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s26-256gb-cobalt-violet-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 5,
    "profil": {
@@ -496,7 +496,7 @@
    "rate": 45,
    "anzahlung": 1,
    "uvp": 1081,
-   "bild": "https://static2.o9.de/resource/blob/1678026/4e58b9d01f1053a81cfc7558444276a4/png/article-item-galaxy-s24-ultra-titanium-schwarz-imagemed-picture-data.webp",
+   "bild": "bilder/samsung-galaxy-s24-ultra.webp",
    "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s24-ultra-256gb-titanium-black-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 43,
    "profil": {
@@ -521,7 +521,7 @@
    "rate": 45,
    "anzahlung": 1,
    "uvp": 1081,
-   "bild": "https://static2.o9.de/resource/blob/1945970/8980abfffb29e33e1045c5e9b53080db/png/article-item-galaxy-s25-ultra-titanium-gray-imagemed-picture-data.webp",
+   "bild": "bilder/samsung-galaxy-s25-ultra.webp",
    "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s25-ultra-256gb-titanium-gray-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 32,
    "profil": {
@@ -546,7 +546,7 @@
    "rate": 50.5,
    "anzahlung": 1,
    "uvp": 1213,
-   "bild": "https://static2.o9.de/resource/blob/2296858/0c6fb0cb5bec700ab4902aacb8dc9b88/png/article-item-samsung-galaxy-z-flip8-pink-imagemed-picture-data.webp",
+   "bild": "bilder/samsung-galaxy-z-flip8.webp",
    "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-z-flip8-256gb-pink-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 13,
    "profil": {
@@ -571,7 +571,7 @@
    "rate": 54.5,
    "anzahlung": 7,
    "uvp": 1315,
-   "bild": "https://static2.o9.de/resource/blob/2199118/007b592990f3f384e3010d46b14e7188/png/article-item-samsung-galaxy-s26-plus-violet-imagemed-picture-data.webp",
+   "bild": "bilder/samsung-galaxy-s26.webp",
    "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s26-plus-256gb-cobalt-violet-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 31,
    "profil": {
@@ -596,7 +596,7 @@
    "rate": 63,
    "anzahlung": 1,
    "uvp": 1513,
-   "bild": "https://static2.o9.de/resource/blob/2196066/08ff36787b008bd5472c1d0c8a3ba806/png/article-item-samsung-galaxy-s26-ultra-light-blue-imagemed-picture-data.webp",
+   "bild": "bilder/samsung-galaxy-s26-ultra.webp",
    "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s26-ultra-256gb-sky-blue-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 3,
    "profil": {
@@ -621,7 +621,7 @@
    "rate": 84,
    "anzahlung": 1,
    "uvp": 2017,
-   "bild": "https://static2.o9.de/resource/blob/2296456/cff2ead298e4a02d7a68791eebbc1d78/png/article-item-samsung-galaxy-z-fold8-lavender-imagemed-picture-data.webp",
+   "bild": "bilder/samsung-galaxy-z-fold8.webp",
    "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-z-fold8-256gb-lavender-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 14,
    "profil": {
@@ -646,7 +646,7 @@
    "rate": 91.5,
    "anzahlung": 1,
    "uvp": 2197,
-   "bild": "https://static2.o9.de/resource/blob/2297396/945822544c8bf1f7f7f19125f53285b2/png/article-item-samsung-galaxy-z-fold8-ultra-violet-imagemed-picture-data.webp",
+   "bild": "bilder/samsung-galaxy-z-fold8-ultra.webp",
    "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-z-fold8-ultra-256gb-violet-shadow-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 15,
    "profil": {
@@ -671,7 +671,7 @@
    "rate": 10.5,
    "anzahlung": 1,
    "uvp": 253,
-   "bild": "https://static2.o9.de/resource/blob/2336078/4da3350bf076faf0e51502773a7c3bbe/png/article-item-xiaomi-redmi-17-5g-blue-imagemed-picture-data.webp",
+   "bild": "bilder/xiaomi-redmi-17.webp",
    "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-17-128gb-blue-5g-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 76,
    "profil": {
@@ -696,7 +696,7 @@
    "rate": 14.5,
    "anzahlung": 1,
    "uvp": 349,
-   "bild": "https://static2.o9.de/resource/blob/2333562/954a3e2cc9ea082a719ebe16c49adafd/png/article-item-xiaomi-redmi-note-17-5g-lila-imagemed-picture-data.webp",
+   "bild": "bilder/xiaomi-redmi-note-17.webp",
    "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-note-17-128gb-purple-5g-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 73,
    "profil": {
@@ -721,7 +721,7 @@
    "rate": 15,
    "anzahlung": 1,
    "uvp": 361,
-   "bild": "https://static2.o9.de/resource/blob/2160770/a723c9b0053b7be507453f19373780e9/png/article-item-4510-310223-00-imagemed-picture-data.webp",
+   "bild": "bilder/xiaomi-redmi-note-15-pro.webp",
    "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-note-15-pro-256gb-schwarz-5g-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 77,
    "profil": {
@@ -746,7 +746,7 @@
    "rate": 18.5,
    "anzahlung": 1,
    "uvp": 445,
-   "bild": "https://static2.o9.de/resource/blob/2331282/76fe9c821f3e657c9616e10e6b830d96/png/article-item-xiaomi-redmi-note-17-pro-5g-schwarz-imagemed-picture-data.webp",
+   "bild": "bilder/xiaomi-redmi-note-17-pro.webp",
    "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-note-17-pro-256gb-black-5g-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 75,
    "profil": {
@@ -771,7 +771,7 @@
    "rate": 23.5,
    "anzahlung": 7,
    "uvp": 571,
-   "bild": "https://static2.o9.de/resource/blob/2326524/126655965872d2071222b551bb66960f/png/article-item-xiaomi-redmi-note-17-pro-max-5g-schwarz-imagemed-picture-data.webp",
+   "bild": "bilder/xiaomi-redmi-note-17-pro-max.webp",
    "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-note-17-pro-max-256gb-black-5g-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 74,
    "profil": {
@@ -796,7 +796,7 @@
    "rate": 28.5,
    "anzahlung": 1,
    "uvp": 685,
-   "bild": "https://static2.o9.de/resource/blob/2255204/26285c5887ca2e24469f7bc54a372889/png/article-item-xiaomi-17t-schwarz-imagemed-picture-data.webp",
+   "bild": "bilder/xiaomi-xiaomi-17t.webp",
    "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-17t-256gb-schwarz-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 67,
    "profil": {
@@ -821,7 +821,7 @@
    "rate": 37,
    "anzahlung": 1,
    "uvp": 889,
-   "bild": "https://static2.o9.de/resource/blob/2255454/f2e3c818cc5c01d70d268ca6c8e69a1a/png/article-item-xiaomi-17t-pro-schwarz-imagemed-picture-data.webp",
+   "bild": "bilder/xiaomi-xiaomi-17t-pro.webp",
    "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-17t-pro-512gb-violett-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 66,
    "profil": {
@@ -846,7 +846,7 @@
    "rate": 37.5,
    "anzahlung": 7,
    "uvp": 907,
-   "bild": "https://static2.o9.de/resource/blob/2205448/12e5ef8166e10e8abcd85ebba54bf8a0/png/article-item-xiaomi-17-schwarz-imagemed-picture-data.webp",
+   "bild": "bilder/xiaomi-xiaomi-17.webp",
    "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-17-512gb-schwarz-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 62,
    "profil": {
@@ -871,7 +871,7 @@
    "rate": 52.5,
    "anzahlung": 1,
    "uvp": 1261,
-   "bild": "https://static2.o9.de/resource/blob/2207382/4ddae2d4cec31c175e2aaf51e19f7e49/png/article-item-xiaomi-17-ultra-gruen-imagemed-picture-data.webp",
+   "bild": "bilder/xiaomi-xiaomi-17-ultra.webp",
    "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-17-ultra-512gb-schwarz-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 61,
    "profil": {
@@ -896,7 +896,7 @@
    "rate": 56.5,
    "anzahlung": 1,
    "uvp": 1357,
-   "bild": "https://static2.o9.de/resource/blob/2395912/a58031b2b54c0c145b0d44f6e5c026e8/png/article-item-xiaomi-18-pro-velvet-red-imagemed-picture-data.webp",
+   "bild": "bilder/xiaomi-xiaomi-18-pro.webp",
    "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-18-pro-256gb-velvet-red-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 56,
    "profil": {
@@ -921,7 +921,7 @@
    "rate": 63.5,
    "anzahlung": 7,
    "uvp": 1531,
-   "bild": "https://static2.o9.de/resource/blob/2396294/49db266c148062d9f8901c659218b70b/png/article-item-xiaomi-18-pro-max-black-imagemed-picture-data.webp",
+   "bild": "bilder/xiaomi-xiaomi-18-pro-max.webp",
    "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-18-pro-max-256gb-schwarz-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 58,
    "profil": {
