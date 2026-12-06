@@ -1,0 +1,1482 @@
+[
+ {
+  "id": "4510 320327 00",
+  "name": "Pixel 11 Pro Fold",
+  "marke": "Google",
+  "kat": "hw-only_smartphone",
+  "preis": {
+   "@type": "hwCatalog:PriceValue",
+   "oneTimePrice": 1,
+   "monthlyPrice": 75,
+   "totalPrice": 1801,
+   "activationFee": 0,
+   "nextMonthlyPrices": [],
+   "promotionOneTimePrice": null,
+   "promotionMonthlyPrice": null,
+   "promotionTotalPrice": null,
+   "promotionActivationFee": null,
+   "promotionNextMonthlyPrices": [],
+   "originalDeviceTotalPrice": 1801,
+   "promotionActive": false
+  },
+  "laufzeit": "24 Monate",
+  "link": "https://www.o2online.de/e-shop/google/google-pixel-11-pro-fold-256gb-olive-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+  "bild": "https://static2.o9.de/resource/blob/2312024/a65a55b27aec1ab3f542597ca0643026/png/article-item-olive-imagemed-picture-data.webp",
+  "rest": {
+   "@type": "hwCatalog:HardwareValue",
+   "description": "Google Pixel 11 Pro Fold (Aktion)",
+   "urlName": "google-pixel-11-pro-fold-256gb-olive-bk",
+   "offerName": "bestandskunden-google-pixel-11-pro-fold-256gb-olive-bk-24xhigh",
+   "marketingClassification": {
+    "@type": "hwCatalog:MarketingClassificationType",
+    "name": "ORDINARY_DEVICE"
+   },
+   "colors": [],
+   "colorImageUrl": [],
+   "imageColorWithAltUrl": [],
+   "criteriaValues": [],
+   "tags": [],
+   "highlights": "Das Google Pixel 11 Pro Fold macht Multitasking mühelos. Es überzeugt mit einem besonders langlebigen Design, Gemini Intelligence und helleren Displays.1,2",
+   "marketingHint": "",
+   "bundle": null,
+   "fox36Active": true,
+   "indexBySortingName": {
+    "BY_POPULARITY": 1,
+    "BY_PRICE": 18,
+    "BY_TOP_DEALS": 1
+   },
+   "imageUrlSmall": "https://static2.o9.de/resource/blob/2312020/bff656e9a5451c91827cfdba67a81fc3/png/article-item-olive-imagesmall-picture-data.webp",
+   "stockHint": null,
+   "contractDurationHint": "für 24 Monate",
+   "priceTemplateType": {
+    "@type": "hwCatalog:PriceTemplateType",
+    "name": "DEVICE_RECURRING"
+   },
+   "rateDurationText": "Ratenzahlung:",
+   "monthlyText": "monatlich:",
+   "oneTimeHwoText": "Anzahlung:",
+   "oneTimeBundleText": "einmalig:",
+   "fullPriceText": "Gesamtpreis:",
+   "ratingStars": "",
+   "topDeal": false,
+   "promotionActive": false,
+   "energyEfficiency": {
+    "@type": "EnergyEfficiency",
+    "productDataSheet": "",
+    "energyEfficiencyLabel": "<a aria-label=\"Mehr Informationen zur Energieklasse B - PDF\" class=\"modal-link occl-modal-link\" rel=\"nofollow\" href=\"#id-2312852\" data-tracking-action=\"textlink\" data-tracking-description=\"cms___\" occl-modal-fetch=\"https://www.o2online.de/id/2312852?view=occlModal&amp;p=\" data-js=\"modals\" data-cms-target=\"2312852\">\n<picture>\n<source type=\"image/webp\" srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\"></source>\n<source srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/class-b-bild-data.png\"></source>\n<img src=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\" title=\"\" alt=\"\" loading=\"lazy\" width=\"88\" height=\"48\" />\n</picture></a>"
+   }
+  }
+ },
+ {
+  "id": "4510 320323 00",
+  "name": "Pixel 11 Pro XL",
+  "marke": "Google",
+  "kat": "hw-only_smartphone",
+  "preis": {
+   "@type": "hwCatalog:PriceValue",
+   "oneTimePrice": 1,
+   "monthlyPrice": 52.5,
+   "totalPrice": 1261,
+   "activationFee": 0,
+   "nextMonthlyPrices": [],
+   "promotionOneTimePrice": null,
+   "promotionMonthlyPrice": null,
+   "promotionTotalPrice": null,
+   "promotionActivationFee": null,
+   "promotionNextMonthlyPrices": [],
+   "originalDeviceTotalPrice": 1261,
+   "promotionActive": false
+  },
+  "laufzeit": "24 Monate",
+  "link": "https://www.o2online.de/e-shop/google/google-pixel-11-pro-xl-256gb-canyon-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+  "bild": "https://static2.o9.de/resource/blob/2311666/f8d66fbb35911affc2bf8c2e2a461a9b/png/article-item-canyon-imagemed-picture-data.webp",
+  "rest": {
+   "@type": "hwCatalog:HardwareValue",
+   "description": "Google Pixel 11 Pro XL mit Pixel Buds 2a (Aktion)",
+   "urlName": "google-pixel-11-pro-xl-bk",
+   "offerName": "bestandskunden-google-pixel-11-pro-xl-256gb-canyon-bk-24xhigh",
+   "marketingClassification": {
+    "@type": "hwCatalog:MarketingClassificationType",
+    "name": "ORDINARY_DEVICE"
+   },
+   "colors": [
+    "<img src=\"https://static2.o9.de/resource/crblob/2317860/02032991dea61904e1451382b45fc2cf/png/png-canyon-image-data.webp\" width=\"21\" height=\"21\" alt=\"Awesome Pink\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2187840/3c4b29609ded46050d61f3c4dff68fb0/png/png-fog-image-data.webp\" width=\"21\" height=\"21\" alt=\"Fog\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2092486/e9bb8d25fd924cbb53bdbc725c1bf034/png/png-obsidian-image-data.webp\" width=\"21\" height=\"21\" alt=\"Obsidian\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2317888/be21aa3bf67f12a059dadb0f9b9570e6/png/png-olive-image-data.webp\" width=\"21\" height=\"21\" alt=\"Gruen\" />"
+   ],
+   "colorImageUrl": [
+    "https://www.o2online.de/resource/crblob/2317860/02032991dea61904e1451382b45fc2cf/png/png-canyon-image-data.webp",
+    "https://www.o2online.de/resource/crblob/2187840/3c4b29609ded46050d61f3c4dff68fb0/png/png-fog-image-data.webp",
+    "https://www.o2online.de/resource/crblob/2092486/e9bb8d25fd924cbb53bdbc725c1bf034/png/png-obsidian-image-data.webp",
+    "https://www.o2online.de/resource/crblob/2317888/be21aa3bf67f12a059dadb0f9b9570e6/png/png-olive-image-data.webp"
+   ],
+   "imageColorWithAltUrl": [
+    "<img src=\"https://static2.o9.de/resource/crblob/2317860/02032991dea61904e1451382b45fc2cf/png/png-canyon-image-data.webp\" alt=\"Awesome Pink\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2187840/3c4b29609ded46050d61f3c4dff68fb0/png/png-fog-image-data.webp\" alt=\"Fog\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2092486/e9bb8d25fd924cbb53bdbc725c1bf034/png/png-obsidian-image-data.webp\" alt=\"Obsidian\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2317888/be21aa3bf67f12a059dadb0f9b9570e6/png/png-olive-image-data.webp\" alt=\"Gruen\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />"
+   ],
+   "criteriaValues": [],
+   "tags": [],
+   "highlights": "Premium-Design trifft auf eine Weiterentwicklung der preisgekrönten Pixel-Kamera. Bei deinem Google Pixel 11 Pro XL kümmert sich Gemini Intelligence um die Alltagsaufgaben, damit du den Moment leben kannst.1",
+   "marketingHint": "",
+   "bundle": null,
+   "fox36Active": true,
+   "indexBySortingName": {
+    "BY_POPULARITY": 7,
+    "BY_PRICE": 15,
+    "BY_TOP_DEALS": 7
+   },
+   "imageUrlSmall": "https://static2.o9.de/resource/blob/2311664/7d008f63efa32eefb40fde60de56cf17/png/article-item-canyon-imagesmall-picture-data.webp",
+   "stockHint": null,
+   "contractDurationHint": "für 24 Monate",
+   "priceTemplateType": {
+    "@type": "hwCatalog:PriceTemplateType",
+    "name": "DEVICE_RECURRING"
+   },
+   "rateDurationText": "Ratenzahlung:",
+   "monthlyText": "monatlich:",
+   "oneTimeHwoText": "Anzahlung:",
+   "oneTimeBundleText": "einmalig:",
+   "fullPriceText": "Gesamtpreis:",
+   "ratingStars": "",
+   "topDeal": false,
+   "promotionActive": false,
+   "energyEfficiency": {
+    "@type": "EnergyEfficiency",
+    "productDataSheet": "",
+    "energyEfficiencyLabel": "<a aria-label=\"Mehr Informationen zur Energieklasse B - PDF\" class=\"modal-link occl-modal-link\" rel=\"nofollow\" href=\"#id-2312850\" data-tracking-action=\"textlink\" data-tracking-description=\"cms___\" occl-modal-fetch=\"https://www.o2online.de/id/2312850?view=occlModal&amp;p=\" data-js=\"modals\" data-cms-target=\"2312850\">\n<picture>\n<source type=\"image/webp\" srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\"></source>\n<source srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/class-b-bild-data.png\"></source>\n<img src=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\" title=\"\" alt=\"\" loading=\"lazy\" width=\"88\" height=\"48\" />\n</picture></a></p><p>  "
+   }
+  }
+ },
+ {
+  "id": "4510 320317 00",
+  "name": "Pixel 11 Pro",
+  "marke": "Google",
+  "kat": "hw-only_smartphone",
+  "preis": {
+   "@type": "hwCatalog:PriceValue",
+   "oneTimePrice": 1,
+   "monthlyPrice": 43.5,
+   "totalPrice": 1045,
+   "activationFee": 0,
+   "nextMonthlyPrices": [],
+   "promotionOneTimePrice": null,
+   "promotionMonthlyPrice": null,
+   "promotionTotalPrice": null,
+   "promotionActivationFee": null,
+   "promotionNextMonthlyPrices": [],
+   "originalDeviceTotalPrice": 1045,
+   "promotionActive": false
+  },
+  "laufzeit": "24 Monate",
+  "link": "https://www.o2online.de/e-shop/google/google-pixel-11-pro-256gb-canyon-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+  "bild": "https://static2.o9.de/resource/blob/2311270/9559b7d4720eee03a997b43c840b0b12/png/article-item-canyon-imagemed-picture-data.webp",
+  "rest": {
+   "@type": "hwCatalog:HardwareValue",
+   "description": "Google Pixel 11 Pro (Aktion)",
+   "urlName": "google-pixel-11-pro-bk",
+   "offerName": "bestandskunden-google-pixel-11-pro-256gb-canyon-bk-24xhigh",
+   "marketingClassification": {
+    "@type": "hwCatalog:MarketingClassificationType",
+    "name": "ORDINARY_DEVICE"
+   },
+   "colors": [
+    "<img src=\"https://static2.o9.de/resource/crblob/2317860/02032991dea61904e1451382b45fc2cf/png/png-canyon-image-data.webp\" width=\"21\" height=\"21\" alt=\"Awesome Pink\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2317888/be21aa3bf67f12a059dadb0f9b9570e6/png/png-olive-image-data.webp\" width=\"21\" height=\"21\" alt=\"Gruen\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2092486/e9bb8d25fd924cbb53bdbc725c1bf034/png/png-obsidian-image-data.webp\" width=\"21\" height=\"21\" alt=\"Obsidian\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2317888/be21aa3bf67f12a059dadb0f9b9570e6/png/png-olive-image-data.webp\" width=\"21\" height=\"21\" alt=\"Gruen\" />"
+   ],
+   "colorImageUrl": [
+    "https://www.o2online.de/resource/crblob/2317860/02032991dea61904e1451382b45fc2cf/png/png-canyon-image-data.webp",
+    "https://www.o2online.de/resource/crblob/2317888/be21aa3bf67f12a059dadb0f9b9570e6/png/png-olive-image-data.webp",
+    "https://www.o2online.de/resource/crblob/2092486/e9bb8d25fd924cbb53bdbc725c1bf034/png/png-obsidian-image-data.webp",
+    "https://www.o2online.de/resource/crblob/2317888/be21aa3bf67f12a059dadb0f9b9570e6/png/png-olive-image-data.webp"
+   ],
+   "imageColorWithAltUrl": [
+    "<img src=\"https://static2.o9.de/resource/crblob/2317860/02032991dea61904e1451382b45fc2cf/png/png-canyon-image-data.webp\" alt=\"Awesome Pink\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2317888/be21aa3bf67f12a059dadb0f9b9570e6/png/png-olive-image-data.webp\" alt=\"Gruen\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2092486/e9bb8d25fd924cbb53bdbc725c1bf034/png/png-obsidian-image-data.webp\" alt=\"Obsidian\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2317888/be21aa3bf67f12a059dadb0f9b9570e6/png/png-olive-image-data.webp\" alt=\"Gruen\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />"
+   ],
+   "criteriaValues": [],
+   "tags": [],
+   "highlights": "Premium-Design trifft auf eine Weiterentwicklung der preisgekrönten Pixel-Kamera. Bei deinem Google Pixel 11 Pro kümmert sich Gemini Intelligence um die Alltagsaufgaben, damit du den Moment leben kannst.1",
+   "marketingHint": "",
+   "bundle": null,
+   "fox36Active": true,
+   "indexBySortingName": {
+    "BY_POPULARITY": 3,
+    "BY_PRICE": 11,
+    "BY_TOP_DEALS": 3
+   },
+   "imageUrlSmall": "https://static2.o9.de/resource/blob/2311268/7b14c3f12f0e562b20b46ee2f7bf4526/png/article-item-canyon-imagesmall-picture-data.webp",
+   "stockHint": null,
+   "contractDurationHint": "für 24 Monate",
+   "priceTemplateType": {
+    "@type": "hwCatalog:PriceTemplateType",
+    "name": "DEVICE_RECURRING"
+   },
+   "rateDurationText": "Ratenzahlung:",
+   "monthlyText": "monatlich:",
+   "oneTimeHwoText": "Anzahlung:",
+   "oneTimeBundleText": "einmalig:",
+   "fullPriceText": "Gesamtpreis:",
+   "ratingStars": "",
+   "topDeal": false,
+   "promotionActive": false,
+   "energyEfficiency": {
+    "@type": "EnergyEfficiency",
+    "productDataSheet": "",
+    "energyEfficiencyLabel": "<a aria-label=\"Mehr Informationen zum Energielabel B - PDF\" class=\"modal-link occl-modal-link\" rel=\"nofollow\" href=\"#id-2312856\" data-tracking-action=\"textlink\" data-tracking-description=\"cms___\" occl-modal-fetch=\"https://www.o2online.de/id/2312856?view=occlModal&amp;p=\" data-js=\"modals\" data-cms-target=\"2312856\">\n<picture>\n<source type=\"image/webp\" srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\"></source>\n<source srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/class-b-bild-data.png\"></source>\n<img src=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\" title=\"\" alt=\"\" loading=\"lazy\" width=\"88\" height=\"48\" />\n</picture></a></p><p><br />&#160;"
+   }
+  }
+ },
+ {
+  "id": "4510 320265 00",
+  "name": "Pixel 10a",
+  "marke": "Google",
+  "kat": "hw-only_smartphone",
+  "preis": {
+   "@type": "hwCatalog:PriceValue",
+   "oneTimePrice": 7,
+   "monthlyPrice": 20,
+   "totalPrice": 487,
+   "activationFee": 0,
+   "nextMonthlyPrices": [],
+   "promotionOneTimePrice": null,
+   "promotionMonthlyPrice": null,
+   "promotionTotalPrice": null,
+   "promotionActivationFee": null,
+   "promotionNextMonthlyPrices": [],
+   "originalDeviceTotalPrice": 487,
+   "promotionActive": false
+  },
+  "laufzeit": "24 Monate",
+  "link": "https://www.o2online.de/e-shop/google/google-pixel-10a-128gb-obsidian-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+  "bild": "https://static2.o9.de/resource/blob/2188102/ecaeec87805c503a6a1fc960a63ca3ad/png/article-item-4510-320257-00-imagemed-picture-data.webp",
+  "rest": {
+   "@type": "hwCatalog:HardwareValue",
+   "description": "Google Pixel 10a (Aktion)",
+   "urlName": "google-pixel-10a-bk",
+   "offerName": "bestandskunden-google-pixel-10a-128gb-obsidian-bk-24xhigh",
+   "marketingClassification": {
+    "@type": "hwCatalog:MarketingClassificationType",
+    "name": "ORDINARY_DEVICE"
+   },
+   "colors": [
+    "<img src=\"https://static2.o9.de/resource/crblob/2186586/8bfa21c6607147c8c9fdd1cb43a9d136/png/png-berry-image-data.webp\" width=\"21\" height=\"21\" alt=\"Berry\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2187840/3c4b29609ded46050d61f3c4dff68fb0/png/png-fog-image-data.webp\" width=\"21\" height=\"21\" alt=\"Fog\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2188012/f3f60fd1922bb9db7500e180a770a8ab/png/png-lavender-image-data.webp\" width=\"21\" height=\"21\" alt=\"Lavender\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2092486/e9bb8d25fd924cbb53bdbc725c1bf034/png/png-obsidian-image-data.webp\" width=\"21\" height=\"21\" alt=\"Obsidian\" />"
+   ],
+   "colorImageUrl": [
+    "https://www.o2online.de/resource/crblob/2186586/8bfa21c6607147c8c9fdd1cb43a9d136/png/png-berry-image-data.webp",
+    "https://www.o2online.de/resource/crblob/2187840/3c4b29609ded46050d61f3c4dff68fb0/png/png-fog-image-data.webp",
+    "https://www.o2online.de/resource/crblob/2188012/f3f60fd1922bb9db7500e180a770a8ab/png/png-lavender-image-data.webp",
+    "https://www.o2online.de/resource/crblob/2092486/e9bb8d25fd924cbb53bdbc725c1bf034/png/png-obsidian-image-data.webp"
+   ],
+   "imageColorWithAltUrl": [
+    "<img src=\"https://static2.o9.de/resource/crblob/2186586/8bfa21c6607147c8c9fdd1cb43a9d136/png/png-berry-image-data.webp\" alt=\"Berry\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2187840/3c4b29609ded46050d61f3c4dff68fb0/png/png-fog-image-data.webp\" alt=\"Fog\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2188012/f3f60fd1922bb9db7500e180a770a8ab/png/png-lavender-image-data.webp\" alt=\"Lavender\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2092486/e9bb8d25fd924cbb53bdbc725c1bf034/png/png-obsidian-image-data.webp\" alt=\"Obsidian\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />"
+   ],
+   "criteriaValues": [],
+   "tags": [],
+   "highlights": "Das Google Pixel 10a ist ein starkes Smartphone mit einem noch stärkeren Preis-Leistungs-Verhältnis: Nutze hilfreiche KI-Funktionen, eine beeindruckende Kamera und verlasse dich auf die lange Akkulaufzeit.",
+   "marketingHint": "",
+   "bundle": null,
+   "fox36Active": true,
+   "indexBySortingName": {
+    "BY_POPULARITY": 15,
+    "BY_PRICE": 3,
+    "BY_TOP_DEALS": 15
+   },
+   "imageUrlSmall": "https://static2.o9.de/resource/blob/2188104/4f4d539f2a7b0df49651bae5445b438d/png/article-item-4510-320257-00-imagesmall-picture-data.webp",
+   "stockHint": null,
+   "contractDurationHint": "für 24 Monate",
+   "priceTemplateType": {
+    "@type": "hwCatalog:PriceTemplateType",
+    "name": "DEVICE_RECURRING"
+   },
+   "rateDurationText": "Ratenzahlung:",
+   "monthlyText": "monatlich:",
+   "oneTimeHwoText": "Anzahlung:",
+   "oneTimeBundleText": "einmalig:",
+   "fullPriceText": "Gesamtpreis:",
+   "ratingStars": "",
+   "topDeal": false,
+   "promotionActive": false,
+   "energyEfficiency": {
+    "@type": "EnergyEfficiency",
+    "productDataSheet": "",
+    "energyEfficiencyLabel": "<a aria-label=\"Mehr Informationen zum Energielabel A - PDF\" href=\"/resource/blob/2186592/69916cd73f6765ab1a4eed99f74d9a18/google-pixel-10a-energy-label-a-download-data.pdf\" title=\"Energieklasse Pixel 10a\" target=\"_blank\" data-tracking-action=\"textlink\" data-tracking-description=\"cms___Energieklasse Pixel 10a\">\n<picture>\n<source type=\"image/webp\" srcset=\"/resource/blob/2037868/86fb42a950785d0cfaa3c9ef5e892057/png/class-a-bild-data.webp\"></source>\n<source srcset=\"/resource/blob/2037868/86fb42a950785d0cfaa3c9ef5e892057/class-a-bild-data.png\"></source>\n<img src=\"/resource/blob/2037868/86fb42a950785d0cfaa3c9ef5e892057/png/class-a-bild-data.webp\" title=\"\" alt=\"\" loading=\"lazy\" width=\"88\" height=\"48\" />\n</picture></a></p><p><br />&#160;"
+   }
+  }
+ },
+ {
+  "id": "4811 000055 00",
+  "name": "Pixel Watch 5 WiFi 45",
+  "marke": "Google",
+  "kat": "hw-only_smartphone",
+  "preis": {
+   "@type": "hwCatalog:PriceValue",
+   "oneTimePrice": 5,
+   "monthlyPrice": 18.5,
+   "totalPrice": 449,
+   "activationFee": 0,
+   "nextMonthlyPrices": [],
+   "promotionOneTimePrice": null,
+   "promotionMonthlyPrice": null,
+   "promotionTotalPrice": null,
+   "promotionActivationFee": null,
+   "promotionNextMonthlyPrices": [],
+   "originalDeviceTotalPrice": 449,
+   "promotionActive": false
+  },
+  "laufzeit": "24 Monate",
+  "link": "https://www.o2online.de/e-shop/google/google-pixel-watch-5-wifi-45-obsidian-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+  "bild": "https://static2.o9.de/resource/blob/2317260/b1e24d27502c945eafac8b632103d497/png/article-item-google-pixel-watch-5-lte-45-obsidian-imagesbig-picture-data.webp",
+  "rest": {
+   "@type": "hwCatalog:HardwareValue",
+   "description": "Google Pixel Watch 5 WiFi 45mm",
+   "urlName": "google-pixel-watch-5-wifi-45-obsidian",
+   "offerName": "bestandskunden-google-pixel-watch-5-wifi-45-obsidian-24xhigh",
+   "marketingClassification": {
+    "@type": "hwCatalog:MarketingClassificationType",
+    "name": "ORDINARY_DEVICE"
+   },
+   "colors": [],
+   "colorImageUrl": [],
+   "imageColorWithAltUrl": [],
+   "criteriaValues": [],
+   "tags": [],
+   "highlights": "Die Google Pixel Watch 5 bietet dir ein helles Actua 360-Display, vielseitige Gesundheitssensoren und bis zu 72 Stunden Akkulaufzeit ohne Always-on-Display.",
+   "marketingHint": "",
+   "bundle": null,
+   "fox36Active": true,
+   "indexBySortingName": {
+    "BY_POPULARITY": 17,
+    "BY_PRICE": 2,
+    "BY_TOP_DEALS": 17
+   },
+   "imageUrlSmall": "https://static2.o9.de/resource/blob/2317258/178cf59b40229bc76e3b2f6fae54d760/png/article-item-google-pixel-watch-5-lte-45-obsidian-imagesmall-picture-data.webp",
+   "stockHint": null,
+   "contractDurationHint": "für 24 Monate",
+   "priceTemplateType": {
+    "@type": "hwCatalog:PriceTemplateType",
+    "name": "DEVICE_RECURRING"
+   },
+   "rateDurationText": "Ratenzahlung:",
+   "monthlyText": "monatlich:",
+   "oneTimeHwoText": "Anzahlung:",
+   "oneTimeBundleText": "einmalig:",
+   "fullPriceText": "Gesamtpreis:",
+   "ratingStars": "",
+   "topDeal": false,
+   "promotionActive": false,
+   "energyEfficiency": {
+    "@type": "EnergyEfficiency",
+    "productDataSheet": "",
+    "energyEfficiencyLabel": ""
+   }
+  }
+ },
+ {
+  "id": "4510 320216 00",
+  "name": "Pixel 10 Pro",
+  "marke": "Google",
+  "kat": "hw-only_smartphone",
+  "preis": {
+   "@type": "hwCatalog:PriceValue",
+   "oneTimePrice": 1,
+   "monthlyPrice": 40.5,
+   "totalPrice": 973,
+   "activationFee": 0,
+   "nextMonthlyPrices": [],
+   "promotionOneTimePrice": null,
+   "promotionMonthlyPrice": null,
+   "promotionTotalPrice": null,
+   "promotionActivationFee": null,
+   "promotionNextMonthlyPrices": [],
+   "originalDeviceTotalPrice": 973,
+   "promotionActive": false
+  },
+  "laufzeit": "24 Monate",
+  "link": "https://www.o2online.de/e-shop/google/google-pixel-10-pro-128gb-obsidian-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+  "bild": "https://static2.o9.de/resource/blob/2069258/58a1ea7674a178a9bcdb274d1bedb38b/png/article-item-4510-320216-00-imagemed-picture-data.webp",
+  "rest": {
+   "@type": "hwCatalog:HardwareValue",
+   "description": "Google Pixel 10 Pro",
+   "urlName": "google-pixel-10-pro",
+   "offerName": "bestandskunden-google-pixel-10-pro-128gb-obsidian-24xhigh",
+   "marketingClassification": {
+    "@type": "hwCatalog:MarketingClassificationType",
+    "name": "ORDINARY_DEVICE"
+   },
+   "colors": [],
+   "colorImageUrl": [],
+   "imageColorWithAltUrl": [],
+   "criteriaValues": [],
+   "tags": [],
+   "highlights": "Google Pixel 10 Pro: Der neue Status Pro. Das ultimativeErlebnis mit der Power von Gemini und Google AI. Jetztbei o2.Der neue Status Pro: Erlebe das ultimativeZusammenspiel aus bahnbrechender Google AI undeinem Profi-Kamerasystem, die nahtlos zu einer völligneuen Klasse von Smartphone verschmelzen.",
+   "marketingHint": "",
+   "bundle": null,
+   "fox36Active": true,
+   "indexBySortingName": {
+    "BY_POPULARITY": 12,
+    "BY_PRICE": 9,
+    "BY_TOP_DEALS": 12
+   },
+   "imageUrlSmall": "https://static2.o9.de/resource/blob/2069256/e24ed4bdbf433eb4963ee835ad49a2ea/png/article-item-4510-320216-00-imagesmall-picture-data.webp",
+   "stockHint": null,
+   "contractDurationHint": "für 24 Monate",
+   "priceTemplateType": {
+    "@type": "hwCatalog:PriceTemplateType",
+    "name": "DEVICE_RECURRING"
+   },
+   "rateDurationText": "Ratenzahlung:",
+   "monthlyText": "monatlich:",
+   "oneTimeHwoText": "Anzahlung:",
+   "oneTimeBundleText": "einmalig:",
+   "fullPriceText": "Gesamtpreis:",
+   "ratingStars": "",
+   "topDeal": false,
+   "promotionActive": false,
+   "energyEfficiency": {
+    "@type": "EnergyEfficiency",
+    "productDataSheet": "",
+    "energyEfficiencyLabel": "<a rel=\"nofollow\" href=\"#id-2120014\" class=\"modal-link occl-modal-link \" data-tracking-action=\"textlink\" data-tracking-description=\"cms___\" occl-modal-fetch=\"https://www.o2online.de/id/2120014?view=occlModal&amp;p=\" data-js=\"modals\" data-cms-target=\"2120014\">\n<picture>\n<source type=\"image/webp\" srcset=\"/resource/blob/2037238/86fb42a950785d0cfaa3c9ef5e892057/png/__depricated_energy-label-a-data.webp\"></source>\n<source srcset=\"/resource/blob/2037238/86fb42a950785d0cfaa3c9ef5e892057/__depricated_energy-label-a-data.png\"></source>\n<img src=\"/resource/blob/2037238/86fb42a950785d0cfaa3c9ef5e892057/png/__depricated_energy-label-a-data.webp\" title=\"\" alt=\"\" loading=\"lazy\" width=\"88\" height=\"48\" />\n</picture></a>"
+   }
+  }
+ },
+ {
+  "id": "4510 320295 00",
+  "name": "Pixel 11 Pro Fold",
+  "marke": "Google",
+  "kat": "hw-only_smartphone",
+  "preis": {
+   "@type": "hwCatalog:PriceValue",
+   "oneTimePrice": 1,
+   "monthlyPrice": 82.5,
+   "totalPrice": 1981,
+   "activationFee": 0,
+   "nextMonthlyPrices": [],
+   "promotionOneTimePrice": null,
+   "promotionMonthlyPrice": null,
+   "promotionTotalPrice": null,
+   "promotionActivationFee": null,
+   "promotionNextMonthlyPrices": [],
+   "originalDeviceTotalPrice": 1981,
+   "promotionActive": false
+  },
+  "laufzeit": "24 Monate",
+  "link": "https://www.o2online.de/e-shop/google/google-pixel-11-pro-fold-256gb-olive-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+  "bild": "https://static2.o9.de/resource/blob/2312024/a65a55b27aec1ab3f542597ca0643026/png/article-item-olive-imagemed-picture-data.webp",
+  "rest": {
+   "@type": "hwCatalog:HardwareValue",
+   "description": "Google Pixel 11 Pro Fold",
+   "urlName": "google-pixel-11-pro-fold-256gb-olive",
+   "offerName": "bestandskunden-google-pixel-11-pro-fold-256gb-olive-24xhigh",
+   "marketingClassification": {
+    "@type": "hwCatalog:MarketingClassificationType",
+    "name": "ORDINARY_DEVICE"
+   },
+   "colors": [],
+   "colorImageUrl": [],
+   "imageColorWithAltUrl": [],
+   "criteriaValues": [],
+   "tags": [],
+   "highlights": "Das Google Pixel 11 Pro Fold macht Multitasking mühelos. Es überzeugt mit einem besonders langlebigen Design, Gemini Intelligence und helleren Displays.1,2",
+   "marketingHint": "",
+   "bundle": null,
+   "fox36Active": true,
+   "indexBySortingName": {
+    "BY_POPULARITY": 2,
+    "BY_PRICE": 19,
+    "BY_TOP_DEALS": 2
+   },
+   "imageUrlSmall": "https://static2.o9.de/resource/blob/2312020/bff656e9a5451c91827cfdba67a81fc3/png/article-item-olive-imagesmall-picture-data.webp",
+   "stockHint": null,
+   "contractDurationHint": "für 24 Monate",
+   "priceTemplateType": {
+    "@type": "hwCatalog:PriceTemplateType",
+    "name": "DEVICE_RECURRING"
+   },
+   "rateDurationText": "Ratenzahlung:",
+   "monthlyText": "monatlich:",
+   "oneTimeHwoText": "Anzahlung:",
+   "oneTimeBundleText": "einmalig:",
+   "fullPriceText": "Gesamtpreis:",
+   "ratingStars": "",
+   "topDeal": false,
+   "promotionActive": false,
+   "energyEfficiency": {
+    "@type": "EnergyEfficiency",
+    "productDataSheet": "",
+    "energyEfficiencyLabel": "<a aria-label=\"Mehr Informationen zur Energieklasse B - PDF\" class=\"modal-link occl-modal-link\" rel=\"nofollow\" href=\"#id-2312852\" data-tracking-action=\"textlink\" data-tracking-description=\"cms___\" occl-modal-fetch=\"https://www.o2online.de/id/2312852?view=occlModal&amp;p=\" data-js=\"modals\" data-cms-target=\"2312852\">\n<picture>\n<source type=\"image/webp\" srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\"></source>\n<source srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/class-b-bild-data.png\"></source>\n<img src=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\" title=\"\" alt=\"\" loading=\"lazy\" width=\"88\" height=\"48\" />\n</picture></a>"
+   }
+  }
+ },
+ {
+  "id": "4810 000935 00",
+  "name": "Pixel Buds 2a",
+  "marke": "Google",
+  "kat": "hw-only_smartphone",
+  "preis": {
+   "@type": "hwCatalog:PriceValue",
+   "oneTimePrice": 1,
+   "monthlyPrice": 6,
+   "totalPrice": 145,
+   "activationFee": 0,
+   "nextMonthlyPrices": [],
+   "promotionOneTimePrice": null,
+   "promotionMonthlyPrice": null,
+   "promotionTotalPrice": null,
+   "promotionActivationFee": null,
+   "promotionNextMonthlyPrices": [],
+   "originalDeviceTotalPrice": 145,
+   "promotionActive": false
+  },
+  "laufzeit": "24 Monate",
+  "link": "https://www.o2online.de/e-shop/google/google-pixel-buds-2a-fog-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+  "bild": "https://static2.o9.de/resource/blob/2196620/37f2a29ceb020761ac06d167927c865f/png/article-item-fog-imagemed-picture-data.webp",
+  "rest": {
+   "@type": "hwCatalog:HardwareValue",
+   "description": "Google Pixel Buds 2a",
+   "urlName": "google-pixel-buds-2a-fog",
+   "offerName": "bestandskunden-google-pixel-buds-2a-fog-24xhigh",
+   "marketingClassification": {
+    "@type": "hwCatalog:MarketingClassificationType",
+    "name": "ORDINARY_DEVICE"
+   },
+   "colors": [],
+   "colorImageUrl": [],
+   "imageColorWithAltUrl": [],
+   "criteriaValues": [],
+   "tags": [],
+   "highlights": "Kristallklarer Sound, starke Geräuschunterdrückung und bis zu 27 Stunden Wiedergabezeit mit Case: Die Google Pixel Buds 2a sind dein smarter Begleiter für Alltag, Sport und Calls.",
+   "marketingHint": "",
+   "bundle": null,
+   "fox36Active": true,
+   "indexBySortingName": {
+    "BY_POPULARITY": 18,
+    "BY_PRICE": 0,
+    "BY_TOP_DEALS": 18
+   },
+   "imageUrlSmall": "https://static2.o9.de/resource/blob/2196618/216c49f7b94fbf17bdd38421436a8f83/png/article-item-fog-imagesmall-picture-data.webp",
+   "stockHint": null,
+   "contractDurationHint": "für 24 Monate",
+   "priceTemplateType": {
+    "@type": "hwCatalog:PriceTemplateType",
+    "name": "DEVICE_RECURRING"
+   },
+   "rateDurationText": "Ratenzahlung:",
+   "monthlyText": "monatlich:",
+   "oneTimeHwoText": "Anzahlung:",
+   "oneTimeBundleText": "einmalig:",
+   "fullPriceText": "Gesamtpreis:",
+   "ratingStars": "",
+   "topDeal": false,
+   "promotionActive": false,
+   "energyEfficiency": {
+    "@type": "EnergyEfficiency",
+    "productDataSheet": "",
+    "energyEfficiencyLabel": ""
+   }
+  }
+ },
+ {
+  "id": "4510 320285 00",
+  "name": "Pixel 11 Pro",
+  "marke": "Google",
+  "kat": "hw-only_smartphone",
+  "preis": {
+   "@type": "hwCatalog:PriceValue",
+   "oneTimePrice": 1,
+   "monthlyPrice": 49.5,
+   "totalPrice": 1189,
+   "activationFee": 0,
+   "nextMonthlyPrices": [],
+   "promotionOneTimePrice": null,
+   "promotionMonthlyPrice": null,
+   "promotionTotalPrice": null,
+   "promotionActivationFee": null,
+   "promotionNextMonthlyPrices": [],
+   "originalDeviceTotalPrice": 1189,
+   "promotionActive": false
+  },
+  "laufzeit": "24 Monate",
+  "link": "https://www.o2online.de/e-shop/google/google-pixel-11-pro-256gb-canyon-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+  "bild": "https://static2.o9.de/resource/blob/2311270/9559b7d4720eee03a997b43c840b0b12/png/article-item-canyon-imagemed-picture-data.webp",
+  "rest": {
+   "@type": "hwCatalog:HardwareValue",
+   "description": "Google Pixel 11 Pro",
+   "urlName": "google-pixel-11-pro",
+   "offerName": "bestandskunden-google-pixel-11-pro-256gb-canyon-24xhigh",
+   "marketingClassification": {
+    "@type": "hwCatalog:MarketingClassificationType",
+    "name": "ORDINARY_DEVICE"
+   },
+   "colors": [
+    "<img src=\"https://static2.o9.de/resource/crblob/2317860/02032991dea61904e1451382b45fc2cf/png/png-canyon-image-data.webp\" width=\"21\" height=\"21\" alt=\"Awesome Pink\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2187840/3c4b29609ded46050d61f3c4dff68fb0/png/png-fog-image-data.webp\" width=\"21\" height=\"21\" alt=\"Fog\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2092486/e9bb8d25fd924cbb53bdbc725c1bf034/png/png-obsidian-image-data.webp\" width=\"21\" height=\"21\" alt=\"Obsidian\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2317888/be21aa3bf67f12a059dadb0f9b9570e6/png/png-olive-image-data.webp\" width=\"21\" height=\"21\" alt=\"Gruen\" />"
+   ],
+   "colorImageUrl": [
+    "https://www.o2online.de/resource/crblob/2317860/02032991dea61904e1451382b45fc2cf/png/png-canyon-image-data.webp",
+    "https://www.o2online.de/resource/crblob/2187840/3c4b29609ded46050d61f3c4dff68fb0/png/png-fog-image-data.webp",
+    "https://www.o2online.de/resource/crblob/2092486/e9bb8d25fd924cbb53bdbc725c1bf034/png/png-obsidian-image-data.webp",
+    "https://www.o2online.de/resource/crblob/2317888/be21aa3bf67f12a059dadb0f9b9570e6/png/png-olive-image-data.webp"
+   ],
+   "imageColorWithAltUrl": [
+    "<img src=\"https://static2.o9.de/resource/crblob/2317860/02032991dea61904e1451382b45fc2cf/png/png-canyon-image-data.webp\" alt=\"Awesome Pink\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2187840/3c4b29609ded46050d61f3c4dff68fb0/png/png-fog-image-data.webp\" alt=\"Fog\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2092486/e9bb8d25fd924cbb53bdbc725c1bf034/png/png-obsidian-image-data.webp\" alt=\"Obsidian\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2317888/be21aa3bf67f12a059dadb0f9b9570e6/png/png-olive-image-data.webp\" alt=\"Gruen\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />"
+   ],
+   "criteriaValues": [],
+   "tags": [],
+   "highlights": "Premium-Design trifft auf eine Weiterentwicklung der preisgekrönten Pixel-Kamera. Bei deinem Google Pixel 11 Pro kümmert sich Gemini Intelligence um die Alltagsaufgaben, damit du den Moment leben kannst.1",
+   "marketingHint": "",
+   "bundle": null,
+   "fox36Active": true,
+   "indexBySortingName": {
+    "BY_POPULARITY": 0,
+    "BY_PRICE": 13,
+    "BY_TOP_DEALS": 0
+   },
+   "imageUrlSmall": "https://static2.o9.de/resource/blob/2311268/7b14c3f12f0e562b20b46ee2f7bf4526/png/article-item-canyon-imagesmall-picture-data.webp",
+   "stockHint": null,
+   "contractDurationHint": "für 24 Monate",
+   "priceTemplateType": {
+    "@type": "hwCatalog:PriceTemplateType",
+    "name": "DEVICE_RECURRING"
+   },
+   "rateDurationText": "Ratenzahlung:",
+   "monthlyText": "monatlich:",
+   "oneTimeHwoText": "Anzahlung:",
+   "oneTimeBundleText": "einmalig:",
+   "fullPriceText": "Gesamtpreis:",
+   "ratingStars": "",
+   "topDeal": false,
+   "promotionActive": false,
+   "energyEfficiency": {
+    "@type": "EnergyEfficiency",
+    "productDataSheet": "",
+    "energyEfficiencyLabel": "<a aria-label=\"Mehr Informationen zum Energielabel B - PDF\" class=\"modal-link occl-modal-link\" rel=\"nofollow\" href=\"#id-2312856\" data-tracking-action=\"textlink\" data-tracking-description=\"cms___\" occl-modal-fetch=\"https://www.o2online.de/id/2312856?view=occlModal&amp;p=\" data-js=\"modals\" data-cms-target=\"2312856\">\n<picture>\n<source type=\"image/webp\" srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\"></source>\n<source srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/class-b-bild-data.png\"></source>\n<img src=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\" title=\"\" alt=\"\" loading=\"lazy\" width=\"88\" height=\"48\" />\n</picture></a>"
+   }
+  }
+ },
+ {
+  "id": "4530 001194 00",
+  "name": "Pixel 11 + Pixel Buds Pro 2",
+  "marke": "Google",
+  "kat": "hw-only_smartphone",
+  "preis": {
+   "@type": "hwCatalog:PriceValue",
+   "oneTimePrice": 7,
+   "monthlyPrice": 39.5,
+   "totalPrice": 955,
+   "activationFee": 0,
+   "nextMonthlyPrices": [],
+   "promotionOneTimePrice": null,
+   "promotionMonthlyPrice": null,
+   "promotionTotalPrice": null,
+   "promotionActivationFee": null,
+   "promotionNextMonthlyPrices": [],
+   "originalDeviceTotalPrice": 955,
+   "promotionActive": false
+  },
+  "laufzeit": "24 Monate",
+  "link": "https://www.o2online.de/e-shop/google/google-pixel-11-256gb-obsidian-mit-pixel-buds-pro-2-hazel-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+  "bild": "https://static2.o9.de/resource/blob/2317604/8efb7c8a1f1af5e44d8895f3dede3b55/png/article-item-4530-001192-00-imagemed-picture-data.webp",
+  "rest": {
+   "@type": "hwCatalog:HardwareValue",
+   "description": "Google Pixel 11 mit Pixel Buds Pro 2 (Aktion)",
+   "urlName": "google-pixel-11-256gb-obsidian-mit-pixel-buds-pro-2-hazel-bk",
+   "offerName": "bestandskunden-google-pixel-11-256gb-obsidian-mit-pixel-buds-pro-2-hazel-bk-24xhigh",
+   "marketingClassification": {
+    "@type": "hwCatalog:MarketingClassificationType",
+    "name": "ORDINARY_DEVICE"
+   },
+   "colors": [],
+   "colorImageUrl": [],
+   "imageColorWithAltUrl": [],
+   "criteriaValues": [],
+   "tags": [],
+   "highlights": "Hochwertiges Design trifft auf eine Weiterentwicklung der professionellen Pixel-Kamera. Gemini Intelligence kümmert sich mühelos um alle Details, damit du den Moment leben kannst.1",
+   "marketingHint": "",
+   "bundle": null,
+   "fox36Active": true,
+   "indexBySortingName": {
+    "BY_POPULARITY": 9,
+    "BY_PRICE": 8,
+    "BY_TOP_DEALS": 9
+   },
+   "imageUrlSmall": "https://static2.o9.de/resource/blob/2317602/c97d57edbe1e64c65809cfdbee10f4c9/png/article-item-4530-001192-00-imagesmall-picture-data.webp",
+   "stockHint": null,
+   "contractDurationHint": "für 24 Monate",
+   "priceTemplateType": {
+    "@type": "hwCatalog:PriceTemplateType",
+    "name": "DEVICE_RECURRING"
+   },
+   "rateDurationText": "Ratenzahlung:",
+   "monthlyText": "monatlich:",
+   "oneTimeHwoText": "Anzahlung:",
+   "oneTimeBundleText": "einmalig:",
+   "fullPriceText": "Gesamtpreis:",
+   "ratingStars": "",
+   "topDeal": false,
+   "promotionActive": false,
+   "energyEfficiency": {
+    "@type": "EnergyEfficiency",
+    "productDataSheet": "",
+    "energyEfficiencyLabel": "<a aria-label=\"Mehr Informationen zur Energieklasse B - PDF\" class=\"modal-link occl-modal-link\" rel=\"nofollow\" href=\"#id-2312854\" data-tracking-action=\"textlink\" data-tracking-description=\"cms___\" occl-modal-fetch=\"https://www.o2online.de/id/2312854?view=occlModal&amp;p=\" data-js=\"modals\" data-cms-target=\"2312854\">\n<picture>\n<source type=\"image/webp\" srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\"></source>\n<source srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/class-b-bild-data.png\"></source>\n<img src=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\" title=\"\" alt=\"\" loading=\"lazy\" width=\"88\" height=\"48\" />\n</picture></a>"
+   }
+  }
+ },
+ {
+  "id": "4510 320281 00",
+  "name": "Pixel 11",
+  "marke": "Google",
+  "kat": "hw-only_smartphone",
+  "preis": {
+   "@type": "hwCatalog:PriceValue",
+   "oneTimePrice": 7,
+   "monthlyPrice": 41,
+   "totalPrice": 991,
+   "activationFee": 0,
+   "nextMonthlyPrices": [],
+   "promotionOneTimePrice": null,
+   "promotionMonthlyPrice": null,
+   "promotionTotalPrice": null,
+   "promotionActivationFee": null,
+   "promotionNextMonthlyPrices": [],
+   "originalDeviceTotalPrice": 991,
+   "promotionActive": false
+  },
+  "laufzeit": "24 Monate",
+  "link": "https://www.o2online.de/e-shop/google/google-pixel-11-256gb-frost-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+  "bild": "https://static2.o9.de/resource/blob/2320596/846fd960e877033173999f13dce979f4/png/article-item-frost-imagemed-mit-yt-stoerer-picture-data.webp",
+  "rest": {
+   "@type": "hwCatalog:HardwareValue",
+   "description": "Google Pixel 11",
+   "urlName": "google-pixel-11",
+   "offerName": "bestandskunden-google-pixel-11-256gb-frost-24xhigh",
+   "marketingClassification": {
+    "@type": "hwCatalog:MarketingClassificationType",
+    "name": "ORDINARY_DEVICE"
+   },
+   "colors": [
+    "<img src=\"https://static2.o9.de/resource/crblob/2092846/dee8819c4ee71fa885bce4da0b959183/png/png-frost-image-data.webp\" width=\"21\" height=\"21\" alt=\"Frost\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2317626/ea46849f755eb41e77a9327dc6675548/png/png-hibiscus-image-data.webp\" width=\"21\" height=\"21\" alt=\"\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2092486/e9bb8d25fd924cbb53bdbc725c1bf034/png/png-obsidian-image-data.webp\" width=\"21\" height=\"21\" alt=\"Obsidian\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2317622/be21aa3bf67f12a059dadb0f9b9570e6/png/png-pistachio-image-data.webp\" width=\"21\" height=\"21\" alt=\"Gruen\" />"
+   ],
+   "colorImageUrl": [
+    "https://www.o2online.de/resource/crblob/2092846/dee8819c4ee71fa885bce4da0b959183/png/png-frost-image-data.webp",
+    "https://www.o2online.de/resource/crblob/2317626/ea46849f755eb41e77a9327dc6675548/png/png-hibiscus-image-data.webp",
+    "https://www.o2online.de/resource/crblob/2092486/e9bb8d25fd924cbb53bdbc725c1bf034/png/png-obsidian-image-data.webp",
+    "https://www.o2online.de/resource/crblob/2317622/be21aa3bf67f12a059dadb0f9b9570e6/png/png-pistachio-image-data.webp"
+   ],
+   "imageColorWithAltUrl": [
+    "<img src=\"https://static2.o9.de/resource/crblob/2092846/dee8819c4ee71fa885bce4da0b959183/png/png-frost-image-data.webp\" alt=\"Frost\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2317626/ea46849f755eb41e77a9327dc6675548/png/png-hibiscus-image-data.webp\" alt=\"\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2092486/e9bb8d25fd924cbb53bdbc725c1bf034/png/png-obsidian-image-data.webp\" alt=\"Obsidian\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2317622/be21aa3bf67f12a059dadb0f9b9570e6/png/png-pistachio-image-data.webp\" alt=\"Gruen\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />"
+   ],
+   "criteriaValues": [],
+   "tags": [],
+   "highlights": "Hochwertiges Design trifft auf eine Weiterentwicklung der professionellen Pixel-Kamera. Gemini Intelligence kümmert sich mühelos um alle Details, damit du den Moment leben kannst.1",
+   "marketingHint": "",
+   "bundle": null,
+   "fox36Active": true,
+   "indexBySortingName": {
+    "BY_POPULARITY": 4,
+    "BY_PRICE": 10,
+    "BY_TOP_DEALS": 4
+   },
+   "imageUrlSmall": "https://static2.o9.de/resource/blob/2320592/ac25d572953c0d6c16035c48fae61f4b/png/article-item-frost-imagesmall-mit-yt-stoerer-picture-data.webp",
+   "stockHint": null,
+   "contractDurationHint": "für 24 Monate",
+   "priceTemplateType": {
+    "@type": "hwCatalog:PriceTemplateType",
+    "name": "DEVICE_RECURRING"
+   },
+   "rateDurationText": "Ratenzahlung:",
+   "monthlyText": "monatlich:",
+   "oneTimeHwoText": "Anzahlung:",
+   "oneTimeBundleText": "einmalig:",
+   "fullPriceText": "Gesamtpreis:",
+   "ratingStars": "",
+   "topDeal": false,
+   "promotionActive": false,
+   "energyEfficiency": {
+    "@type": "EnergyEfficiency",
+    "productDataSheet": "",
+    "energyEfficiencyLabel": "<a aria-label=\"Mehr Informationen zur Energieklasse B - PDF\" class=\"modal-link occl-modal-link\" rel=\"nofollow\" href=\"#id-2312854\" data-tracking-action=\"textlink\" data-tracking-description=\"cms___\" occl-modal-fetch=\"https://www.o2online.de/id/2312854?view=occlModal&amp;p=\" data-js=\"modals\" data-cms-target=\"2312854\">\n<picture>\n<source type=\"image/webp\" srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\"></source>\n<source srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/class-b-bild-data.png\"></source>\n<img src=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\" title=\"\" alt=\"\" loading=\"lazy\" width=\"88\" height=\"48\" />\n</picture></a>"
+   }
+  }
+ },
+ {
+  "id": "4510 320255 00",
+  "name": "Pixel 10a",
+  "marke": "Google",
+  "kat": "hw-only_smartphone",
+  "preis": {
+   "@type": "hwCatalog:PriceValue",
+   "oneTimePrice": 1,
+   "monthlyPrice": 22.5,
+   "totalPrice": 541,
+   "activationFee": 0,
+   "nextMonthlyPrices": [],
+   "promotionOneTimePrice": null,
+   "promotionMonthlyPrice": null,
+   "promotionTotalPrice": null,
+   "promotionActivationFee": null,
+   "promotionNextMonthlyPrices": [],
+   "originalDeviceTotalPrice": 541,
+   "promotionActive": false
+  },
+  "laufzeit": "24 Monate",
+  "link": "https://www.o2online.de/e-shop/google/google-pixel-10a-128gb-obsidian-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+  "bild": "https://static2.o9.de/resource/blob/2188102/ecaeec87805c503a6a1fc960a63ca3ad/png/article-item-4510-320257-00-imagemed-picture-data.webp",
+  "rest": {
+   "@type": "hwCatalog:HardwareValue",
+   "description": "Google Pixel 10a",
+   "urlName": "google-pixel-10a",
+   "offerName": "bestandskunden-google-pixel-10a-128gb-obsidian-24xhigh",
+   "marketingClassification": {
+    "@type": "hwCatalog:MarketingClassificationType",
+    "name": "ORDINARY_DEVICE"
+   },
+   "colors": [
+    "<img src=\"https://static2.o9.de/resource/crblob/2186586/8bfa21c6607147c8c9fdd1cb43a9d136/png/png-berry-image-data.webp\" width=\"21\" height=\"21\" alt=\"Berry\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2187840/3c4b29609ded46050d61f3c4dff68fb0/png/png-fog-image-data.webp\" width=\"21\" height=\"21\" alt=\"Fog\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2188012/f3f60fd1922bb9db7500e180a770a8ab/png/png-lavender-image-data.webp\" width=\"21\" height=\"21\" alt=\"Lavender\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2092486/e9bb8d25fd924cbb53bdbc725c1bf034/png/png-obsidian-image-data.webp\" width=\"21\" height=\"21\" alt=\"Obsidian\" />"
+   ],
+   "colorImageUrl": [
+    "https://www.o2online.de/resource/crblob/2186586/8bfa21c6607147c8c9fdd1cb43a9d136/png/png-berry-image-data.webp",
+    "https://www.o2online.de/resource/crblob/2187840/3c4b29609ded46050d61f3c4dff68fb0/png/png-fog-image-data.webp",
+    "https://www.o2online.de/resource/crblob/2188012/f3f60fd1922bb9db7500e180a770a8ab/png/png-lavender-image-data.webp",
+    "https://www.o2online.de/resource/crblob/2092486/e9bb8d25fd924cbb53bdbc725c1bf034/png/png-obsidian-image-data.webp"
+   ],
+   "imageColorWithAltUrl": [
+    "<img src=\"https://static2.o9.de/resource/crblob/2186586/8bfa21c6607147c8c9fdd1cb43a9d136/png/png-berry-image-data.webp\" alt=\"Berry\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2187840/3c4b29609ded46050d61f3c4dff68fb0/png/png-fog-image-data.webp\" alt=\"Fog\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2188012/f3f60fd1922bb9db7500e180a770a8ab/png/png-lavender-image-data.webp\" alt=\"Lavender\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2092486/e9bb8d25fd924cbb53bdbc725c1bf034/png/png-obsidian-image-data.webp\" alt=\"Obsidian\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />"
+   ],
+   "criteriaValues": [],
+   "tags": [],
+   "highlights": "Das Google Pixel 10a ist ein starkes Smartphone mit einem noch stärkeren Preis-Leistungs-Verhältnis: Nutze hilfreiche KI-Funktionen, eine beeindruckende Kamera und verlasse dich auf die lange Akkulaufzeit.",
+   "marketingHint": "",
+   "bundle": null,
+   "fox36Active": true,
+   "indexBySortingName": {
+    "BY_POPULARITY": 14,
+    "BY_PRICE": 4,
+    "BY_TOP_DEALS": 14
+   },
+   "imageUrlSmall": "https://static2.o9.de/resource/blob/2188104/4f4d539f2a7b0df49651bae5445b438d/png/article-item-4510-320257-00-imagesmall-picture-data.webp",
+   "stockHint": null,
+   "contractDurationHint": "für 24 Monate",
+   "priceTemplateType": {
+    "@type": "hwCatalog:PriceTemplateType",
+    "name": "DEVICE_RECURRING"
+   },
+   "rateDurationText": "Ratenzahlung:",
+   "monthlyText": "monatlich:",
+   "oneTimeHwoText": "Anzahlung:",
+   "oneTimeBundleText": "einmalig:",
+   "fullPriceText": "Gesamtpreis:",
+   "ratingStars": "",
+   "topDeal": false,
+   "promotionActive": false,
+   "energyEfficiency": {
+    "@type": "EnergyEfficiency",
+    "productDataSheet": "",
+    "energyEfficiencyLabel": "<a aria-label=\"Mehr Informationen zum Energielabel A - PDF\" href=\"/resource/blob/2186592/69916cd73f6765ab1a4eed99f74d9a18/google-pixel-10a-energy-label-a-download-data.pdf\" title=\"Energieklasse Pixel 10a\" target=\"_blank\" data-tracking-action=\"textlink\" data-tracking-description=\"cms___Energieklasse Pixel 10a\">\n<picture>\n<source type=\"image/webp\" srcset=\"/resource/blob/2037868/86fb42a950785d0cfaa3c9ef5e892057/png/class-a-bild-data.webp\"></source>\n<source srcset=\"/resource/blob/2037868/86fb42a950785d0cfaa3c9ef5e892057/class-a-bild-data.png\"></source>\n<img src=\"/resource/blob/2037868/86fb42a950785d0cfaa3c9ef5e892057/png/class-a-bild-data.webp\" title=\"\" alt=\"\" loading=\"lazy\" width=\"88\" height=\"48\" />\n</picture></a>"
+   }
+  }
+ },
+ {
+  "id": "4530 001193 00",
+  "name": "Pixel 11 Pro + Pixel Watch 5",
+  "marke": "Google",
+  "kat": "hw-only_smartphone",
+  "preis": {
+   "@type": "hwCatalog:PriceValue",
+   "oneTimePrice": 1,
+   "monthlyPrice": 55.5,
+   "totalPrice": 1333,
+   "activationFee": 0,
+   "nextMonthlyPrices": [],
+   "promotionOneTimePrice": null,
+   "promotionMonthlyPrice": null,
+   "promotionTotalPrice": null,
+   "promotionActivationFee": null,
+   "promotionNextMonthlyPrices": [],
+   "originalDeviceTotalPrice": 1333,
+   "promotionActive": false
+  },
+  "laufzeit": "24 Monate",
+  "link": "https://www.o2online.de/e-shop/google/google-pixel-11-pro-256gb-obsidian-mit-pixel-watch-5-wifi-45-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+  "bild": "https://static2.o9.de/resource/blob/2317758/310d145feccf9b3871cd8fddcf3fb88d/png/article-item-4530-001093-00-imagemed-picture-data.webp",
+  "rest": {
+   "@type": "hwCatalog:HardwareValue",
+   "description": "Google Pixel 11 Pro mit Pixel Watch 5 WiFi",
+   "urlName": "google-pixel-11-pro-256gb-obsidian-mit-pixel-watch-5-wifi-45",
+   "offerName": "bestandskunden-google-pixel-11-pro-256gb-obsidian-mit-pixel-watch-5-wifi-45-24xhigh",
+   "marketingClassification": {
+    "@type": "hwCatalog:MarketingClassificationType",
+    "name": "ORDINARY_DEVICE"
+   },
+   "colors": [],
+   "colorImageUrl": [],
+   "imageColorWithAltUrl": [],
+   "criteriaValues": [],
+   "tags": [],
+   "highlights": "Premium-Design trifft auf eine Weiterentwicklung der preisgekrönten Pixel-Kamera. Bei deinem Google Pixel 11 Pro kümmert sich Gemini Intelligence um die Alltagsaufgaben, damit du den Moment leben kannst.1",
+   "marketingHint": "",
+   "bundle": null,
+   "fox36Active": true,
+   "indexBySortingName": {
+    "BY_POPULARITY": 10,
+    "BY_PRICE": 16,
+    "BY_TOP_DEALS": 10
+   },
+   "imageUrlSmall": "https://static2.o9.de/resource/blob/2317756/2965b1f233de8ec07e4ccd791c8f86cc/png/article-item-4530-001093-00-imagesmall-picture-data.webp",
+   "stockHint": null,
+   "contractDurationHint": "für 24 Monate",
+   "priceTemplateType": {
+    "@type": "hwCatalog:PriceTemplateType",
+    "name": "DEVICE_RECURRING"
+   },
+   "rateDurationText": "Ratenzahlung:",
+   "monthlyText": "monatlich:",
+   "oneTimeHwoText": "Anzahlung:",
+   "oneTimeBundleText": "einmalig:",
+   "fullPriceText": "Gesamtpreis:",
+   "ratingStars": "",
+   "topDeal": false,
+   "promotionActive": false,
+   "energyEfficiency": {
+    "@type": "EnergyEfficiency",
+    "productDataSheet": "",
+    "energyEfficiencyLabel": "<a aria-label=\"Mehr Informationen zum Energielabel B - PDF\" class=\"modal-link occl-modal-link\" rel=\"nofollow\" href=\"#id-2312856\" data-tracking-action=\"textlink\" data-tracking-description=\"cms___\" occl-modal-fetch=\"https://www.o2online.de/id/2312856?view=occlModal&amp;p=\" data-js=\"modals\" data-cms-target=\"2312856\">\n<picture>\n<source type=\"image/webp\" srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\"></source>\n<source srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/class-b-bild-data.png\"></source>\n<img src=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\" title=\"\" alt=\"\" loading=\"lazy\" width=\"88\" height=\"48\" />\n</picture></a>"
+   }
+  }
+ },
+ {
+  "id": "4510 320313 00",
+  "name": "Pixel 11",
+  "marke": "Google",
+  "kat": "hw-only_smartphone",
+  "preis": {
+   "@type": "hwCatalog:PriceValue",
+   "oneTimePrice": 1,
+   "monthlyPrice": 37.5,
+   "totalPrice": 901,
+   "activationFee": 0,
+   "nextMonthlyPrices": [],
+   "promotionOneTimePrice": null,
+   "promotionMonthlyPrice": null,
+   "promotionTotalPrice": null,
+   "promotionActivationFee": null,
+   "promotionNextMonthlyPrices": [],
+   "originalDeviceTotalPrice": 901,
+   "promotionActive": false
+  },
+  "laufzeit": "24 Monate",
+  "link": "https://www.o2online.de/e-shop/google/google-pixel-11-256gb-frost-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+  "bild": "https://static2.o9.de/resource/blob/2320596/846fd960e877033173999f13dce979f4/png/article-item-frost-imagemed-mit-yt-stoerer-picture-data.webp",
+  "rest": {
+   "@type": "hwCatalog:HardwareValue",
+   "description": "Google Pixel 11 (Aktion)",
+   "urlName": "google-pixel-11-bk",
+   "offerName": "bestandskunden-google-pixel-11-256gb-frost-bk-24xhigh",
+   "marketingClassification": {
+    "@type": "hwCatalog:MarketingClassificationType",
+    "name": "ORDINARY_DEVICE"
+   },
+   "colors": [
+    "<img src=\"https://static2.o9.de/resource/crblob/2092846/dee8819c4ee71fa885bce4da0b959183/png/png-frost-image-data.webp\" width=\"21\" height=\"21\" alt=\"Frost\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2317626/ea46849f755eb41e77a9327dc6675548/png/png-hibiscus-image-data.webp\" width=\"21\" height=\"21\" alt=\"\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2092486/e9bb8d25fd924cbb53bdbc725c1bf034/png/png-obsidian-image-data.webp\" width=\"21\" height=\"21\" alt=\"Obsidian\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2317622/be21aa3bf67f12a059dadb0f9b9570e6/png/png-pistachio-image-data.webp\" width=\"21\" height=\"21\" alt=\"Gruen\" />"
+   ],
+   "colorImageUrl": [
+    "https://www.o2online.de/resource/crblob/2092846/dee8819c4ee71fa885bce4da0b959183/png/png-frost-image-data.webp",
+    "https://www.o2online.de/resource/crblob/2317626/ea46849f755eb41e77a9327dc6675548/png/png-hibiscus-image-data.webp",
+    "https://www.o2online.de/resource/crblob/2092486/e9bb8d25fd924cbb53bdbc725c1bf034/png/png-obsidian-image-data.webp",
+    "https://www.o2online.de/resource/crblob/2317622/be21aa3bf67f12a059dadb0f9b9570e6/png/png-pistachio-image-data.webp"
+   ],
+   "imageColorWithAltUrl": [
+    "<img src=\"https://static2.o9.de/resource/crblob/2092846/dee8819c4ee71fa885bce4da0b959183/png/png-frost-image-data.webp\" alt=\"Frost\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2317626/ea46849f755eb41e77a9327dc6675548/png/png-hibiscus-image-data.webp\" alt=\"\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2092486/e9bb8d25fd924cbb53bdbc725c1bf034/png/png-obsidian-image-data.webp\" alt=\"Obsidian\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2317622/be21aa3bf67f12a059dadb0f9b9570e6/png/png-pistachio-image-data.webp\" alt=\"Gruen\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />"
+   ],
+   "criteriaValues": [],
+   "tags": [],
+   "highlights": "Hochwertiges Design trifft auf eine Weiterentwicklung der professionellen Pixel-Kamera. Gemini Intelligence kümmert sich mühelos um alle Details, damit du den Moment leben kannst.1",
+   "marketingHint": "",
+   "bundle": null,
+   "fox36Active": true,
+   "indexBySortingName": {
+    "BY_POPULARITY": 5,
+    "BY_PRICE": 7,
+    "BY_TOP_DEALS": 5
+   },
+   "imageUrlSmall": "https://static2.o9.de/resource/blob/2320592/ac25d572953c0d6c16035c48fae61f4b/png/article-item-frost-imagesmall-mit-yt-stoerer-picture-data.webp",
+   "stockHint": null,
+   "contractDurationHint": "für 24 Monate",
+   "priceTemplateType": {
+    "@type": "hwCatalog:PriceTemplateType",
+    "name": "DEVICE_RECURRING"
+   },
+   "rateDurationText": "Ratenzahlung:",
+   "monthlyText": "monatlich:",
+   "oneTimeHwoText": "Anzahlung:",
+   "oneTimeBundleText": "einmalig:",
+   "fullPriceText": "Gesamtpreis:",
+   "ratingStars": "",
+   "topDeal": false,
+   "promotionActive": false,
+   "energyEfficiency": {
+    "@type": "EnergyEfficiency",
+    "productDataSheet": "",
+    "energyEfficiencyLabel": "<a aria-label=\"Mehr Informationen zur Energieklasse B - PDF\" class=\"modal-link occl-modal-link\" rel=\"nofollow\" href=\"#id-2312854\" data-tracking-action=\"textlink\" data-tracking-description=\"cms___\" occl-modal-fetch=\"https://www.o2online.de/id/2312854?view=occlModal&amp;p=\" data-js=\"modals\" data-cms-target=\"2312854\">\n<picture>\n<source type=\"image/webp\" srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\"></source>\n<source srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/class-b-bild-data.png\"></source>\n<img src=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\" title=\"\" alt=\"\" loading=\"lazy\" width=\"88\" height=\"48\" />\n</picture></a>"
+   }
+  }
+ },
+ {
+  "id": "4530 001195 00",
+  "name": "Pixel 11 Pro + Pixel Watch 5",
+  "marke": "Google",
+  "kat": "hw-only_smartphone",
+  "preis": {
+   "@type": "hwCatalog:PriceValue",
+   "oneTimePrice": 1,
+   "monthlyPrice": 49.5,
+   "totalPrice": 1189,
+   "activationFee": 0,
+   "nextMonthlyPrices": [],
+   "promotionOneTimePrice": null,
+   "promotionMonthlyPrice": null,
+   "promotionTotalPrice": null,
+   "promotionActivationFee": null,
+   "promotionNextMonthlyPrices": [],
+   "originalDeviceTotalPrice": 1189,
+   "promotionActive": false
+  },
+  "laufzeit": "24 Monate",
+  "link": "https://www.o2online.de/e-shop/google/google-pixel-11-pro-256gb-obsidian-mit-pixel-watch-5-wifi-45-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+  "bild": "https://static2.o9.de/resource/blob/2317758/310d145feccf9b3871cd8fddcf3fb88d/png/article-item-4530-001093-00-imagemed-picture-data.webp",
+  "rest": {
+   "@type": "hwCatalog:HardwareValue",
+   "description": "Google Pixel 11 Pro mit Pixel Watch 5 WiFi (Aktion)",
+   "urlName": "google-pixel-11-pro-256gb-obsidian-mit-pixel-watch-5-wifi-45-bk",
+   "offerName": "bestandskunden-google-pixel-11-pro-256gb-obsidian-mit-pixel-watch-5-wifi-45-bk-24xhigh",
+   "marketingClassification": {
+    "@type": "hwCatalog:MarketingClassificationType",
+    "name": "ORDINARY_DEVICE"
+   },
+   "colors": [],
+   "colorImageUrl": [],
+   "imageColorWithAltUrl": [],
+   "criteriaValues": [],
+   "tags": [],
+   "highlights": "Premium-Design trifft auf eine Weiterentwicklung der preisgekrönten Pixel-Kamera. Bei deinem Google Pixel 11 Pro kümmert sich Gemini Intelligence um die Alltagsaufgaben, damit du den Moment leben kannst.1",
+   "marketingHint": "",
+   "bundle": null,
+   "fox36Active": true,
+   "indexBySortingName": {
+    "BY_POPULARITY": 11,
+    "BY_PRICE": 14,
+    "BY_TOP_DEALS": 11
+   },
+   "imageUrlSmall": "https://static2.o9.de/resource/blob/2317756/2965b1f233de8ec07e4ccd791c8f86cc/png/article-item-4530-001093-00-imagesmall-picture-data.webp",
+   "stockHint": null,
+   "contractDurationHint": "für 24 Monate",
+   "priceTemplateType": {
+    "@type": "hwCatalog:PriceTemplateType",
+    "name": "DEVICE_RECURRING"
+   },
+   "rateDurationText": "Ratenzahlung:",
+   "monthlyText": "monatlich:",
+   "oneTimeHwoText": "Anzahlung:",
+   "oneTimeBundleText": "einmalig:",
+   "fullPriceText": "Gesamtpreis:",
+   "ratingStars": "",
+   "topDeal": false,
+   "promotionActive": false,
+   "energyEfficiency": {
+    "@type": "EnergyEfficiency",
+    "productDataSheet": "",
+    "energyEfficiencyLabel": "<a aria-label=\"Mehr Informationen zum Energielabel B - PDF\" class=\"modal-link occl-modal-link\" rel=\"nofollow\" href=\"#id-2312856\" data-tracking-action=\"textlink\" data-tracking-description=\"cms___\" occl-modal-fetch=\"https://www.o2online.de/id/2312856?view=occlModal&amp;p=\" data-js=\"modals\" data-cms-target=\"2312856\">\n<picture>\n<source type=\"image/webp\" srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\"></source>\n<source srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/class-b-bild-data.png\"></source>\n<img src=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\" title=\"\" alt=\"\" loading=\"lazy\" width=\"88\" height=\"48\" />\n</picture></a>"
+   }
+  }
+ },
+ {
+  "id": "4518 300422 00",
+  "name": "Pixel Watch 5 LTE 45",
+  "marke": "Google",
+  "kat": "hw-only_smartphone",
+  "preis": {
+   "@type": "hwCatalog:PriceValue",
+   "oneTimePrice": 7,
+   "monthlyPrice": 23,
+   "totalPrice": 559,
+   "activationFee": 0,
+   "nextMonthlyPrices": [],
+   "promotionOneTimePrice": null,
+   "promotionMonthlyPrice": null,
+   "promotionTotalPrice": null,
+   "promotionActivationFee": null,
+   "promotionNextMonthlyPrices": [],
+   "originalDeviceTotalPrice": 559,
+   "promotionActive": false
+  },
+  "laufzeit": "24 Monate",
+  "link": "https://www.o2online.de/e-shop/google/google-pixel-watch-5-lte-45-obsidian-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+  "bild": "https://static2.o9.de/resource/blob/2317260/b1e24d27502c945eafac8b632103d497/png/article-item-google-pixel-watch-5-lte-45-obsidian-imagesbig-picture-data.webp",
+  "rest": {
+   "@type": "hwCatalog:HardwareValue",
+   "description": "Google Pixel Watch 5 LTE 45mm",
+   "urlName": "google-pixel-watch-5-lte-45-obsidian",
+   "offerName": "bestandskunden-google-pixel-watch-5-lte-45-obsidian-24xhigh",
+   "marketingClassification": {
+    "@type": "hwCatalog:MarketingClassificationType",
+    "name": "ORDINARY_DEVICE"
+   },
+   "colors": [],
+   "colorImageUrl": [],
+   "imageColorWithAltUrl": [],
+   "criteriaValues": [],
+   "tags": [],
+   "highlights": "Die Google Pixel Watch 5 bietet dir ein helles Actua 360-Display, vielseitige Gesundheitssensoren und bis zu 72 Stunden Akkulaufzeit ohne Always-on-Display.",
+   "marketingHint": "",
+   "bundle": null,
+   "fox36Active": true,
+   "indexBySortingName": {
+    "BY_POPULARITY": 16,
+    "BY_PRICE": 5,
+    "BY_TOP_DEALS": 16
+   },
+   "imageUrlSmall": "https://static2.o9.de/resource/blob/2317258/178cf59b40229bc76e3b2f6fae54d760/png/article-item-google-pixel-watch-5-lte-45-obsidian-imagesmall-picture-data.webp",
+   "stockHint": null,
+   "contractDurationHint": "für 24 Monate",
+   "priceTemplateType": {
+    "@type": "hwCatalog:PriceTemplateType",
+    "name": "DEVICE_RECURRING"
+   },
+   "rateDurationText": "Ratenzahlung:",
+   "monthlyText": "monatlich:",
+   "oneTimeHwoText": "Anzahlung:",
+   "oneTimeBundleText": "einmalig:",
+   "fullPriceText": "Gesamtpreis:",
+   "ratingStars": "",
+   "topDeal": false,
+   "promotionActive": false,
+   "energyEfficiency": {
+    "@type": "EnergyEfficiency",
+    "productDataSheet": "",
+    "energyEfficiencyLabel": ""
+   }
+  }
+ },
+ {
+  "id": "4810 000978 00",
+  "name": "Pixel Buds Pro 2",
+  "marke": "Google",
+  "kat": "hw-only_smartphone",
+  "preis": {
+   "@type": "hwCatalog:PriceValue",
+   "oneTimePrice": 9,
+   "monthlyPrice": 10,
+   "totalPrice": 249,
+   "activationFee": 0,
+   "nextMonthlyPrices": [],
+   "promotionOneTimePrice": null,
+   "promotionMonthlyPrice": null,
+   "promotionTotalPrice": null,
+   "promotionActivationFee": null,
+   "promotionNextMonthlyPrices": [],
+   "originalDeviceTotalPrice": 249,
+   "promotionActive": false
+  },
+  "laufzeit": "24 Monate",
+  "link": "https://www.o2online.de/e-shop/google/google-pixel-buds-pro-2-hazel-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+  "bild": "https://static2.o9.de/resource/blob/2322786/7db0dc1f9c8a9f006c28b9414513fa16/png/article-item-hazel-imagemed-picture-data.webp",
+  "rest": {
+   "@type": "hwCatalog:HardwareValue",
+   "description": "Google Pixel Buds Pro 2",
+   "urlName": "google-pixel-buds-pro-2",
+   "offerName": "bestandskunden-google-pixel-buds-pro-2-hazel-24xhigh",
+   "marketingClassification": {
+    "@type": "hwCatalog:MarketingClassificationType",
+    "name": "ORDINARY_DEVICE"
+   },
+   "colors": [],
+   "colorImageUrl": [],
+   "imageColorWithAltUrl": [],
+   "criteriaValues": [],
+   "tags": [],
+   "highlights": "Die Pixel Buds Pro 2 von Google setzen dank ihrer überragenden Klangqualität neue Maßstäbe für dein kabelloses Hörerlebnis! Mit den speziell entwickelten dynamischen 11-mm-Lautsprechertreibern und der aktiven Geräuschunterdrückung erlebst du kristallklaren Sound in jeder Situation. Ob kraftvolle Bässe oder feine Höhen – die Pixel Buds Pro 2 liefern ein intensives Klangerlebnis, das dich begeistern wird.",
+   "marketingHint": "",
+   "bundle": null,
+   "fox36Active": true,
+   "indexBySortingName": {
+    "BY_POPULARITY": 19,
+    "BY_PRICE": 1,
+    "BY_TOP_DEALS": 19
+   },
+   "imageUrlSmall": "https://static2.o9.de/resource/blob/2322788/602bc371587c4faa22d1d1fc8fd77990/png/article-item-hazel-imagesmall-picture-data.webp",
+   "stockHint": null,
+   "contractDurationHint": "für 24 Monate",
+   "priceTemplateType": {
+    "@type": "hwCatalog:PriceTemplateType",
+    "name": "DEVICE_RECURRING"
+   },
+   "rateDurationText": "Ratenzahlung:",
+   "monthlyText": "monatlich:",
+   "oneTimeHwoText": "Anzahlung:",
+   "oneTimeBundleText": "einmalig:",
+   "fullPriceText": "Gesamtpreis:",
+   "ratingStars": "",
+   "topDeal": false,
+   "promotionActive": false,
+   "energyEfficiency": {
+    "@type": "EnergyEfficiency",
+    "productDataSheet": "",
+    "energyEfficiencyLabel": ""
+   }
+  }
+ },
+ {
+  "id": "4510 320291 00",
+  "name": "Pixel 11 Pro XL",
+  "marke": "Google",
+  "kat": "hw-only_smartphone",
+  "preis": {
+   "@type": "hwCatalog:PriceValue",
+   "oneTimePrice": 1,
+   "monthlyPrice": 58.5,
+   "totalPrice": 1405,
+   "activationFee": 0,
+   "nextMonthlyPrices": [],
+   "promotionOneTimePrice": null,
+   "promotionMonthlyPrice": null,
+   "promotionTotalPrice": null,
+   "promotionActivationFee": null,
+   "promotionNextMonthlyPrices": [],
+   "originalDeviceTotalPrice": 1405,
+   "promotionActive": false
+  },
+  "laufzeit": "24 Monate",
+  "link": "https://www.o2online.de/e-shop/google/google-pixel-11-pro-xl-256gb-canyon-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+  "bild": "https://static2.o9.de/resource/blob/2311666/f8d66fbb35911affc2bf8c2e2a461a9b/png/article-item-canyon-imagemed-picture-data.webp",
+  "rest": {
+   "@type": "hwCatalog:HardwareValue",
+   "description": "Google Pixel 11 Pro XL mit Pixel Buds 2a",
+   "urlName": "google-pixel-11-pro-xl",
+   "offerName": "bestandskunden-google-pixel-11-pro-xl-256gb-canyon-24xhigh",
+   "marketingClassification": {
+    "@type": "hwCatalog:MarketingClassificationType",
+    "name": "ORDINARY_DEVICE"
+   },
+   "colors": [
+    "<img src=\"https://static2.o9.de/resource/crblob/2317860/02032991dea61904e1451382b45fc2cf/png/png-canyon-image-data.webp\" width=\"21\" height=\"21\" alt=\"Awesome Pink\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2187840/3c4b29609ded46050d61f3c4dff68fb0/png/png-fog-image-data.webp\" width=\"21\" height=\"21\" alt=\"Fog\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2092486/e9bb8d25fd924cbb53bdbc725c1bf034/png/png-obsidian-image-data.webp\" width=\"21\" height=\"21\" alt=\"Obsidian\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2317888/be21aa3bf67f12a059dadb0f9b9570e6/png/png-olive-image-data.webp\" width=\"21\" height=\"21\" alt=\"Gruen\" />"
+   ],
+   "colorImageUrl": [
+    "https://www.o2online.de/resource/crblob/2317860/02032991dea61904e1451382b45fc2cf/png/png-canyon-image-data.webp",
+    "https://www.o2online.de/resource/crblob/2187840/3c4b29609ded46050d61f3c4dff68fb0/png/png-fog-image-data.webp",
+    "https://www.o2online.de/resource/crblob/2092486/e9bb8d25fd924cbb53bdbc725c1bf034/png/png-obsidian-image-data.webp",
+    "https://www.o2online.de/resource/crblob/2317888/be21aa3bf67f12a059dadb0f9b9570e6/png/png-olive-image-data.webp"
+   ],
+   "imageColorWithAltUrl": [
+    "<img src=\"https://static2.o9.de/resource/crblob/2317860/02032991dea61904e1451382b45fc2cf/png/png-canyon-image-data.webp\" alt=\"Awesome Pink\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2187840/3c4b29609ded46050d61f3c4dff68fb0/png/png-fog-image-data.webp\" alt=\"Fog\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2092486/e9bb8d25fd924cbb53bdbc725c1bf034/png/png-obsidian-image-data.webp\" alt=\"Obsidian\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+    "<img src=\"https://static2.o9.de/resource/crblob/2317888/be21aa3bf67f12a059dadb0f9b9570e6/png/png-olive-image-data.webp\" alt=\"Gruen\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />"
+   ],
+   "criteriaValues": [],
+   "tags": [],
+   "highlights": "Premium-Design trifft auf eine Weiterentwicklung der preisgekrönten Pixel-Kamera. Bei deinem Google Pixel 11 Pro XL kümmert sich Gemini Intelligence um die Alltagsaufgaben, damit du den Moment leben kannst.1",
+   "marketingHint": "",
+   "bundle": null,
+   "fox36Active": true,
+   "indexBySortingName": {
+    "BY_POPULARITY": 6,
+    "BY_PRICE": 17,
+    "BY_TOP_DEALS": 6
+   },
+   "imageUrlSmall": "https://static2.o9.de/resource/blob/2311664/7d008f63efa32eefb40fde60de56cf17/png/article-item-canyon-imagesmall-picture-data.webp",
+   "stockHint": null,
+   "contractDurationHint": "für 24 Monate",
+   "priceTemplateType": {
+    "@type": "hwCatalog:PriceTemplateType",
+    "name": "DEVICE_RECURRING"
+   },
+   "rateDurationText": "Ratenzahlung:",
+   "monthlyText": "monatlich:",
+   "oneTimeHwoText": "Anzahlung:",
+   "oneTimeBundleText": "einmalig:",
+   "fullPriceText": "Gesamtpreis:",
+   "ratingStars": "",
+   "topDeal": false,
+   "promotionActive": false,
+   "energyEfficiency": {
+    "@type": "EnergyEfficiency",
+    "productDataSheet": "",
+    "energyEfficiencyLabel": "<a aria-label=\"Mehr Informationen zur Energieklasse B - PDF\" class=\"modal-link occl-modal-link\" rel=\"nofollow\" href=\"#id-2312850\" data-tracking-action=\"textlink\" data-tracking-description=\"cms___\" occl-modal-fetch=\"https://www.o2online.de/id/2312850?view=occlModal&amp;p=\" data-js=\"modals\" data-cms-target=\"2312850\">\n<picture>\n<source type=\"image/webp\" srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\"></source>\n<source srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/class-b-bild-data.png\"></source>\n<img src=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\" title=\"\" alt=\"\" loading=\"lazy\" width=\"88\" height=\"48\" />\n</picture></a>"
+   }
+  }
+ },
+ {
+  "id": "4510 320208 00",
+  "name": "Pixel 10",
+  "marke": "Google",
+  "kat": "hw-only_smartphone",
+  "preis": {
+   "@type": "hwCatalog:PriceValue",
+   "oneTimePrice": 7,
+   "monthlyPrice": 29,
+   "totalPrice": 703,
+   "activationFee": 0,
+   "nextMonthlyPrices": [],
+   "promotionOneTimePrice": null,
+   "promotionMonthlyPrice": null,
+   "promotionTotalPrice": null,
+   "promotionActivationFee": null,
+   "promotionNextMonthlyPrices": [],
+   "originalDeviceTotalPrice": 703,
+   "promotionActive": false
+  },
+  "laufzeit": "24 Monate",
+  "link": "https://www.o2online.de/e-shop/google/google-pixel-10-128gb-obsidian-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+  "bild": "https://static2.o9.de/resource/blob/2069204/76b9d5bcdc48cfe680eaf0682d074088/png/article-item-4510-320211-00-imagemed-picture-data.webp",
+  "rest": {
+   "@type": "hwCatalog:HardwareValue",
+   "description": "Google Pixel 10",
+   "urlName": "google-pixel-10",
+   "offerName": "bestandskunden-google-pixel-10-128gb-obsidian-24xhigh",
+   "marketingClassification": {
+    "@type": "hwCatalog:MarketingClassificationType",
+    "name": "ORDINARY_DEVICE"
+   },
+   "colors": [],
+   "colorImageUrl": [],
+   "imageColorWithAltUrl": [],
+   "criteriaValues": [],
+   "tags": [],
+   "highlights": "Das Google Pixel 10 begeistert mit Top-Kamera, starker Allround-Ausstattung und etlichen spannenden KI-Features. Sichere es dir jetzt günstig bei o2.",
+   "marketingHint": "",
+   "bundle": null,
+   "fox36Active": true,
+   "indexBySortingName": {
+    "BY_POPULARITY": 13,
+    "BY_PRICE": 6,
+    "BY_TOP_DEALS": 13
+   },
+   "imageUrlSmall": "https://static2.o9.de/resource/blob/2069202/1fdc0cf9fcd59f29ec07f89e1c13985e/png/article-item-4510-320211-00-imagesmall-picture-data.webp",
+   "stockHint": null,
+   "contractDurationHint": "für 24 Monate",
+   "priceTemplateType": {
+    "@type": "hwCatalog:PriceTemplateType",
+    "name": "DEVICE_RECURRING"
+   },
+   "rateDurationText": "Ratenzahlung:",
+   "monthlyText": "monatlich:",
+   "oneTimeHwoText": "Anzahlung:",
+   "oneTimeBundleText": "einmalig:",
+   "fullPriceText": "Gesamtpreis:",
+   "ratingStars": "",
+   "topDeal": false,
+   "promotionActive": false,
+   "energyEfficiency": {
+    "@type": "EnergyEfficiency",
+    "productDataSheet": "",
+    "energyEfficiencyLabel": "<a rel=\"nofollow\" href=\"#id-2120010\" class=\"modal-link occl-modal-link \" data-tracking-action=\"textlink\" data-tracking-description=\"cms___\" occl-modal-fetch=\"https://www.o2online.de/id/2120010?view=occlModal&amp;p=\" data-js=\"modals\" data-cms-target=\"2120010\">\n<picture>\n<source type=\"image/webp\" srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\"></source>\n<source srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/class-b-bild-data.png\"></source>\n<img src=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\" title=\"\" alt=\"\" loading=\"lazy\" width=\"88\" height=\"48\" />\n</picture></a>"
+   }
+  }
+ },
+ {
+  "id": "4530 001192 00",
+  "name": "Pixel 11 + Pixel Buds Pro 2",
+  "marke": "Google",
+  "kat": "hw-only_smartphone",
+  "preis": {
+   "@type": "hwCatalog:PriceValue",
+   "oneTimePrice": 1,
+   "monthlyPrice": 43.5,
+   "totalPrice": 1045,
+   "activationFee": 0,
+   "nextMonthlyPrices": [],
+   "promotionOneTimePrice": null,
+   "promotionMonthlyPrice": null,
+   "promotionTotalPrice": null,
+   "promotionActivationFee": null,
+   "promotionNextMonthlyPrices": [],
+   "originalDeviceTotalPrice": 1045,
+   "promotionActive": false
+  },
+  "laufzeit": "24 Monate",
+  "link": "https://www.o2online.de/e-shop/google/google-pixel-11-256gb-obsidian-mit-pixel-buds-pro-2-hazel-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+  "bild": "https://static2.o9.de/resource/blob/2317604/8efb7c8a1f1af5e44d8895f3dede3b55/png/article-item-4530-001192-00-imagemed-picture-data.webp",
+  "rest": {
+   "@type": "hwCatalog:HardwareValue",
+   "description": "Google Pixel 11 mit Pixel Buds Pro 2",
+   "urlName": "google-pixel-11-256gb-obsidian-mit-pixel-buds-pro-2-hazel",
+   "offerName": "bestandskunden-google-pixel-11-256gb-obsidian-mit-pixel-buds-pro-2-hazel-24xhigh",
+   "marketingClassification": {
+    "@type": "hwCatalog:MarketingClassificationType",
+    "name": "ORDINARY_DEVICE"
+   },
+   "colors": [],
+   "colorImageUrl": [],
+   "imageColorWithAltUrl": [],
+   "criteriaValues": [],
+   "tags": [],
+   "highlights": "Hochwertiges Design trifft auf eine Weiterentwicklung der professionellen Pixel-Kamera. Gemini Intelligence kümmert sich mühelos um alle Details, damit du den Moment leben kannst.1",
+   "marketingHint": "",
+   "bundle": null,
+   "fox36Active": true,
+   "indexBySortingName": {
+    "BY_POPULARITY": 8,
+    "BY_PRICE": 12,
+    "BY_TOP_DEALS": 8
+   },
+   "imageUrlSmall": "https://static2.o9.de/resource/blob/2317602/c97d57edbe1e64c65809cfdbee10f4c9/png/article-item-4530-001192-00-imagesmall-picture-data.webp",
+   "stockHint": null,
+   "contractDurationHint": "für 24 Monate",
+   "priceTemplateType": {
+    "@type": "hwCatalog:PriceTemplateType",
+    "name": "DEVICE_RECURRING"
+   },
+   "rateDurationText": "Ratenzahlung:",
+   "monthlyText": "monatlich:",
+   "oneTimeHwoText": "Anzahlung:",
+   "oneTimeBundleText": "einmalig:",
+   "fullPriceText": "Gesamtpreis:",
+   "ratingStars": "",
+   "topDeal": false,
+   "promotionActive": false,
+   "energyEfficiency": {
+    "@type": "EnergyEfficiency",
+    "productDataSheet": "",
+    "energyEfficiencyLabel": "<a aria-label=\"Mehr Informationen zur Energieklasse B - PDF\" class=\"modal-link occl-modal-link\" rel=\"nofollow\" href=\"#id-2312854\" data-tracking-action=\"textlink\" data-tracking-description=\"cms___\" occl-modal-fetch=\"https://www.o2online.de/id/2312854?view=occlModal&amp;p=\" data-js=\"modals\" data-cms-target=\"2312854\">\n<picture>\n<source type=\"image/webp\" srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\"></source>\n<source srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/class-b-bild-data.png\"></source>\n<img src=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\" title=\"\" alt=\"\" loading=\"lazy\" width=\"88\" height=\"48\" />\n</picture></a>"
+   }
+  }
+ }
+]

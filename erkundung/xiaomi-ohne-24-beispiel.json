@@ -1,0 +1,232 @@
+[
+ {
+  "@type": "hwCatalog:HardwareValue",
+  "externalId": "4510 310262 00",
+  "description": "Xiaomi 17T",
+  "urlName": "xiaomi-17t",
+  "offerName": "bestandskunden-xiaomi-17t-256gb-schwarz-24xhigh",
+  "marketingClassification": {
+   "@type": "hwCatalog:MarketingClassificationType",
+   "name": "ORDINARY_DEVICE"
+  },
+  "colors": [],
+  "colorImageUrl": [],
+  "imageColorWithAltUrl": [],
+  "criteriaValues": [],
+  "tags": [],
+  "detailWwwAbsoluteCall": {
+   "@type": "infrastructure:ConstantCall",
+   "constantPayload": {
+    "@type": "infrastructure:NavigationEvent",
+    "link": {
+     "@type": "infrastructure:Link",
+     "uri": "https://www.o2online.de/e-shop/xiaomi/xiaomi-17t-256gb-schwarz-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+     "mediaType": null
+    }
+   }
+  },
+  "price": {
+   "@type": "hwCatalog:PriceValue",
+   "oneTimePrice": 1,
+   "monthlyPrice": 30,
+   "totalPrice": 721,
+   "activationFee": 0,
+   "nextMonthlyPrices": [],
+   "promotionOneTimePrice": null,
+   "promotionMonthlyPrice": null,
+   "promotionTotalPrice": null,
+   "promotionActivationFee": null,
+   "promotionNextMonthlyPrices": [],
+   "originalDeviceTotalPrice": 721,
+   "promotionActive": false
+  },
+  "imageUrl": "https://static2.o9.de/resource/blob/2255204/26285c5887ca2e24469f7bc54a372889/png/article-item-xiaomi-17t-schwarz-imagemed-picture-data.webp",
+  "highlights": "Das Xiaomi 17T bringt dir starke Performance, eine hochwertige Leica-Kamera und ein helles Display in deinen Alltag. Dazu kommt ein großer Akku, der dich locker durch den Tag bringt – perfekt für Streaming, Social Media und Fotos.",
+  "marketingHint": "",
+  "bundle": null,
+  "fox36Active": true,
+  "indexBySortingName": {
+   "BY_POPULARITY": 10,
+   "BY_PRICE": 13,
+   "BY_TOP_DEALS": 10
+  },
+  "imageUrlSmall": "https://static2.o9.de/resource/blob/2255202/4bfad1be4b52991200e16dcb8fc7255d/png/article-item-xiaomi-17t-schwarz-imagesmall-picture-data.webp",
+  "stockHint": null,
+  "contractDurationHint": "für 24 Monate",
+  "priceTemplateType": {
+   "@type": "hwCatalog:PriceTemplateType",
+   "name": "DEVICE_RECURRING"
+  },
+  "rateDurationText": "Ratenzahlung:",
+  "rateDurationValue": "24 Monate",
+  "monthlyText": "monatlich:",
+  "oneTimeHwoText": "Anzahlung:",
+  "oneTimeBundleText": "einmalig:",
+  "fullPriceText": "Gesamtpreis:",
+  "ratingStars": "",
+  "topDeal": false,
+  "ecommerceProductValue": {
+   "@type": "hwCatalog:EcommerceProductValue",
+   "name": "bestandskunden-xiaomi-17t-256gb-schwarz-24xhigh",
+   "quantity": 1,
+   "attributes": {
+    "position": "1",
+    "dimension41": "smartphone",
+    "dimension46": "",
+    "dimension43": "inStock",
+    "dimension42": "bestandskunden-xiaomi-17t-256gb-schwarz-24xhigh",
+    "brand": "o2shop",
+    "dimension167": "neukunde",
+    "metric17": "24",
+    "dimension45": "",
+    "dimension163": "bestandskunden",
+    "dimension62": "CURRENTLY_NOT_AVAILABLE",
+    "dimension58": "1585533692",
+    "dimension168": "bestandskunden-xiaomi-17t-256gb-schwarz-24xhigh",
+    "dimension154": "4510 310262 00",
+    "dimension164": "17T",
+    "metric7": "721.0",
+    "dimension165": "Xiaomi",
+    "metric3": "30.0",
+    "metric5": "1",
+    "dimension166": "no-paid-packs",
+    "id": "4510 310262 00",
+    "aep_product_name": "Xiaomi 17T",
+    "aep_monthly_price_base": "30.0",
+    "aep_monthly_price_final": "30.0",
+    "dimension78": "24|0",
+    "aep_one_time_price_base": "1",
+    "aep_one_time_price_final": "1",
+    "category": "hw-only_smartphone",
+    "price": "721.0"
+   }
+  },
+  "promotionActive": false,
+  "energyEfficiency": {
+   "@type": "EnergyEfficiency",
+   "productDataSheet": "",
+   "energyEfficiencyLabel": "<a aria-label=\"Mehr Informationen zur Energieklasse A - PDF\" class=\"modal-link occl-modal-link\" rel=\"nofollow\" href=\"#id-2266742\" data-tracking-action=\"textlink\" data-tracking-description=\"cms___\" occl-modal-fetch=\"https://www.o2online.de/id/2266742?view=occlModal&amp;p=\" data-js=\"modals\" data-cms-target=\"2266742\">\n<picture>\n<source type=\"image/webp\" srcset=\"/resource/blob/2037868/86fb42a950785d0cfaa3c9ef5e892057/png/class-a-bild-data.webp\"></source>\n<source srcset=\"/resource/blob/2037868/86fb42a950785d0cfaa3c9ef5e892057/class-a-bild-data.png\"></source>\n<img src=\"/resource/blob/2037868/86fb42a950785d0cfaa3c9ef5e892057/png/class-a-bild-data.webp\" title=\"\" alt=\"\" loading=\"lazy\" width=\"88\" height=\"48\" />\n</picture></a>"
+  }
+ },
+ {
+  "@type": "hwCatalog:HardwareValue",
+  "externalId": "4510 310277 00",
+  "description": "Xiaomi Redmi Note 17 Pro Max 5G",
+  "urlName": "xiaomi-redmi-note-17-pro-max-5g",
+  "offerName": "bestandskunden-xiaomi-redmi-note-17-pro-max-256gb-cloud-5g-24xhigh",
+  "marketingClassification": {
+   "@type": "hwCatalog:MarketingClassificationType",
+   "name": "ORDINARY_DEVICE"
+  },
+  "colors": [
+   "<img src=\"https://static2.o9.de/resource/crblob/2331390/ea78c0b0a87faf368a40ef6a3efc5127/png/png-cloud-image-data.webp\" width=\"21\" height=\"21\" alt=\"Weiss\" />",
+   "<img src=\"https://static2.o9.de/resource/crblob/2094994/be21aa3bf67f12a059dadb0f9b9570e6/png/png-gruen-image-data.webp\" width=\"21\" height=\"21\" alt=\"Gruen\" />",
+   "<img src=\"https://static2.o9.de/resource/crblob/2094314/225b9a5148818490fc360c7da711028d/png/png-schwarz-image-data.webp\" width=\"21\" height=\"21\" alt=\"Schwarz\" />"
+  ],
+  "colorImageUrl": [
+   "https://www.o2online.de/resource/crblob/2331390/ea78c0b0a87faf368a40ef6a3efc5127/png/png-cloud-image-data.webp",
+   "https://www.o2online.de/resource/crblob/2094994/be21aa3bf67f12a059dadb0f9b9570e6/png/png-gruen-image-data.webp",
+   "https://www.o2online.de/resource/crblob/2094314/225b9a5148818490fc360c7da711028d/png/png-schwarz-image-data.webp"
+  ],
+  "imageColorWithAltUrl": [
+   "<img src=\"https://static2.o9.de/resource/crblob/2331390/ea78c0b0a87faf368a40ef6a3efc5127/png/png-cloud-image-data.webp\" alt=\"Weiss\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+   "<img src=\"https://static2.o9.de/resource/crblob/2094994/be21aa3bf67f12a059dadb0f9b9570e6/png/png-gruen-image-data.webp\" alt=\"Gruen\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+   "<img src=\"https://static2.o9.de/resource/crblob/2094314/225b9a5148818490fc360c7da711028d/png/png-schwarz-image-data.webp\" alt=\"Schwarz\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />"
+  ],
+  "criteriaValues": [],
+  "tags": [],
+  "detailWwwAbsoluteCall": {
+   "@type": "infrastructure:ConstantCall",
+   "constantPayload": {
+    "@type": "infrastructure:NavigationEvent",
+    "link": {
+     "@type": "infrastructure:Link",
+     "uri": "https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-note-17-pro-max-256gb-cloud-5g-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+     "mediaType": null
+    }
+   }
+  },
+  "price": {
+   "@type": "hwCatalog:PriceValue",
+   "oneTimePrice": 7,
+   "monthlyPrice": 24.5,
+   "totalPrice": 595,
+   "activationFee": 0,
+   "nextMonthlyPrices": [],
+   "promotionOneTimePrice": null,
+   "promotionMonthlyPrice": null,
+   "promotionTotalPrice": null,
+   "promotionActivationFee": null,
+   "promotionNextMonthlyPrices": [],
+   "originalDeviceTotalPrice": 595,
+   "promotionActive": false
+  },
+  "imageUrl": "https://static2.o9.de/resource/blob/2327020/356604583c1a22f93508e2d8975a18e1/png/article-item-xiaomi-redmi-note-17-pro-max-5g-cloud-imagemed-picture-data.webp",
+  "highlights": "Das Xiaomi Redmi Note 17 Pro Max 5G kombiniert einen 9.210-mAh-Akku mit 100 W HyperCharge, ein helles 6,83-Zoll-AMOLED-Display und eine 50-MP-Kamera mit OIS. 5G, Dolby Atmos und praktische KI-Funktionen runden das Paket ab.",
+  "marketingHint": "",
+  "bundle": null,
+  "fox36Active": true,
+  "indexBySortingName": {
+   "BY_POPULARITY": 15,
+   "BY_PRICE": 10,
+   "BY_TOP_DEALS": 15
+  },
+  "imageUrlSmall": "https://static2.o9.de/resource/blob/2327022/94262b248e289f50486a55912ad2a62f/png/article-item-xiaomi-redmi-note-17-pro-max-5g-cloud-imagesmall-picture-data.webp",
+  "stockHint": null,
+  "contractDurationHint": "für 24 Monate",
+  "priceTemplateType": {
+   "@type": "hwCatalog:PriceTemplateType",
+   "name": "DEVICE_RECURRING"
+  },
+  "rateDurationText": "Ratenzahlung:",
+  "rateDurationValue": "24 Monate",
+  "monthlyText": "monatlich:",
+  "oneTimeHwoText": "Anzahlung:",
+  "oneTimeBundleText": "einmalig:",
+  "fullPriceText": "Gesamtpreis:",
+  "ratingStars": "",
+  "topDeal": false,
+  "ecommerceProductValue": {
+   "@type": "hwCatalog:EcommerceProductValue",
+   "name": "bestandskunden-xiaomi-redmi-note-17-pro-max-256gb-cloud-5g-24xhigh",
+   "quantity": 1,
+   "attributes": {
+    "position": "1",
+    "dimension41": "smartphone",
+    "dimension46": "",
+    "dimension43": "inStock",
+    "dimension42": "bestandskunden-xiaomi-redmi-note-17-pro-max-256gb-cloud-5g-24xhigh",
+    "brand": "o2shop",
+    "metric17": "24",
+    "dimension45": "",
+    "dimension167": "neukunde",
+    "dimension163": "bestandskunden",
+    "dimension62": "CURRENTLY_NOT_AVAILABLE",
+    "dimension58": "1638144793",
+    "dimension168": "bestandskunden-xiaomi-redmi-note-17-pro-max-256gb-cloud-5g-24xhigh",
+    "dimension154": "4510 310277 00",
+    "dimension164": "Redmi Note 17 Pro Max",
+    "metric7": "595.0",
+    "dimension165": "Xiaomi",
+    "metric3": "24.5",
+    "metric5": "7.0",
+    "dimension166": "no-paid-packs",
+    "id": "4510 310277 00",
+    "aep_product_name": "Xiaomi Redmi Note 17 Pro Max 5G",
+    "aep_monthly_price_base": "24.5",
+    "aep_monthly_price_final": "24.5",
+    "dimension78": "24|0",
+    "aep_one_time_price_base": "7.0",
+    "aep_one_time_price_final": "7.0",
+    "category": "hw-only_smartphone",
+    "price": "595.0"
+   }
+  },
+  "promotionActive": false,
+  "energyEfficiency": {
+   "@type": "EnergyEfficiency",
+   "productDataSheet": "",
+   "energyEfficiencyLabel": "<a aria-label=\"Mehr Informationen zur Energieklasse B - PDF\" class=\"modal-link occl-modal-link\" rel=\"nofollow\" href=\"#id-2326500\" data-tracking-action=\"textlink\" data-tracking-description=\"cms___\" occl-modal-fetch=\"https://www.o2online.de/id/2326500?view=occlModal&amp;p=\" data-js=\"modals\" data-cms-target=\"2326500\">\n<picture>\n<source type=\"image/webp\" srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\"></source>\n<source srcset=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/class-b-bild-data.png\"></source>\n<img src=\"/resource/blob/2037870/4bbfcca365141a486382ac288db03b96/png/class-b-bild-data.webp\" title=\"\" alt=\"\" loading=\"lazy\" width=\"88\" height=\"48\" />\n</picture></a>"
+  }
+ }
+]

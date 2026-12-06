@@ -1,0 +1,241 @@
+[
+ {
+  "@type": "hwCatalog:HardwareValue",
+  "externalId": "4510 091262 00",
+  "description": "Samsung Galaxy A27 5G",
+  "urlName": "samsung-galaxy-a27-5g",
+  "offerName": "bestandskunden-samsung-galaxy-a27-5g-128gb-schwarz-24xhigh",
+  "marketingClassification": {
+   "@type": "hwCatalog:MarketingClassificationType",
+   "name": "ORDINARY_DEVICE"
+  },
+  "colors": [],
+  "colorImageUrl": [],
+  "imageColorWithAltUrl": [],
+  "criteriaValues": [
+   "Hersteller/Hersteller/Samsung",
+   "Merkmale/Outdoorgeeignet",
+   "Betriebssystem/Android",
+   "Merkmale/NFC"
+  ],
+  "tags": [
+   "no-plus-bundle"
+  ],
+  "detailWwwAbsoluteCall": {
+   "@type": "infrastructure:ConstantCall",
+   "constantPayload": {
+    "@type": "infrastructure:NavigationEvent",
+    "link": {
+     "@type": "infrastructure:Link",
+     "uri": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-a27-5g-128gb-schwarz-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+     "mediaType": null
+    }
+   }
+  },
+  "price": {
+   "@type": "hwCatalog:PriceValue",
+   "oneTimePrice": 7,
+   "monthlyPrice": 14,
+   "totalPrice": 343,
+   "activationFee": 0,
+   "nextMonthlyPrices": [],
+   "promotionOneTimePrice": null,
+   "promotionMonthlyPrice": null,
+   "promotionTotalPrice": null,
+   "promotionActivationFee": null,
+   "promotionNextMonthlyPrices": [],
+   "originalDeviceTotalPrice": 343,
+   "promotionActive": false
+  },
+  "imageUrl": "https://static2.o9.de/resource/blob/2284160/77ba8f9b0c6305dbf71e966376b5194f/png/article-item-samsung-galaxy-a27-5g-schwarz-imagemed-picture-data.webp",
+  "highlights": "Entscheide dich für das Samsung Galaxy A27 5G und erlebe ein günstiges Mittelklassehandy mit riesigem Display, Dreifachkamera und KI-Features.",
+  "marketingHint": "",
+  "bundle": null,
+  "fox36Active": true,
+  "indexBySortingName": {
+   "BY_POPULARITY": 43,
+   "BY_PRICE": 3,
+   "BY_TOP_DEALS": 43
+  },
+  "imageUrlSmall": "https://static2.o9.de/resource/blob/2284158/017df246817eabba4a6d2847edb102f6/png/article-item-samsung-galaxy-a27-5g-schwarz-imagesmall-picture-data.webp",
+  "stockHint": null,
+  "contractDurationHint": "für 24 Monate",
+  "priceTemplateType": {
+   "@type": "hwCatalog:PriceTemplateType",
+   "name": "DEVICE_RECURRING"
+  },
+  "rateDurationText": "Ratenzahlung:",
+  "rateDurationValue": "24 Monate",
+  "monthlyText": "monatlich:",
+  "oneTimeHwoText": "Anzahlung:",
+  "oneTimeBundleText": "einmalig:",
+  "fullPriceText": "Gesamtpreis:",
+  "ratingStars": "",
+  "topDeal": false,
+  "ecommerceProductValue": {
+   "@type": "hwCatalog:EcommerceProductValue",
+   "name": "bestandskunden-samsung-galaxy-a27-5g-128gb-schwarz-24xhigh",
+   "quantity": 1,
+   "attributes": {
+    "position": "1",
+    "dimension41": "smartphone",
+    "dimension46": "",
+    "dimension43": "inStock",
+    "dimension42": "bestandskunden-samsung-galaxy-a27-5g-128gb-schwarz-24xhigh",
+    "brand": "o2shop",
+    "dimension167": "neukunde",
+    "metric17": "24",
+    "dimension45": "",
+    "dimension163": "bestandskunden",
+    "dimension62": "CURRENTLY_NOT_AVAILABLE",
+    "dimension58": "1050524573",
+    "dimension168": "bestandskunden-samsung-galaxy-a27-5g-128gb-schwarz-24xhigh",
+    "dimension154": "4510 091262 00",
+    "dimension164": "Galaxy A27",
+    "metric7": "343.0",
+    "dimension165": "Samsung",
+    "metric3": "14.0",
+    "metric5": "7.0",
+    "dimension166": "no-paid-packs",
+    "id": "4510 091262 00",
+    "aep_product_name": "Samsung Galaxy A27 5G",
+    "aep_monthly_price_base": "14.0",
+    "aep_monthly_price_final": "14.0",
+    "dimension78": "24|0",
+    "aep_one_time_price_base": "7.0",
+    "aep_one_time_price_final": "7.0",
+    "category": "hw-only_smartphone",
+    "price": "343.0"
+   }
+  },
+  "promotionActive": false,
+  "energyEfficiency": {
+   "@type": "EnergyEfficiency",
+   "productDataSheet": "",
+   "energyEfficiencyLabel": "<a aria-label=\"Mehr Informationen zur Energieklasse A - PDF\" class=\"modal-link occl-modal-link\" rel=\"nofollow\" href=\"#id-2284140\" data-tracking-action=\"textlink\" data-tracking-description=\"cms___\" occl-modal-fetch=\"https://www.o2online.de/id/2284140?view=occlModal&amp;p=\" data-js=\"modals\" data-cms-target=\"2284140\">\n<picture>\n<source type=\"image/webp\" srcset=\"/resource/blob/2037868/86fb42a950785d0cfaa3c9ef5e892057/png/class-a-bild-data.webp\"></source>\n<source srcset=\"/resource/blob/2037868/86fb42a950785d0cfaa3c9ef5e892057/class-a-bild-data.png\"></source>\n<img src=\"/resource/blob/2037868/86fb42a950785d0cfaa3c9ef5e892057/png/class-a-bild-data.webp\" title=\"\" alt=\"\" loading=\"lazy\" width=\"88\" height=\"48\" />\n</picture></a>"
+  }
+ },
+ {
+  "@type": "hwCatalog:HardwareValue",
+  "externalId": "4510 301265 00",
+  "description": "Apple iPhone 16e",
+  "urlName": "apple-iphone-16e",
+  "offerName": "bestandskunden-apple-iphone-16e-128gb-weiss-24xhigh",
+  "marketingClassification": {
+   "@type": "hwCatalog:MarketingClassificationType",
+   "name": "ORDINARY_DEVICE"
+  },
+  "colors": [
+   "<img src=\"https://static2.o9.de/resource/crblob/2094314/225b9a5148818490fc360c7da711028d/png/png-schwarz-image-data.webp\" width=\"21\" height=\"21\" alt=\"Schwarz\" />",
+   "<img src=\"https://static2.o9.de/resource/crblob/2094544/ea78c0b0a87faf368a40ef6a3efc5127/png/png-weiss-image-data.webp\" width=\"21\" height=\"21\" alt=\"Weiss\" />"
+  ],
+  "colorImageUrl": [
+   "https://www.o2online.de/resource/crblob/2094314/225b9a5148818490fc360c7da711028d/png/png-schwarz-image-data.webp",
+   "https://www.o2online.de/resource/crblob/2094544/ea78c0b0a87faf368a40ef6a3efc5127/png/png-weiss-image-data.webp"
+  ],
+  "imageColorWithAltUrl": [
+   "<img src=\"https://static2.o9.de/resource/crblob/2094314/225b9a5148818490fc360c7da711028d/png/png-schwarz-image-data.webp\" alt=\"Schwarz\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />",
+   "<img src=\"https://static2.o9.de/resource/crblob/2094544/ea78c0b0a87faf368a40ef6a3efc5127/png/png-weiss-image-data.webp\" alt=\"Weiss\" class=\"option-style\" loading=\"eager\" fetchpriority=\"high\" />"
+  ],
+  "criteriaValues": [
+   "Merkmale/NFC",
+   "Betriebssystem/iOS",
+   "Merkmale/Outdoorgeeignet",
+   "Hersteller/Hersteller/Apple"
+  ],
+  "tags": [],
+  "detailWwwAbsoluteCall": {
+   "@type": "infrastructure:ConstantCall",
+   "constantPayload": {
+    "@type": "infrastructure:NavigationEvent",
+    "link": {
+     "@type": "infrastructure:Link",
+     "uri": "https://www.o2online.de/e-shop/apple/apple-iphone-16e-128gb-weiss-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+     "mediaType": null
+    }
+   }
+  },
+  "price": {
+   "@type": "hwCatalog:PriceValue",
+   "oneTimePrice": 7,
+   "monthlyPrice": 31,
+   "totalPrice": 751,
+   "activationFee": 0,
+   "nextMonthlyPrices": [],
+   "promotionOneTimePrice": null,
+   "promotionMonthlyPrice": null,
+   "promotionTotalPrice": null,
+   "promotionActivationFee": null,
+   "promotionNextMonthlyPrices": [],
+   "originalDeviceTotalPrice": 751,
+   "promotionActive": false
+  },
+  "imageUrl": "https://static2.o9.de/resource/blob/1960750/f586c105aff5c26bcba664afd451c0ab/png/article-item-apple-iphone-16e-schwarz-imagemedium-picture-data.webp",
+  "highlights": "Das iPhone 16e besticht durch ein tolles Preis-Leistungs-Verhältnis und erfüllt Apples Premium-Anspruch mit hochwertiger Verarbeitung und starker Ausstattung. Sichere es dir jetzt und sei bereit für Apple Intelligence.",
+  "marketingHint": "",
+  "bundle": null,
+  "fox36Active": true,
+  "indexBySortingName": {
+   "BY_POPULARITY": 53,
+   "BY_PRICE": 36,
+   "BY_TOP_DEALS": 53
+  },
+  "imageUrlSmall": "https://static2.o9.de/resource/blob/1960748/3a67900243331afdb0331e33a626dc9c/png/article-item-apple-iphone-16e-schwarz-imagesmall-picture-data.webp",
+  "stockHint": null,
+  "contractDurationHint": "für 24 Monate",
+  "priceTemplateType": {
+   "@type": "hwCatalog:PriceTemplateType",
+   "name": "DEVICE_RECURRING"
+  },
+  "rateDurationText": "Ratenzahlung:",
+  "rateDurationValue": "24 Monate",
+  "monthlyText": "monatlich:",
+  "oneTimeHwoText": "Anzahlung:",
+  "oneTimeBundleText": "einmalig:",
+  "fullPriceText": "Gesamtpreis:",
+  "ratingStars": "",
+  "topDeal": false,
+  "ecommerceProductValue": {
+   "@type": "hwCatalog:EcommerceProductValue",
+   "name": "bestandskunden-apple-iphone-16e-128gb-weiss-24xhigh",
+   "quantity": 1,
+   "attributes": {
+    "position": "1",
+    "dimension41": "smartphone",
+    "dimension46": "",
+    "dimension43": "outOfStock",
+    "dimension42": "bestandskunden-apple-iphone-16e-128gb-weiss-24xhigh",
+    "brand": "o2shop",
+    "metric17": "24",
+    "dimension45": "",
+    "dimension167": "neukunde",
+    "dimension163": "bestandskunden",
+    "dimension62": "CURRENTLY_NOT_AVAILABLE",
+    "dimension58": "1653840907",
+    "dimension168": "bestandskunden-apple-iphone-16e-128gb-weiss-24xhigh",
+    "dimension154": "4510 301265 00",
+    "dimension164": "iPhone 16e",
+    "metric7": "751.0",
+    "dimension165": "Apple",
+    "metric3": "31.0",
+    "metric5": "7.0",
+    "dimension166": "no-paid-packs",
+    "id": "4510 301265 00",
+    "aep_product_name": "Apple iPhone 16e",
+    "aep_monthly_price_base": "31.0",
+    "aep_monthly_price_final": "31.0",
+    "aep_one_time_price_final": "7.0",
+    "dimension78": "24|0",
+    "aep_one_time_price_base": "7.0",
+    "category": "hw-only_smartphone",
+    "price": "751.0"
+   }
+  },
+  "promotionActive": false,
+  "energyEfficiency": {
+   "@type": "EnergyEfficiency",
+   "productDataSheet": "",
+   "energyEfficiencyLabel": "<a rel=\"nofollow\" href=\"#id-2119662\" class=\"modal-link occl-modal-link \" data-tracking-action=\"textlink\" data-tracking-description=\"cms___\" occl-modal-fetch=\"https://www.o2online.de/id/2119662?view=occlModal&amp;p=\" data-js=\"modals\" data-cms-target=\"2119662\">\n<picture>\n<source type=\"image/webp\" srcset=\"/resource/blob/2037240/4bbfcca365141a486382ac288db03b96/png/__depricated_energy-label-b-data.webp\"></source>\n<source srcset=\"/resource/blob/2037240/4bbfcca365141a486382ac288db03b96/__depricated_energy-label-b-data.png\"></source>\n<img src=\"/resource/blob/2037240/4bbfcca365141a486382ac288db03b96/png/__depricated_energy-label-b-data.webp\" title=\"\" alt=\"\" loading=\"lazy\" width=\"88\" height=\"48\" />\n</picture></a>"
+  }
+ }
+]
