@@ -1,4 +1,4 @@
 {
-  "neu": ["schwaebisch-hall"],
-  "hinweis": "Shop-IDs, die index-neu.html bekommen, z. B. [\"schwaebisch-hall\"]. Leer = alle Shops bleiben auf der bisherigen App (index.html). Stand 28.11.2026: Hall-Test auf index-neu.html (56.0-beta.8, Smart Scan 2 + Smart Capture QR-Import + Archivierung v4). Rueckweg: Eintrag streichen."
+  "neu": ["aalen", "crailsheim", "schwaebisch-hall", "freilassing", "neuoetting", "rosenheim", "sindelfingen", "stuttgart-vaihingen", "traunreut", "traunstein", "waldkraiburg", "wasserburg"],
+  "hinweis": "Shop-IDs, die index-neu.html bekommen. Leer = alle Shops bleiben auf der bisherigen App (index.html). Stand 07.12.2026: alle 12 o2-Shops auf index-neu.html (56.0-beta.15, Smart Scan 2 + Smart Capture QR-Import), wie HeTec Sales auf ps.hetec-gmbh.de. Rueckweg: Liste auf [\"schwaebisch-hall\"] zuruecksetzen."
 }
