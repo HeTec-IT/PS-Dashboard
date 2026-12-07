@@ -4,6 +4,7 @@
 # Lauf 05.12.2026 (4): Archiv-Synchronisierung (Server), tolerante Kundensuche, Nutzungserfassung – nur Testumgebung (Paketschalter ohne-live); Paket enthält Doku und lokale Tests.
 # Lauf 06.12.2026: direkte SharePoint-Anbindung über Microsoft Graph (vorbereitet, simuliert getestet) – nur Testumgebung (ohne-live).
 # Lauf 07.12.2026: Zeitlimit 80 Min. (Funktionstests > 40 Min.), Bericht je Wiederholung eigene Datei; neuer Notfallpfad – Produktiv o2, Fachhandel ausgeschlossen.
+# Lauf 07.12.2026 (2): Smart Capture für alle o2-Mitarbeiter (Vorlagen/Einzelsperren, Rollout alle 13 o2-Standorte) – Produktiv o2 nach Funktionstests, Fachhandel ausgeschlossen.
 # Lauf 06.12.2026 (2): Integration Pencil Selling Fachhandel (Geschäftsbereiche o2 | Fachhandel, /sales-test/fachhandel/) – nur Testumgebung (ohne-live).
 name: HeTec-Sales-Integration
 on:
@@ -97,7 +98,7 @@ jobs:
         run: |
           test -f /tmp/bericht.json || echo '[{"schritt":"bericht","ergebnis":"fehlt"}]' > /tmp/bericht.json
           mkdir -p ops/hetec-sales/berichte
-          openssl cms -encrypt -aes256 -recip ops/ergebnis-empfaenger.pem -recip ops/ergebnis-empfaenger-2.pem -recip ops/ergebnis-empfaenger-3.pem -in /tmp/bericht.json -outform PEM -out "ops/hetec-sales/berichte/lauf-${GITHUB_RUN_ID}$([ "${GITHUB_RUN_ATTEMPT:-1}" = 1 ] || echo "-${GITHUB_RUN_ATTEMPT}").cms"
+          openssl cms -encrypt -aes256 -recip ops/ergebnis-empfaenger.pem -recip ops/ergebnis-empfaenger-2.pem -recip ops/ergebnis-empfaenger-3.pem -recip ops/ergebnis-empfaenger-4.pem -in /tmp/bericht.json -outform PEM -out "ops/hetec-sales/berichte/lauf-${GITHUB_RUN_ID}$([ "${GITHUB_RUN_ATTEMPT:-1}" = 1 ] || echo "-${GITHUB_RUN_ATTEMPT}").cms"
           shred -u /tmp/bericht.json; rm -rf /tmp/b
           git config user.name "hetec-sales-integration"; git config user.email "actions@users.noreply.github.com"
           git add ops/hetec-sales/berichte && git commit -q -m "HeTec Sales: Bericht (verschlüsselt) ${GITHUB_RUN_ID}" && git pull -q --rebase && git push -q
