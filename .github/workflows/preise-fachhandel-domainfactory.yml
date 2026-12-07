@@ -1,0 +1,79 @@
+name: Fachhandel-Preise nach DomainFactory
+
+# Pencil Selling Fachhandel (HeTec Sales, Geschäftsbereich Fachhandel): überträgt NUR geprüfte Preisdateien des unveränderten
+# Repositorys PS-Dashboard-Telekom (main) in die Fachhandel-Verzeichnisse. Eigene Quelle und eigene Ziele – die o2-Preise
+# (Workflow „Preise nach DomainFactory“, Ziele /sales-test und /) werden nie berührt. Fehlende Ziele werden übersprungen.
+on:
+  schedule:
+    - cron: '40 12 * * *'   # nach den Preis-Workflows von PS-Dashboard-Telekom (11:05–11:58 UTC)
+    - cron: '50 4 * * *'    # nach „TV-Preise aktualisieren“ (04:17 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preise-fachhandel-domainfactory
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      DF_ZIELE: "/sales-test/fachhandel /fachhandel"
+      DF_FTP_HOST: "sxb1plzcpnl508182.prod.sxb1.secureserver.net"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: HeTec-IT/PS-Dashboard-Telekom
+          ref: main
+          path: fh
+          persist-credentials: false
+      - name: Dateien prüfen (gültiges JSON, Preise enthalten)
+        working-directory: fh
+        run: |
+          for f in *-preise.json pixel-geraete.json; do
+            node -e "const d=JSON.parse(require('fs').readFileSync('$f','utf8')); if(!JSON.stringify(d).match(/\d/)) process.exit(1)" || { echo "### $f ungültig – nichts übertragen" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          done
+      - name: Nur Preisdateien übertragen (atomar per Umbenennen)
+        working-directory: fh
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -q lftp >/dev/null 2>&1
+          S="$(echo "$FTP_SERVER" | tr -d '[:space:]')"; S="${S#*://}"; S="${S#*@}"; S="${S%%/*}"; S="${S%%:*}"
+          SIP=$(getent ahostsv4 "$S" | awk 'NR==1{print $1}'); SIP="${SIP:-$S}"
+          # Hostname: Secret FTP_HOST (bevorzugt), sonst offizieller Zertifikatsname. Jeweils: zeigt auf FTP_SERVER + Zertifikat inkl. Hostname gültig
+          pruefe() { local h="$1" ip z; h="${h#*://}"; h="${h#*@}"; h="${h%%/*}"; h="${h%%:*}"; [ -n "$h" ] || return 1
+            ip=$(getent ahostsv4 "$h" | awk 'NR==1{print $1}'); [ -z "$S" ] || [ "$ip" = "$SIP" ] || { echo "$h zeigt auf ${ip:-nichts} statt auf den DomainFactory-Server"; return 1; }
+            z=$(echo | timeout 20 openssl s_client -starttls ftp -connect "$h:21" -servername "$h" -verify_return_error -verify_hostname "$h" 2>/dev/null | openssl x509 -noout -fingerprint -sha256 -enddate 2>/dev/null | tr '\n' ' ')
+            [ -n "$z" ] || { echo "Zertifikat für $h ungültig oder Hostname passt nicht"; return 1; }
+            HOST="$h"; echo "Zertifikat gültig für $h ($ip): $z" | tee -a "$GITHUB_STEP_SUMMARY"; }
+          HOST=""
+          if [ -n "$FTP_HOST" ]; then pruefe "$FTP_HOST" && echo "Hostname aus Secret FTP_HOST" | tee -a "$GITHUB_STEP_SUMMARY" || echo "::warning::Secret FTP_HOST nicht nutzbar – offizieller Zertifikatsname wird verwendet"; fi
+          [ -n "$HOST" ] || pruefe "$DF_FTP_HOST" || { echo "::error::Keine gültige TLS-Verbindung – keine Übertragung"; echo "### Abbruch: Zertifikatsprüfung fehlgeschlagen" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          OPTS="set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate true; set ftp:passive-mode true; set net:max-retries 2; set net:timeout 30; set cmd:fail-exit true"
+          ftpc() { lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "$OPTS; $1; bye" "ftp://$HOST:21"; }
+          for z in $DF_ZIELE; do
+            p="${z%/}"; d="${p:-/}"
+            # Nur Dateien ersetzen, die im Ziel bereits existieren (im Live-Verzeichnis keine neuen Dateien, keine App-Dateien)
+            vorhanden=" $(ftpc "cls -1 $d" 2>/dev/null | sed 's#.*/##' | tr '\n' ' ') "
+            # Fachhandel-Verzeichnis noch nicht veröffentlicht (z. B. Produktiv vor FACHHANDEL_LIVE): überspringen, nichts anlegen
+            if ! echo "$vorhanden" | grep -q "index.html"; then echo "### $d noch nicht vorhanden – übersprungen" >> "$GITHUB_STEP_SUMMARY"; continue; fi
+            CMDS=""; LISTE=""
+            for f in *-preise.json pixel-geraete.json; do
+              if echo "$vorhanden" | grep -q " $f "; then CMDS="$CMDS put $f -o $f.tmp; rm -f $f; mv $f.tmp $f;"; LISTE="$LISTE $f"; else echo "::warning::$d$( [ "$d" = / ] || echo /)$f fehlt im Ziel – nicht angelegt"; fi
+            done
+            [ -n "$CMDS" ] || { echo "::error::Keine Preisdateien in $d gefunden – nichts übertragen"; exit 1; }
+            if ftpc "cd $d; $CMDS" > /tmp/out.txt 2>&1; then echo "### Preise übertragen nach $d:$LISTE" >> "$GITHUB_STEP_SUMMARY"
+            else sed -e "s/$FTP_PASSWORD/***/g" /tmp/out.txt | tail -5; echo "### Übertragung nach $d fehlgeschlagen – dort bleiben die bisherigen Preise" >> "$GITHUB_STEP_SUMMARY"; exit 1; fi
+            # Nachkontrolle: Inhalt auf dem Server = geprüfte Datei (Prüfsumme je Datei), keine Reste
+            for f in $LISTE; do
+              r=$(ftpc "cat $p/$f" 2>/dev/null | sha256sum | cut -c1-16); l=$(sha256sum "$f" | cut -c1-16)
+              [ "$r" = "$l" ] && echo "geprüft: $p/$f ($l)" | tee -a "$GITHUB_STEP_SUMMARY" || { echo "::error::$p/$f weicht ab"; exit 1; }
+            done
+            if ftpc "cls -1 $d" 2>/dev/null | grep -q '\.json\.tmp$'; then echo "::error::temporäre Datei in $d verblieben"; exit 1; fi
+          done
