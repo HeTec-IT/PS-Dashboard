@@ -4,7 +4,7 @@
 # Lauf 05.12.2026 (4): Archiv-Synchronisierung (Server), tolerante Kundensuche, Nutzungserfassung – nur Testumgebung (Paketschalter ohne-live); Paket enthält Doku und lokale Tests.
 # Lauf 06.12.2026: direkte SharePoint-Anbindung über Microsoft Graph (vorbereitet, simuliert getestet) – nur Testumgebung (ohne-live).
 # Lauf 07.12.2026: Zeitlimit 80 Min. (Funktionstests > 40 Min.), Bericht je Wiederholung eigene Datei; neuer Notfallpfad – Produktiv o2, Fachhandel ausgeschlossen.
-# Lauf 07.12.2026 (3): Smart Capture für alle o2-Mitarbeiter (sc-freigabe, Rollout alle 13 o2-Standorte, index.html = aktuelle Fassung) – Produktiv o2 nach Funktionstests, Fachhandel ausgeschlossen.
+# Lauf 07.12.2026 (4): Smart Capture für alle o2-Mitarbeiter (sc-freigabe, alle 13 o2-Standorte, index.html = aktuelle Fassung, Parser-Kollision behoben) – Produktiv o2 nach Funktionstests, Fachhandel ausgeschlossen.
 # Lauf 06.12.2026 (2): Integration Pencil Selling Fachhandel (Geschäftsbereiche o2 | Fachhandel, /sales-test/fachhandel/) – nur Testumgebung (ohne-live).
 name: HeTec-Sales-Integration
 on:
