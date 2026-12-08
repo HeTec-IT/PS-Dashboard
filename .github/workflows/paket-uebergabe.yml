@@ -3,6 +3,7 @@
 # ausschließlich für den öffentlichen Schlüssel in ops/paket-uebergabe/empfaenger-pub.pem.
 # Kein Deployment, kein Zugriff auf Server oder Datenbank, kein Klartext im Repository oder im Protokoll.
 # Lauf 07.12.2026: aktueller Paketstand (Notfallpfad 07.12.2026) für Sitzung Smart Capture Freigabe.
+# Lauf 08.12.2026: aktueller Produktiv-Paketstand (Stand 4e4cd6d) für Sitzung Power-Automate-Migration – nur Kopie, kein Deployment.
 name: Paket-Übergabe HeTec Sales
 on:
   push:
