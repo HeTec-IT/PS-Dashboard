@@ -6,9 +6,9 @@
  },
  "zielgruppe": "bestandskunden",
  "monate": 24,
- "geprueft": "06.12.2026",
- "stand": "06.12.2026 22:37",
- "geaendertAm": "06.12.2026",
+ "geprueft": "08.12.2026",
+ "stand": "08.12.2026 01:33",
+ "geaendertAm": "08.12.2026",
  "geraete": [
   {
    "id": "451032026500",
@@ -236,31 +236,6 @@
    }
   },
   {
-   "id": "451009123100",
-   "marke": "Samsung",
-   "modell": "Galaxy A37",
-   "name": "Samsung Galaxy A37",
-   "speicher": "128 GB",
-   "speicherGb": 128,
-   "preis": 397,
-   "rate": 16.5,
-   "anzahlung": 1,
-   "uvp": 397,
-   "bild": "bilder/samsung-galaxy-a37.webp",
-   "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-a37-128gb-awesome-charcoal-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
-   "beliebt": 39,
-   "profil": {
-    "kamera": 3,
-    "akku": 4,
-    "bedienung": 4,
-    "preisleistung": 5,
-    "leistung": 3,
-    "schnellladen": false,
-    "gross": false,
-    "kompakt": false
-   }
-  },
-  {
    "id": "451009104500",
    "marke": "Samsung",
    "modell": "Galaxy A56",
@@ -280,6 +255,31 @@
     "bedienung": 4,
     "preisleistung": 5,
     "leistung": 2,
+    "schnellladen": false,
+    "gross": false,
+    "kompakt": false
+   }
+  },
+  {
+   "id": "451009123100",
+   "marke": "Samsung",
+   "modell": "Galaxy A37",
+   "name": "Samsung Galaxy A37",
+   "speicher": "128 GB",
+   "speicherGb": 128,
+   "preis": 397,
+   "rate": 16.5,
+   "anzahlung": 1,
+   "uvp": 397,
+   "bild": "bilder/samsung-galaxy-a37.webp",
+   "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-a37-128gb-awesome-charcoal-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+   "beliebt": 39,
+   "profil": {
+    "kamera": 3,
+    "akku": 4,
+    "bedienung": 4,
+    "preisleistung": 5,
+    "leistung": 3,
     "schnellladen": false,
     "gross": false,
     "kompakt": false
@@ -461,31 +461,6 @@
    }
   },
   {
-   "id": "451009117500",
-   "marke": "Samsung",
-   "modell": "Galaxy S26",
-   "name": "Samsung Galaxy S26",
-   "speicher": "256 GB",
-   "speicherGb": 256,
-   "preis": 1081,
-   "rate": 45,
-   "anzahlung": 1,
-   "uvp": 1081,
-   "bild": "bilder/samsung-galaxy-s26.webp",
-   "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s26-256gb-cobalt-violet-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
-   "beliebt": 5,
-   "profil": {
-    "kamera": 4,
-    "akku": 3,
-    "bedienung": 4,
-    "preisleistung": 3,
-    "leistung": 5,
-    "schnellladen": false,
-    "gross": false,
-    "kompakt": true
-   }
-  },
-  {
    "id": "451009086100",
    "marke": "Samsung",
    "modell": "Galaxy S24 Ultra",
@@ -508,6 +483,31 @@
     "schnellladen": false,
     "gross": true,
     "kompakt": false
+   }
+  },
+  {
+   "id": "451009117500",
+   "marke": "Samsung",
+   "modell": "Galaxy S26",
+   "name": "Samsung Galaxy S26",
+   "speicher": "256 GB",
+   "speicherGb": 256,
+   "preis": 1081,
+   "rate": 45,
+   "anzahlung": 1,
+   "uvp": 1081,
+   "bild": "bilder/samsung-galaxy-s26.webp",
+   "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s26-256gb-cobalt-violet-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+   "beliebt": 5,
+   "profil": {
+    "kamera": 4,
+    "akku": 3,
+    "bedienung": 4,
+    "preisleistung": 3,
+    "leistung": 5,
+    "schnellladen": false,
+    "gross": false,
+    "kompakt": true
    }
   },
   {
