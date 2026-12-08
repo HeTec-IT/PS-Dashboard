@@ -7,6 +7,7 @@
 # Lauf 07.12.2026 (7): Umzugs-Assistent korrigiert (HTTP 413, Pakete, Stücke, Schlüssel) – Zeitfenster o2 + Fachhandel neu, keine Statistiken.
 # Lauf 08.12.2026: responsive Startseite (Entwurf „Hybrid“: Seitenleiste/Business-Dashboard im Querformat, Hochformat unverändert) – nur Testumgebung (ohne-live); Berichtsempfänger 5 ergänzt.
 # Lauf 08.12.2026 (3): Korrektur Kennzahl-Kacheln (Regression Hybrid) + E2E Kundensuche Zurück-Pfeil – nur Testumgebung (ohne-live).
+# Lauf 08.12.2026 (6): Aktionsmappe-Pflege in HeTec Sales (SQL führend) + Pencil Selling Preisstaffel ab Monat X – direkt Produktiv (Auftrag Diego 23:38), Paket ohne-e2e live-ohne-e2e umzug-archiv.
 # Lauf 08.12.2026 (5): Admin Center Variante C produktiv (Freigabe Diego 22:56) – gleicher Code wie Lauf 48166358293 (alle Funktionstests bestanden), Paket ohne-e2e live-ohne-e2e umzug-archiv.
 # Lauf 08.12.2026 (4): HeTec Sales Admin Center (Variante C: Bereichsnavigation, Tabellen, Seitenfenster; nur Oberfläche) – nur Testumgebung (ohne-live); Berichtsempfänger 7 ergänzt.
 # Lauf 08.12.2026 (2): Power-Automate-Zentralisierung (zentrale Archiv-API, Taktgeber, Standortziele, Migration 0120) – nur Testumgebung (ohne-live); Berichtsempfänger 6 ergänzt.
