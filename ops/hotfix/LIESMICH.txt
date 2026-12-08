@@ -1,0 +1,6 @@
+Hotfix 08.12.2026 – Kennzahl-Kacheln der Administration (nur Oberfläche, keine Server-, Datenbank- oder Flow-Änderung)
+Quelle: Produktivstand ops/hetec-sales@caf2b76 (paket.enc-Blob 861c524…, Inhalt 2eaa624) + hs.css (aside.hs-kpi) + E2E Kundensuche (Zurück-Pfeil).
+Paketschalter: umzug-archiv (wie die letzten Produktivpakete; ohne Schalter würde das Umzugs-Zeitfenster geschlossen). Mit Funktionstests (kein ohne-e2e).
+Veröffentlichung NUR nach Freigabe Diego: paket.enc und paket.key.enc nach ops/hetec-sales/ kopieren, auf Branch ops/hetec-sales pushen.
+Der Workflow testet zuerst (sales-auto-test) und schaltet Produktiv erst nach bestandenen Funktionstests.
+Danach ist /sales-test/ auf dem Hotfix-Stand: Power-Automate-Zentralisierung anschließend erneut nur in die Testumgebung veröffentlichen.
