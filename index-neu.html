@@ -1101,7 +1101,7 @@
          Bei neuer Version: APP_VERSION unten hochsetzen. Fertig.
          ══════════════════════════════════════════════════════════════════════ -->
     <script>
-    window.APP_VERSION = '56.0-beta.15';
+    window.APP_VERSION = '56.0-beta.16';
     // ── v55.20: gemeinsame Helfer (Flacker-Fix / Wiederherstellung) ─────────
     // Frist der automatischen Wiederherstellung: EIN Wert fuer Pruefung UND Anzeige.
     window.__PS_RESTORE_WINDOW_MS = 5 * 60 * 1000;
@@ -36184,6 +36184,13 @@ function App() {
   const [showSavingsBlock, setShowSavingsBlock] = React.useState(false);
   const [dismissSavingsHint, setDismissSavingsHint] = React.useState(false);
   const [offerData, setOfferData] = useState(initialOfferData);
+  // v56.0-beta.16: Preisstaffel – Preisänderung ab frei wählbarem Monat (o2 DSL z. B. ab Monat 8), Standard wie bisher ab Monat 13
+  const psY2Ab = Math.max(2, Math.min(60, parseInt(offerData && offerData.monatlich2Ab, 10) || 13));
+  const psY2Bis = psY2Ab <= 2 ? 'Monat 1' : 'Monat 1–' + (psY2Ab - 1);
+  const setPsY2Ab = n => setOfferData(prev => ({
+    ...prev,
+    monatlich2Ab: Math.max(2, Math.min(60, parseInt(n, 10) || 13))
+  }));
   // HARD-FIX: Status zusätzlich synchron speichern.
   // Grund: Wenn Mitarbeiter direkt nach Klick auf "Offen" sofort Fertigstellen -> PDF drucken klickt,
   // kann React-State im ersten Moment noch nicht überall angekommen sein. Diese Ref/window-Kopie greift sofort.
@@ -41298,7 +41305,7 @@ function App() {
   };
   const renderOfferInput = (key, labelKey, type = 'text') => {
     let ref, rawValue, strokesKey;
-    const label = getStaticLabel(labelKey);
+    const label = labelKey === 'CostMonatlich2' && psY2Ab !== 13 && (typeof displayLanguage === 'undefined' || !displayLanguage || displayLanguage === 'de') ? 'MONATLICH AB MONAT ' + psY2Ab + ' (€)' : getStaticLabel(labelKey);
     if (key === 'einmalig' || key === 'monatlich1' || key === 'monatlich2' || key === 'smartphone') {
       ref = key === 'einmalig' ? offerCost1Ref : key === 'monatlich1' ? offerCost2Ref : key === 'monatlich2' ? offerCost3Ref : offerCostSmartphoneRef;
       rawValue = offerData[`${key}Raw`] ?? '';
@@ -52979,7 +52986,7 @@ input::placeholder,textarea::placeholder{color:transparent!important;opacity:0!i
         background: 'rgba(0,0,0,0.2)',
         borderRadius: '999px'
       }
-    }, saving2 > 0 ? `ab Monat 13: ${saving2.toFixed(2).replace('.', ',')} €/Mo` : `ab Monat 13: +${Math.abs(saving2).toFixed(2).replace('.', ',')} € teurer`))), /*#__PURE__*/React.createElement("a", {
+    }, saving2 > 0 ? `ab Monat ${psY2Ab}: ${saving2.toFixed(2).replace('.', ',')} €/Mo` : `ab Monat ${psY2Ab}: +${Math.abs(saving2).toFixed(2).replace('.', ',')} € teurer`))), /*#__PURE__*/React.createElement("a", {
       href: `https://www.o2online.de/e-shop/handys-ohne-vertrag?ohne-tarif=ja`,
       target: "_blank",
       rel: "noopener noreferrer",
@@ -53801,8 +53808,8 @@ input::placeholder,textarea::placeholder{color:transparent!important;opacity:0!i
       "data-ps-noprint": "1",
       "data-ps-y2-off": "1",
       role: "button",
-      title: "Ab Monat 13 ausblenden",
-      "aria-label": "Ab Monat 13 ausblenden",
+      title: "Preisstaffel ausblenden",
+      "aria-label": "Preisstaffel ausblenden",
       onClick: e => {
         e.stopPropagation();
         setShowSecondYear(false);
@@ -53965,7 +53972,7 @@ input::placeholder,textarea::placeholder{color:transparent!important;opacity:0!i
       fontWeight: 700,
       color: '#1b1b1b',
       marginTop: '4px'
-    }), showSecondYear && m13 > 0 ? bstLine('t13', typeof __s2 !== 'undefined' ? __s2 : 'ab Monat 13', fmtE(m13 + bstSum) + ' / Monat', {
+    }), showSecondYear && m13 > 0 ? bstLine('t13', 'ab Monat ' + psY2Ab, fmtE(m13 + bstSum) + ' / Monat', {
       fontSize: '14px',
       fontWeight: 600,
       color: '#1b1b1b'
@@ -53980,7 +53987,7 @@ input::placeholder,textarea::placeholder{color:transparent!important;opacity:0!i
         gap: '10px',
         marginTop: '4px'
       }
-    }, stat('einmalig', 'Einmalig', '#0067c0', valNode(sumE, false), sumE > 0 ? sub(subTxt(nE), true) : sub(emptyHint, true)), stat('m12', showSecondYear ? 'Monatlich, Monat 1–12' : 'Monatlich', '#005a9e', valNode(sumM, true), sumM > 0 ? sub(subTxt(nM), true) : sub(emptyHint, true)), showSecondYear ? stat('m13', 'Monatlich, ab Monat 13', '#8764b8', m13Hand ? /*#__PURE__*/React.createElement("span", {
+    }, stat('einmalig', 'Einmalig', '#0067c0', valNode(sumE, false), sumE > 0 ? sub(subTxt(nE), true) : sub(emptyHint, true)), stat('m12', showSecondYear ? 'Monatlich, ' + psY2Bis : 'Monatlich', '#005a9e', valNode(sumM, true), sumM > 0 ? sub(subTxt(nM), true) : sub(emptyHint, true)), showSecondYear ? stat('m13', 'Monatlich, ab Monat ' + psY2Ab, '#8764b8', m13Hand ? /*#__PURE__*/React.createElement("span", {
       style: {
         fontSize: '20px',
         fontWeight: 600
@@ -53993,7 +54000,10 @@ input::placeholder,textarea::placeholder{color:transparent!important;opacity:0!i
       type: "button",
       "data-ps-noprint": "1",
       "data-ps-y2-on": "1",
-      onClick: () => setShowSecondYear(true),
+      onClick: () => {
+        setShowSecondYear(true);
+        openM13Calc();
+      },
       style: {
         marginTop: '8px',
         padding: '6px 12px',
@@ -54006,7 +54016,7 @@ input::placeholder,textarea::placeholder{color:transparent!important;opacity:0!i
         cursor: 'pointer',
         fontFamily: "'Segoe UI Variable','Segoe UI','Inter',system-ui,sans-serif"
       }
-    }, "+ Monatlich ab Monat 13") : null, bstBlock, typeof CURRENT_BRAND !== 'undefined' && CURRENT_BRAND === 'telekom' ? null : /*#__PURE__*/React.createElement("button", {
+    }, "+ Preisstaffel (Preis ab Monat …)") : null, bstBlock, typeof CURRENT_BRAND !== 'undefined' && CURRENT_BRAND === 'telekom' ? null : /*#__PURE__*/React.createElement("button", {
       type: "button",
       "data-ps-noprint": "1",
       "data-ps-o2-import": "1",
@@ -54144,7 +54154,7 @@ input::placeholder,textarea::placeholder{color:transparent!important;opacity:0!i
         fontWeight: 600,
         fontSize: '10px'
       }
-    }, "Monat 1–12"), /*#__PURE__*/React.createElement("span", {
+    }, psY2Bis), /*#__PURE__*/React.createElement("span", {
       style: {
         color: '#1d4ed8',
         fontFamily: 'monospace'
@@ -54197,7 +54207,7 @@ input::placeholder,textarea::placeholder{color:transparent!important;opacity:0!i
         fontWeight: 600,
         fontSize: '10px'
       }
-    }, "ab Monat 13"), /*#__PURE__*/React.createElement("span", {
+    }, 'ab Monat ' + psY2Ab), /*#__PURE__*/React.createElement("span", {
       style: {
         color: '#1d4ed8',
         fontFamily: 'monospace'
@@ -54298,7 +54308,7 @@ input::placeholder,textarea::placeholder{color:transparent!important;opacity:0!i
     const terms = ex.split('+').map(psCalcTerm);
     const total = terms.reduce((s, x) => s + psParseEuro(x), 0);
     const fmtE = v => v.toFixed(2).replace('.', ',') + ' €';
-    const fieldLabel = priceCalc.offerKey === 'bst' ? 'Bestehender Vertrag · monatlich' : priceCalc.offerKey === 'm13' ? 'Monatlich ab Monat ' + 13 + ' · Preisanpassung' : (priceCalc.field === 'monatlich' ? 'Monatlich' : 'Einmalig') + ' · Angebot ' + priceCalc.offerKey.slice(-1);
+    const fieldLabel = priceCalc.offerKey === 'bst' ? 'Bestehender Vertrag · monatlich' : priceCalc.offerKey === 'm13' ? 'Preisstaffel · neuer Monatspreis' : (priceCalc.field === 'monatlich' ? 'Monatlich' : 'Einmalig') + ' · Angebot ' + priceCalc.offerKey.slice(-1);
     const font = "'Segoe UI Variable','Segoe UI','Inter',system-ui,sans-serif";
     const key = (label, k, extra) => /*#__PURE__*/React.createElement("button", {
       key: k,
@@ -54407,7 +54417,92 @@ input::placeholder,textarea::placeholder{color:transparent!important;opacity:0!i
         color: '#616161',
         marginBottom: '6px'
       }
-    }, fieldLabel), priceCalc.offerKey === 'bst' ? bstEditor : null, /*#__PURE__*/React.createElement("div", {
+    }, fieldLabel), priceCalc.offerKey === 'bst' ? bstEditor : null, priceCalc.offerKey === 'm13' ? /*#__PURE__*/React.createElement("div", {
+      "data-ps-y2-monat": "1",
+      style: {
+        margin: '2px 0 10px'
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        fontSize: '12px',
+        color: '#616161',
+        marginBottom: '6px'
+      }
+    }, "Preis gilt ab Monat"), /*#__PURE__*/React.createElement("div", {
+      style: {
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: '6px',
+        alignItems: 'center'
+      }
+    }, [4, 6, 7, 8, 13, 19, 25].map(n => /*#__PURE__*/React.createElement("button", {
+      key: n,
+      type: 'button',
+      "data-ps-y2-ab": n,
+      onClick: () => setPsY2Ab(n),
+      style: {
+        minWidth: '46px',
+        minHeight: '40px',
+        padding: '0 10px',
+        borderRadius: '6px',
+        border: '1px solid ' + (psY2Ab === n ? '#0067c0' : '#d1d1d1'),
+        background: psY2Ab === n ? '#0067c0' : '#fbfbfb',
+        color: psY2Ab === n ? '#ffffff' : '#1b1b1b',
+        fontSize: '15px',
+        fontWeight: 600,
+        fontFamily: font,
+        cursor: 'pointer',
+        touchAction: 'manipulation'
+      }
+    }, n)), /*#__PURE__*/React.createElement("span", {
+      style: {
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: '4px',
+        marginLeft: '4px'
+      }
+    }, /*#__PURE__*/React.createElement("button", {
+      type: 'button',
+      "aria-label": "Monat früher",
+      "data-ps-y2-minus": "1",
+      onClick: () => setPsY2Ab(psY2Ab - 1),
+      style: {
+        width: '40px',
+        height: '40px',
+        borderRadius: '6px',
+        border: '1px solid #d1d1d1',
+        background: '#fbfbfb',
+        fontSize: '20px',
+        fontWeight: 600,
+        cursor: 'pointer',
+        touchAction: 'manipulation'
+      }
+    }, "\u2212"), /*#__PURE__*/React.createElement("span", {
+      "data-ps-y2-wert": "1",
+      style: {
+        minWidth: '34px',
+        textAlign: 'center',
+        fontSize: '17px',
+        fontWeight: 700,
+        fontFamily: font
+      }
+    }, psY2Ab), /*#__PURE__*/React.createElement("button", {
+      type: 'button',
+      "aria-label": "Monat später",
+      "data-ps-y2-plus": "1",
+      onClick: () => setPsY2Ab(psY2Ab + 1),
+      style: {
+        width: '40px',
+        height: '40px',
+        borderRadius: '6px',
+        border: '1px solid #d1d1d1',
+        background: '#fbfbfb',
+        fontSize: '20px',
+        fontWeight: 600,
+        cursor: 'pointer',
+        touchAction: 'manipulation'
+      }
+    }, "+")))) : null, /*#__PURE__*/React.createElement("div", {
       "data-ps-calc-display": "1",
       style: {
         textAlign: 'right',
