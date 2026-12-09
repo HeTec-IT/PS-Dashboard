@@ -1,6 +1,7 @@
 # Geschützte HeTec-Sales-Integrationsumgebung https://ps.hetec-gmbh.de/sales-test/ – läuft NUR auf dem Branch ops/hetec-sales.
 # Getrennt von o2-test (eigener Programmordner, eigene Mandanten). Programm verschlüsselt in ops/hetec-sales/paket.enc.
 # Entschlüsseln kann nur dieser Workflow (Schlüssel geschützt durch die vorhandenen Secrets). Bericht verschlüsselt.
+# Lauf 09.12.2026 (abends): Checklisten – Verlauf 60 Tage (Tag + X), Standorte je Geschäftsbereich o2 | Fachhandel – Funktionstests, danach Produktiv (Auftrag Diego 20:51), Paket umzug-archiv.
 # Lauf 05.12.2026 (4): Archiv-Synchronisierung (Server), tolerante Kundensuche, Nutzungserfassung – nur Testumgebung (Paketschalter ohne-live); Paket enthält Doku und lokale Tests.
 # Lauf 06.12.2026: direkte SharePoint-Anbindung über Microsoft Graph (vorbereitet, simuliert getestet) – nur Testumgebung (ohne-live).
 # Lauf 07.12.2026: Zeitlimit 80 Min. (Funktionstests > 40 Min.), Bericht je Wiederholung eigene Datei; neuer Notfallpfad – Produktiv o2, Fachhandel ausgeschlossen.
