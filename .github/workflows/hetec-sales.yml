@@ -17,6 +17,7 @@
 # Lauf 09.12.2026 (8): Power Automate fest eingestellt (Prüfung & Abruf zentral, Ablage bisher, keine Haken), Folgetermin eine Adresse + automatisch je Standort mit Kalender-ID + Schlüssel erkannt, Wächter gegen leere/blaue Anzeige, Oberflächenfehler, inkl. Checklisten-Historie (3e73656) – Funktionstests, danach Produktiv (Auftrag Diego 22:41), Paket umzug-archiv.
 # Lauf 09.12.2026 (9): wie (8), automatische Neuanmeldung nur bei Zeitablauf (Sperre/Widerruf wie bisher; Funktionstest 27 in Lauf 48419809102) – Funktionstests, danach Produktiv, Paket umzug-archiv.
 # Lauf 10.12.2026 (2): nur iPad-Prüfung mit WebKit im Runner (nur-live nur-safari), kein Serverzugriff.
+# Lauf 10.12.2026 (3): iPad-Prüfung mit WebKit, Archivtest in normalem Profil (nur-live nur-safari), kein Serverzugriff.
 # Lauf 10.12.2026: Bildschirmnutzung, schnellerer Start, Übertragung (Auftrag Diego 10.12.2026) – Paketschalter nur-live: Testumgebungen der Domain bleiben unberührt, Funktionstests isoliert im Runner (eigene Datenbank, synthetische Daten); zuerst nur Tests (ohne-live), Berichtsempfänger 10 ergänzt.
 # Lauf 09.12.2026: Vertriebsleiter, Vertriebsgruppen (Regionen), Newsletter-Laufschrift, Regionsfilter – Funktionstests, danach direkt Produktiv (Auftrag Diego 07:48), Paket umzug-archiv.
 # Lauf 08.12.2026 (6): Aktionsmappe-Pflege in HeTec Sales (SQL führend) + Pencil Selling Preisstaffel ab Monat X – direkt Produktiv (Auftrag Diego 23:38), Paket ohne-e2e live-ohne-e2e umzug-archiv.
