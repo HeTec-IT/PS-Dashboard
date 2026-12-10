@@ -16,6 +16,7 @@
 # Lauf 09.12.2026 (7): Verkaufsbeobachtung – Eingabe Kompaktliste (Tablet/PC) und eine Frage pro Bildschirm (Handy) – Funktionstests, danach Produktiv (Auswahl Diego 19:54), Paket umzug-archiv.
 # Lauf 09.12.2026 (8): Power Automate fest eingestellt (Prüfung & Abruf zentral, Ablage bisher, keine Haken), Folgetermin eine Adresse + automatisch je Standort mit Kalender-ID + Schlüssel erkannt, Wächter gegen leere/blaue Anzeige, Oberflächenfehler, inkl. Checklisten-Historie (3e73656) – Funktionstests, danach Produktiv (Auftrag Diego 22:41), Paket umzug-archiv.
 # Lauf 09.12.2026 (9): wie (8), automatische Neuanmeldung nur bei Zeitablauf (Sperre/Widerruf wie bisher; Funktionstest 27 in Lauf 48419809102) – Funktionstests, danach Produktiv, Paket umzug-archiv.
+# Lauf 10.12.2026: Bildschirmnutzung, schnellerer Start, Übertragung (Auftrag Diego 10.12.2026) – Paketschalter nur-live: Testumgebungen der Domain bleiben unberührt, Funktionstests isoliert im Runner (eigene Datenbank, synthetische Daten); zuerst nur Tests (ohne-live), Berichtsempfänger 10 ergänzt.
 # Lauf 09.12.2026: Vertriebsleiter, Vertriebsgruppen (Regionen), Newsletter-Laufschrift, Regionsfilter – Funktionstests, danach direkt Produktiv (Auftrag Diego 07:48), Paket umzug-archiv.
 # Lauf 08.12.2026 (6): Aktionsmappe-Pflege in HeTec Sales (SQL führend) + Pencil Selling Preisstaffel ab Monat X – direkt Produktiv (Auftrag Diego 23:38), Paket ohne-e2e live-ohne-e2e umzug-archiv.
 # Lauf 08.12.2026 (5): Admin Center Variante C produktiv (Freigabe Diego 22:56) – gleicher Code wie Lauf 48166358293 (alle Funktionstests bestanden), Paket ohne-e2e live-ohne-e2e umzug-archiv.
@@ -106,7 +107,7 @@ jobs:
         if: steps.k.outputs.paket == '1'
         run: |
           sudo apt-get install -y -q lftp >/dev/null 2>&1
-          cd app && npm i --no-save --no-audit --no-fund playwright@1.63.0 react@18.3.1 react-dom@18.3.1 html2pdf.js@0.10.1 pdf-lib@1.17.1 pdfjs-dist@2.16.105 qrcode-generator@1.4.4 html2canvas@1.4.1 jspdf@2.5.1 >/dev/null 2>&1
+          cd app && npm i --no-save --no-audit --no-fund playwright@1.63.0 react@18.3.1 react-dom@18.3.1 html2pdf.js@0.10.1 pdf-lib@1.17.1 pdfjs-dist@2.16.105 qrcode-generator@1.4.4 html2canvas@1.4.1 jspdf@2.5.1 tailwindcss@3.4.17 qrcodejs@1.0.0 >/dev/null 2>&1
       - name: Veröffentlichen und testen (Ausgabe nur verschlüsselt)
         if: steps.k.outputs.paket == '1'
         run: BUNDLE=/tmp/b APPSRC="$GITHUB_WORKSPACE/app" ADMINSRC="$GITHUB_WORKSPACE/admin" REPORT=/tmp/bericht.json bash /tmp/b/platform/deploy/sales-deploy.sh > /dev/null 2>&1 || true
@@ -115,7 +116,7 @@ jobs:
         run: |
           test -f /tmp/bericht.json || echo '[{"schritt":"bericht","ergebnis":"fehlt"}]' > /tmp/bericht.json
           mkdir -p ops/hetec-sales/berichte
-          openssl cms -encrypt -aes256 -recip ops/ergebnis-empfaenger.pem -recip ops/ergebnis-empfaenger-2.pem -recip ops/ergebnis-empfaenger-3.pem -recip ops/ergebnis-empfaenger-4.pem -recip ops/ergebnis-empfaenger-5.pem -recip ops/ergebnis-empfaenger-6.pem -recip ops/ergebnis-empfaenger-7.pem -recip ops/ergebnis-empfaenger-8.pem -recip ops/ergebnis-empfaenger-9.pem -in /tmp/bericht.json -outform PEM -out "ops/hetec-sales/berichte/lauf-${GITHUB_RUN_ID}$([ "${GITHUB_RUN_ATTEMPT:-1}" = 1 ] || echo "-${GITHUB_RUN_ATTEMPT}").cms"
+          openssl cms -encrypt -aes256 -recip ops/ergebnis-empfaenger.pem -recip ops/ergebnis-empfaenger-2.pem -recip ops/ergebnis-empfaenger-3.pem -recip ops/ergebnis-empfaenger-4.pem -recip ops/ergebnis-empfaenger-5.pem -recip ops/ergebnis-empfaenger-6.pem -recip ops/ergebnis-empfaenger-7.pem -recip ops/ergebnis-empfaenger-8.pem -recip ops/ergebnis-empfaenger-9.pem -recip ops/ergebnis-empfaenger-10.pem -in /tmp/bericht.json -outform PEM -out "ops/hetec-sales/berichte/lauf-${GITHUB_RUN_ID}$([ "${GITHUB_RUN_ATTEMPT:-1}" = 1 ] || echo "-${GITHUB_RUN_ATTEMPT}").cms"
           shred -u /tmp/bericht.json; rm -rf /tmp/b
           git config user.name "hetec-sales-integration"; git config user.email "actions@users.noreply.github.com"
           git add ops/hetec-sales/berichte && git commit -q -m "HeTec Sales: Bericht (verschlüsselt) ${GITHUB_RUN_ID}" && git pull -q --rebase && git push -q
