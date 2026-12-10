@@ -10,6 +10,7 @@
 # Lauf 09.12.2026 (3): Paket aus ops/hetec-sales@7bf09a4 (inkl. Verkaufsbeobachtung) übernommen – nur Kopie, kein Deployment.
 # Lauf 09.12.2026 (abends): Paket aus ops/hetec-sales@3a06400 + Empfängerschlüssel (Sitzung Checklisten-Historie) – nur Kopie, kein Deployment.
 # Lauf 09.12.2026 (spät): Paket aus ops/hetec-sales@3e73656 (inkl. Checklisten-Historie) + Empfängerschlüssel (Sitzung Verkaufsbeobachtung) – nur Kopie, kein Deployment.
+# Lauf 10.12.2026: Paket aus ops/hetec-sales@a5610ec + Empfängerschlüssel (Sitzung Responsive/Performance/Archivierung) – nur Kopie, kein Deployment.
 name: Paket-Übergabe HeTec Sales
 on:
   push:
