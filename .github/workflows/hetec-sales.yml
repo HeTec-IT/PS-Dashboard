@@ -54,6 +54,7 @@
 # einfuegen-folgetermin
 # einfuegen-bild
 # einfuegen-voll
+# einfuegen-voll-2
 # Lauf 10.12.2026: Bildschirmnutzung, schnellerer Start, Übertragung (Auftrag Diego 10.12.2026) – Paketschalter nur-live: Testumgebungen der Domain bleiben unberührt, Funktionstests isoliert im Runner (eigene Datenbank, synthetische Daten); zuerst nur Tests (ohne-live), Berichtsempfänger 10 ergänzt.
 # Lauf 09.12.2026: Vertriebsleiter, Vertriebsgruppen (Regionen), Newsletter-Laufschrift, Regionsfilter – Funktionstests, danach direkt Produktiv (Auftrag Diego 07:48), Paket umzug-archiv.
 # Lauf 08.12.2026 (6): Aktionsmappe-Pflege in HeTec Sales (SQL führend) + Pencil Selling Preisstaffel ab Monat X – direkt Produktiv (Auftrag Diego 23:38), Paket ohne-e2e live-ohne-e2e umzug-archiv.
