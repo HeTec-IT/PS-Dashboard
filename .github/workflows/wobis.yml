@@ -1,0 +1,47 @@
+# HeTec Sales – Wobis-Netzwerkprüfung im Beobachtungsmodus bereitstellen bzw. zurücknehmen (Auftrag Diego, 14.12.2026).
+# Tauscht nur die im verschlüsselten Paket genannten Programmdateien aus – nach Abgleich mit dem erwarteten Serverstand,
+# Syntaxprüfung und verschlüsselter Sicherung; bei fehlgeschlagener Nachprüfung automatisch zurück.
+# Keine Datenbank, keine Konfiguration, keine Zugriffssperre. Programmcode liegt nur verschlüsselt im Repository.
+# Auslöser: Änderung an ops/wobis/auftrag.txt (erste Zeile: "bereitstellen" oder "zurueck").
+name: HeTec-Sales-Wobis
+on:
+  push:
+    branches: ['ops/wobis']
+    paths: ['ops/wobis/auftrag.txt']
+permissions:
+  contents: write
+concurrency: { group: hetec-sales, cancel-in-progress: false }
+jobs:
+  wobis:
+    if: github.repository == 'HeTec-IT/PS-Dashboard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Auftrag lesen
+        id: a
+        run: |
+          M="$(head -n 1 ops/wobis/auftrag.txt | tr -d '[:space:]')"
+          case "$M" in bereitstellen|zurueck) echo "modus=$M" >> "$GITHUB_OUTPUT" ;; *) echo "Unbekannter Auftrag"; exit 1 ;; esac
+      - name: Paket entschlüsseln
+        run: bash ops/wobis/wobis.sh entschluesseln ${{ steps.a.outputs.modus }} > /dev/null 2>&1
+      - name: Prüfen und sichern
+        if: steps.a.outputs.modus == 'bereitstellen'
+        run: |
+          bash ops/wobis/wobis.sh pruefen > /dev/null 2>&1
+          git config user.name "hetec-sales-wobis"; git config user.email "actions@users.noreply.github.com"
+          git add ops/wobis/sicherung-* 2>/dev/null && git commit -q -m "Wobis: Sicherung ${GITHUB_RUN_ID}" && git push -q || true
+      - name: Austauschen und nachprüfen
+        run: bash ops/wobis/wobis.sh ${{ steps.a.outputs.modus == 'zurueck' && 'zurueck' || 'hochladen' }} > /dev/null 2>&1
+      - name: Status ablegen (ohne Geheimnisse)
+        if: always()
+        run: |
+          rm -rf /tmp/wb
+          test -f ops/wobis/status.json || echo '{"gesamt":"fehler","schritte":[{"schritt":"status","ergebnis":"fehlt"}]}' > ops/wobis/status.json
+          git config user.name "hetec-sales-wobis"; git config user.email "actions@users.noreply.github.com"
+          git add ops/wobis/status.json && git commit -q -m "Wobis: Status ${GITHUB_RUN_ID}" && git pull -q --rebase && git push -q
+          grep -q '"gesamt":"ok"' ops/wobis/status.json
