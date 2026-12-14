@@ -167,13 +167,14 @@ entfernen)
   ;;
 diagnose)   # nur lesend, ohne Anmeldung, ohne FTP: Statuscode, Inhaltstyp, Länge und Feldnamen (keine Werte) öffentlicher Antworten
   : > "$AP/schritte"
-  for u in "/api/health" "/api/auth/session" "/api/auth/config" "/api/platform/$APP/netz" "/api/platform/$APP/me" "/api/platform/$APP/stats" "/api/ps/$APP/statistik" "/api/platform/gibtesnicht/netz" "/fachhandel/api/platform/$APP/netz"; do
+  for u in "/api/health" "/api/auth/session" "/api/platform/$APP/netz" "/api/platform/$APP/me" "/wobis-test/api/health" "/wobis-test/api/auth/session" "/wobis-test/api/platform/$TAPP/netz" "/_hetec-wobis/config/config.php" "/hetec-config.js" "/wobis-test/hetec-config.js"; do
     r="$("${WEB[@]}" -o "$AP/antwort" -w '%{http_code} %{content_type} %{size_download}' "$SITE$u?p=$RANDOM" 2>/dev/null | tr -d '"\\')"
     k="$(python3 -c 'import json,sys
 try:
     j=json.load(open(sys.argv[1])); print(",".join(sorted(j.keys())[:14]) if isinstance(j,dict) else type(j).__name__)
 except Exception: print("kein JSON")' "$AP/antwort" 2>/dev/null | tr -d '"\\' | cut -c1-150)"
-    merke "abruf $u" "$r | Felder: $k"
+    t="$(grep -o -i -m1 '<title>[^<]*' "$AP/antwort" 2>/dev/null | head -n 1 | sed 's/<[^>]*>//' | tr -d '"\\' | cut -c1-60)"
+    merke "abruf $u" "$r | Felder: $k${t:+ | Seitentitel: $t}"
   done
   ende "ok"
   ;;
