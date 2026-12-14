@@ -1,0 +1,47 @@
+# HeTec Sales – isolierte Testumgebung /wobis-test/ bereitstellen bzw. entfernen (Auftrag Diego, 14.12.2026).
+# Legt ausschließlich die neuen Ordner /wobis-test/ und /_hetec-wobis/ an. Keine bestehende Datei, keine Datenbank, keine
+# Konfiguration wird verändert. Vorher verschlüsselte Rücksicherung und Abdruck der Produktivumgebung; nachher muss der
+# Abdruck identisch sein, sonst wird die Testumgebung wieder entfernt. Programmcode liegt nur verschlüsselt im Repository.
+# Auslöser: Änderung an ops/wobistest/auftrag.txt (erste Zeile: "bereitstellen" oder "entfernen").
+name: HeTec-Sales-Wobis-Testumgebung
+on:
+  push:
+    branches: ['ops/wobis']
+    paths: ['ops/wobistest/auftrag.txt']
+permissions:
+  contents: write
+concurrency: { group: hetec-sales, cancel-in-progress: false }
+jobs:
+  testumgebung:
+    if: github.repository == 'HeTec-IT/PS-Dashboard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Auftrag lesen
+        id: a
+        run: |
+          M="$(head -n 1 ops/wobistest/auftrag.txt | tr -d '[:space:]')"
+          case "$M" in bereitstellen|entfernen) echo "modus=$M" >> "$GITHUB_OUTPUT" ;; *) echo "Unbekannter Auftrag"; exit 1 ;; esac
+      - name: Paket entschlüsseln
+        run: bash ops/wobistest/umgebung.sh entschluesseln > /dev/null 2>&1
+      - name: Prüfen und Rücksicherung
+        if: steps.a.outputs.modus == 'bereitstellen'
+        run: |
+          bash ops/wobistest/umgebung.sh sichern > /dev/null 2>&1
+          git config user.name "hetec-sales-wobis"; git config user.email "actions@users.noreply.github.com"
+          git add ops/wobistest/sicherung-* 2>/dev/null && git commit -q -m "Wobis-Testumgebung: Rücksicherung ${GITHUB_RUN_ID}" && git push -q || true
+      - name: Ausführen und nachprüfen
+        run: bash ops/wobistest/umgebung.sh ${{ steps.a.outputs.modus }} > /dev/null 2>&1
+      - name: Status ablegen (ohne Geheimnisse)
+        if: always()
+        run: |
+          rm -rf /tmp/wt
+          test -f ops/wobistest/status.json || echo '{"gesamt":"fehler","schritte":[{"schritt":"status","ergebnis":"fehlt"}]}' > ops/wobistest/status.json
+          git config user.name "hetec-sales-wobis"; git config user.email "actions@users.noreply.github.com"
+          git add ops/wobistest/status.json && git commit -q -m "Wobis-Testumgebung: Status ${GITHUB_RUN_ID}" && git pull -q --rebase && git push -q
+          grep -q '"gesamt":"ok"' ops/wobistest/status.json
