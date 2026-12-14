@@ -1,0 +1,2 @@
+{"lauf":"49414630135","phase":"sichern","zeit":"2026-12-14T23:00:34Z","gesamt":"fehler","schritte":[{"schritt":"paket","ergebnis":"entschlüsselt, 62 Dateien, nur /wobis-test/ und /_hetec-wobis/"},{"schritt":"vorher","ergebnis":"Produktivumgebung antwortet vor der Bereitstellung nicht wie erwartet – nichts verändert"}
+]}
