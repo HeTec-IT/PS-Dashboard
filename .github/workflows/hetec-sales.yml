@@ -1,6 +1,7 @@
 # Geschützte HeTec-Sales-Integrationsumgebung https://ps.hetec-gmbh.de/sales-test/ – läuft NUR auf dem Branch ops/hetec-sales.
 # Getrennt von o2-test (eigener Programmordner, eigene Mandanten). Programm verschlüsselt in ops/hetec-sales/paket.enc.
 # Entschlüsseln kann nur dieser Workflow (Schlüssel geschützt durch die vorhandenen Secrets). Bericht verschlüsselt.
+# Lauf 14.12.2026 (2): Sicherheitsaudit – Korrekturen Archivzugriff, Angebots-HTML, Kontoeinstufung, Flow-Schlüssel nur serverseitig, CSP; neue Pflichtprüfung „sicherheit“; lesende Betriebsauswertungen – Funktionstests isoliert im Runner, danach Produktiv (Auftrag Diego, Paketschalter nur-live).
 # Lauf 14.12.2026: Funktionserweiterung (Angebot erneut bearbeiten, Aktionspreise anpassen, Netzwerkfreigaben nur Überwachung, Shop-Konten gesperrt, Interne Portierungen, Aktionskarte; Migration 0128 nach Sicherung) – Funktionstests, danach Produktiv (Auftrag Diego, nur-live); Berichtsempfänger 11 ergänzt.
 # Lauf 09.12.2026 (abends): Checklisten – Verlauf 60 Tage (Tag + X), Standorte je Geschäftsbereich o2 | Fachhandel – Funktionstests, danach Produktiv (Auftrag Diego 20:51), Paket umzug-archiv.
 # Lauf 05.12.2026 (4): Archiv-Synchronisierung (Server), tolerante Kundensuche, Nutzungserfassung – nur Testumgebung (Paketschalter ohne-live); Paket enthält Doku und lokale Tests.
@@ -108,6 +109,7 @@ jobs:
       FLOW_FOLGETERMIN_12: ${{ secrets.FLOW_FOLGETERMIN_12 }}
       FLOW_TEST_EMPFAENGER: ${{ secrets.FLOW_TEST_EMPFAENGER }}
       FLOW_ARCHIV_API_KEY: ${{ secrets.FLOW_ARCHIV_API_KEY }}   # optional: geheimer Wert für den Prüf-Flow (Kopfzeile X-HeTec-Flow-Key)
+      FLOW_BISHER_SCHLUESSEL: ${{ secrets.FLOW_BISHER_SCHLUESSEL }}   # optional: fester Schlüssel der bisherigen Flows nach einem Wechsel in Power Automate (sonst Wert aus dem Build); nie im Quelltext
       LIVE_PASSWORT_DIEGO: ${{ secrets.LIVE_PASSWORT_DIEGO }}
       LIVE_PASSWORT_ANDREAS: ${{ secrets.LIVE_PASSWORT_ANDREAS }}
       LIVE_MODUS: ${{ vars.LIVE_MODUS }}   # offen | geschuetzt | entra (GitHub → Settings → Variables → Actions)
@@ -129,6 +131,7 @@ jobs:
       FLOW_FH_ARCHIV_UPLOAD: ${{ secrets.FLOW_FH_ARCHIV_UPLOAD }} # optional (sonst aus der Fachhandel-App übernommen)
       FLOW_FH_ARCHIV_API: ${{ secrets.FLOW_FH_ARCHIV_API }}       # optional (sonst aus der Fachhandel-App übernommen)
       FLOW_FH_ARCHIV_API_KEY: ${{ secrets.FLOW_FH_ARCHIV_API_KEY }}
+      FLOW_BISHER_SCHLUESSEL_FH: ${{ secrets.FLOW_BISHER_SCHLUESSEL_FH }} # optional: wie oben für die Fachhandel-Flows
       VERKAUFSBEOBACHTUNG_LIVE: ${{ vars.VERKAUFSBEOBACHTUNG_LIVE }}   # Modul Verkaufsbeobachtung produktiv: Standard an (Freigabe Diego 09.12.2026), nein = aus
       GRAPH_FH_DRIVE_ID: ${{ secrets.GRAPH_FH_DRIVE_ID }}         # optional: Bibliothek PencilSellingArchivierungFachhandel (Microsoft Graph)
       GRAPH_FH_SITE_ID: ${{ secrets.GRAPH_FH_SITE_ID }}
