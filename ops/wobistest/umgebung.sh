@@ -33,9 +33,10 @@ namen() { "${FTP[@]}" --list-only "$BASIS/$1" 2>"$AP/fehler" | tr -d '\r' | grep
 web() { "${WEB[@]}" -o "$AP/antwort" -w '%{http_code}' "$SITE$1" 2>/dev/null; }   # Statuscode; Inhalt in $AP/antwort
 gesund() {
   local h c
-  h="$("${WEB[@]}" "$SITE/api/health?p=$RANDOM" 2>/dev/null | tr -d ' \n')"
+  h="$("${WEB[@]}" -o "$AP/g.tmp" -w '%{http_code}' "$SITE/api/health?p=$RANDOM" 2>/dev/null)"
   c="$("${WEB[@]}" -o /dev/null -w '%{http_code}' "$SITE/api/platform/$APP/netz?p=$RANDOM" 2>/dev/null)"
-  [ "$h" = '{"ok":true}' ] && [ "$c" = "401" ]
+  BEFUND="Statusabfrage $h, Netz-Schnittstelle ohne Anmeldung $c (erwartet 200 und 401)"   # nur Statuscodes, keine Inhalte
+  [ "$h" = "200" ] && [ "$(tr -d ' \n' < "$AP/g.tmp" 2>/dev/null)" = '{"ok":true}' ] && [ "$c" = "401" ]
 }
 lade_hoch() { # $1 lokale Datei, $2 Serverpfad – erst unter Zwischennamen, dann umbenennen
   local tmpn="$2.wt-$LAUF"
@@ -83,7 +84,7 @@ entschluesseln)
   ;;
 sichern)
   [ -n "${FTP_USERNAME:-}" ] && [ -n "${FTP_PASSWORD:-}" ] || { merke "zugang" "fehlt"; ende "fehler"; }
-  gesund || { merke "vorher" "Produktivumgebung antwortet vor der Bereitstellung nicht wie erwartet – nichts verändert"; ende "fehler"; }
+  gesund || { sleep 15; gesund; } || { sleep 30; gesund; } || { merke "vorher" "Produktivumgebung antwortet vor der Bereitstellung nicht wie erwartet ($BEFUND) – nichts verändert"; ende "fehler"; }
   merke "vorher" "Produktivumgebung gesund"
   namen "" > "$AP/wurzel" || { merke "verbindung" "fehlgeschlagen: $(sauber < "$AP/fehler")"; ende "fehler"; }
   [ -s "$AP/wurzel" ] || { merke "verbindung" "Webverzeichnis nicht lesbar – nichts verändert"; ende "fehler"; }
