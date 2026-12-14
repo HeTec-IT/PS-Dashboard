@@ -1,0 +1,34 @@
+# HeTec Sales – Netzdiagnose bereitstellen oder wieder entfernen (Auftrag Diego, 14.12.2026).
+# Fasst ausschließlich /netzdiagnose/ im Webverzeichnis an: drei statische Dateien, keine Datenbank, kein Programm,
+# keine bestehenden Dateien. Nutzt nur die vorhandenen FTP-Zugangsdaten; sie verlassen den Runner nicht.
+# Auslöser: Änderung an ops/netzdiagnose/auftrag.txt (Inhalt: "bereitstellen" oder "entfernen").
+name: HeTec-Sales-Netzdiagnose
+on:
+  push:
+    branches: ['ops/netzdiagnose']
+    paths: ['ops/netzdiagnose/auftrag.txt']
+permissions:
+  contents: write
+concurrency: { group: hetec-sales-netzdiagnose, cancel-in-progress: false }
+jobs:
+  netzdiagnose:
+    if: github.repository == 'HeTec-IT/PS-Dashboard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bereitstellen oder entfernen (nur /netzdiagnose/)
+        env:
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          MODUS="$(head -n 1 ops/netzdiagnose/auftrag.txt | tr -d '[:space:]')"
+          case "$MODUS" in bereitstellen|entfernen) ;; *) echo "Unbekannter Auftrag"; exit 1 ;; esac
+          bash ops/netzdiagnose/upload.sh "$MODUS" || true
+      - name: Status ablegen (ohne Geheimnisse)
+        if: always()
+        run: |
+          test -f ops/netzdiagnose/status.json || echo '{"gesamt":"fehler","schritte":[{"schritt":"status","ergebnis":"fehlt"}]}' > ops/netzdiagnose/status.json
+          git config user.name "hetec-sales-netzdiagnose"; git config user.email "actions@users.noreply.github.com"
+          git add ops/netzdiagnose/status.json && git commit -q -m "Netzdiagnose: Status ${GITHUB_RUN_ID}" && git push -q
+          grep -q '"gesamt":"ok"' ops/netzdiagnose/status.json
