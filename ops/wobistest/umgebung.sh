@@ -162,5 +162,17 @@ entfernen)
   if gesund && [ -z "$(grep -vxFf "$AP/nachher" "$AP/vorher")" ]; then merke "produktiv-unveraendert" "gesund, alle Merkmale identisch"; else merke "produktiv-unveraendert" "ABWEICHUNG – bitte prüfen"; ende "fehler"; fi
   ende "ok"
   ;;
-*) echo "Aufruf: umgebung.sh entschluesseln | sichern | bereitstellen | entfernen"; exit 2 ;;
+diagnose)   # nur lesend, ohne Anmeldung, ohne FTP: Statuscode, Inhaltstyp, Länge und Feldnamen (keine Werte) öffentlicher Antworten
+  : > "$AP/schritte"
+  for u in "/api/health" "/api/auth/session" "/api/auth/config" "/api/platform/$APP/netz" "/api/platform/$APP/me" "/api/platform/$APP/stats" "/api/ps/$APP/statistik" "/api/platform/gibtesnicht/netz" "/fachhandel/api/platform/$APP/netz"; do
+    r="$("${WEB[@]}" -o "$AP/antwort" -w '%{http_code} %{content_type} %{size_download}' "$SITE$u?p=$RANDOM" 2>/dev/null | tr -d '"\\')"
+    k="$(python3 -c 'import json,sys
+try:
+    j=json.load(open(sys.argv[1])); print(",".join(sorted(j.keys())[:14]) if isinstance(j,dict) else type(j).__name__)
+except Exception: print("kein JSON")' "$AP/antwort" 2>/dev/null | tr -d '"\\' | cut -c1-150)"
+    merke "abruf $u" "$r | Felder: $k"
+  done
+  ende "ok"
+  ;;
+*) echo "Aufruf: umgebung.sh entschluesseln | sichern | bereitstellen | entfernen | diagnose"; exit 2 ;;
 esac
