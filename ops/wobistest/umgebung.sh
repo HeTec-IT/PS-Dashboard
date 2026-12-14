@@ -34,8 +34,11 @@ web() { "${WEB[@]}" -o "$AP/antwort" -w '%{http_code}' "$SITE$1" 2>/dev/null; } 
 gesund() {
   local h c
   h="$("${WEB[@]}" -o "$AP/g.tmp" -w '%{http_code}' "$SITE/api/health?p=$RANDOM" 2>/dev/null)"
-  c="$("${WEB[@]}" -o /dev/null -w '%{http_code}' "$SITE/api/platform/$APP/netz?p=$RANDOM" 2>/dev/null)"
-  BEFUND="Statusabfrage $h, Netz-Schnittstelle ohne Anmeldung $c (erwartet 200 und 401)"   # nur Statuscodes, keine Inhalte
+  c="$("${WEB[@]}" -o "$AP/g2.tmp" -w '%{http_code}' "$SITE/api/platform/$APP/netz?p=$RANDOM" 2>/dev/null)"
+  BEFUND="Statusabfrage $h, Netz-Schnittstelle ohne Anmeldung $c (erwartet 200 und 401); Antwort $(wc -c < "$AP/g2.tmp" 2>/dev/null | tr -d ' ') Bytes, Felder: $(python3 -c 'import json,sys
+try:
+    j=json.load(open(sys.argv[1])); print(",".join(sorted(j.keys())[:14]) if isinstance(j,dict) else type(j).__name__)
+except Exception: print("kein JSON")' "$AP/g2.tmp" 2>/dev/null | tr -d '"\\' | cut -c1-150)"   # nur Statuscodes und Feldnamen, keine Inhalte
   [ "$h" = "200" ] && [ "$(tr -d ' \n' < "$AP/g.tmp" 2>/dev/null)" = '{"ok":true}' ] && [ "$c" = "401" ]
 }
 lade_hoch() { # $1 lokale Datei, $2 Serverpfad – erst unter Zwischennamen, dann umbenennen

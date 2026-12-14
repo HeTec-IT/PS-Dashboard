@@ -1,2 +1,2 @@
-diagnose
-Nur lesende Statusabfrage oeffentlicher Adressen (keine Aenderung)
+bereitstellen
+Isolierte Testumgebung /wobis-test/ (nur Diego), Auftrag 14.12.2026 23:26 – Produktivumgebung bleibt unveraendert (3. Lauf)
