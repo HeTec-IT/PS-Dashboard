@@ -1,6 +1,7 @@
 # Geschützte HeTec-Sales-Integrationsumgebung https://ps.hetec-gmbh.de/sales-test/ – läuft NUR auf dem Branch ops/hetec-sales.
 # Getrennt von o2-test (eigener Programmordner, eigene Mandanten). Programm verschlüsselt in ops/hetec-sales/paket.enc.
 # Entschlüsseln kann nur dieser Workflow (Schlüssel geschützt durch die vorhandenen Secrets). Bericht verschlüsselt.
+# Lauf 14.12.2026 (3): Zustand der Produktivumgebung feststellen (nur lesend, Paketschalter zustand) – nach Lauf 49316990621 (Bot-Schutz des Hosters sperrte die Runner-Adresse während der Schlussprüfung).
 # Lauf 14.12.2026 (2): Sicherheitsaudit – Korrekturen Archivzugriff, Angebots-HTML, Kontoeinstufung, Flow-Schlüssel nur serverseitig, CSP; neue Pflichtprüfung „sicherheit“; lesende Betriebsauswertungen – Funktionstests isoliert im Runner, danach Produktiv (Auftrag Diego, Paketschalter nur-live).
 # Lauf 14.12.2026: Funktionserweiterung (Angebot erneut bearbeiten, Aktionspreise anpassen, Netzwerkfreigaben nur Überwachung, Shop-Konten gesperrt, Interne Portierungen, Aktionskarte; Migration 0128 nach Sicherung) – Funktionstests, danach Produktiv (Auftrag Diego, nur-live); Berichtsempfänger 11 ergänzt.
 # Lauf 09.12.2026 (abends): Checklisten – Verlauf 60 Tage (Tag + X), Standorte je Geschäftsbereich o2 | Fachhandel – Funktionstests, danach Produktiv (Auftrag Diego 20:51), Paket umzug-archiv.
