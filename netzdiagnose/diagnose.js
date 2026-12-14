@@ -10,13 +10,14 @@
 (function () {
   'use strict';
 
-  var VERSION = 'HS-NETZ 1';
+  var VERSION = 'HS-NETZ 2';
   var ZIEL = 'https://hetec.wobis.io/';
   var ZIEL_URSPRUNG = 'https://hetec.wobis.io';
   var ZEITLIMIT_MS = 5000;     // je Versuch
   var WIEDERHOLUNG_MS = 1500;  // Pause vor dem zweiten Versuch (kurze WLAN-Aussetzer)
   var INTERVALL_MS = 30000;    // Dauerprüfung, nur bei sichtbarer Seite
   var VERLAUF_MAX = 20;
+  var MERKER = 'hsNetzOhneAbfrage';  // dieser Browser verlangt für die Probe keine Berechtigungsabfrage (durch Erfolg belegt)
 
   var el = function (id) { return document.getElementById(id); };
   var laeuft = false, geplant = null, entprellt = null, cspGesperrt = false, letztes = null, verlauf = [];
@@ -53,7 +54,7 @@
     else if (/Windows NT/.test(ua) || (d && d.platform === 'Windows')) system = 'Windows';
     else if (/Mac OS X/.test(ua)) system = 'macOS';
     else if (/CrOS/.test(ua)) system = 'ChromeOS';
-    else if (/Linux/.test(ua)) system = 'Linux';
+    else if (/Linux/.test(ua)) system = navigator.maxTouchPoints > 1 ? 'Android (Desktop-Ansicht)' : 'Linux';
     return { browser: browser, system: system };
   }
 
@@ -82,6 +83,9 @@
       return z[0] || z[1] || 'nicht vorhanden';
     });
   }
+
+  function ohneAbfrage() { try { return window.localStorage.getItem(MERKER) === '1'; } catch (e) { return false; } }
+  function merkeOhneAbfrage() { try { window.localStorage.setItem(MERKER, '1'); } catch (e) {} }
 
   function einzelprobe() {
     var ctl = ('AbortController' in window) ? new AbortController() : null;
@@ -116,6 +120,7 @@
     if (r.ok) {
       e.zustand = 'ok'; e.status = 'Autorisiertes Netzwerk erkannt'; e.probe = 'erreichbar'; e.ms = r.ms;
       if (r.wiederholt) e.ursache = 'erster Versuch fehlgeschlagen, zweiter erfolgreich';
+      if (nachher === 'prompt') { merkeOhneAbfrage(); e.sperre = 'keine (dieser Browser verlangt keine Berechtigung)'; }
       return e;
     }
     if (cspGesperrt) {
@@ -136,9 +141,10 @@
       return e;
     }
     e.zustand = 'nein'; e.status = 'Kein autorisiertes Netzwerk erkannt';
-    if (nachher === 'prompt') e.sperre = 'Berechtigung „Lokales Netzwerk“ noch nicht erteilt';
+    var offen = nachher === 'prompt' && !ohneAbfrage();
+    if (offen) e.sperre = 'Berechtigung „Lokales Netzwerk“ nicht erteilt (evtl. nicht nötig)';
     if (r.art === 'zeit') e.ursache = 'Zeitüberschreitung nach ' + (ZEITLIMIT_MS / 1000) + ' s – Adresse von hier nicht erreichbar';
-    else if (nachher === 'prompt') e.ursache = 'Nicht erreichbar oder Berechtigungsabfrage nicht beantwortet';
+    else if (offen) e.ursache = 'Nicht erreichbar oder Berechtigungsabfrage nicht beantwortet';
     else e.ursache = 'Keine Verbindung (Namensauflösung, Route oder Zertifikat – der Browser nennt den Grund nicht)';
     return e;
   }
@@ -190,11 +196,11 @@
     el('pruefen').disabled = true;
     return berechtigung().then(function (vorher) {
       // Ohne Tippen keine Anfrage auslösen, die eine Berechtigungsabfrage öffnen würde.
-      if (vorher === 'prompt' && !mitGeste) {
+      if (vorher === 'prompt' && !mitGeste && !ohneAbfrage()) {
         el('erlaubnisHinweis').hidden = false;
         el('statuskarte').setAttribute('data-zustand', 'start');
         setze('statusTitel', 'Bereit');
-        setze('statusDetail', 'Tippe auf „Verbindung prüfen“ und erlaube die Abfrage des Browsers.');
+        setze('statusDetail', 'Tippe auf „Verbindung prüfen“. Fragt der Browser nach einer Berechtigung, tippe auf „Zulassen“.');
         return null;
       }
       el('statuskarte').setAttribute('data-zustand', 'laeuft');
@@ -212,7 +218,7 @@
           e.ausloeser = ausloeser;
           letztes = e;
           verlauf.unshift(e); if (verlauf.length > VERLAUF_MAX) verlauf.pop();
-          if (x[0] !== 'prompt') el('erlaubnisHinweis').hidden = true;
+          if (x[0] !== 'prompt' || ohneAbfrage()) el('erlaubnisHinweis').hidden = true;
           zeige(e); verlaufZeigen();
           return e;
         });
