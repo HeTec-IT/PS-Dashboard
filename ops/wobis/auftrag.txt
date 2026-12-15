@@ -1,2 +1,2 @@
 bereitstellen
-Produktiv-Uebernahme 15.12.2026 (Freigabe Diego 09:47/09:5x): Kundenbereiche getrennt, Modul Geparkte Beratungen, Zuordnung der Netzwerkfreigabe
+Produktiv 15.12.2026 (Freigabe Diego 10:27 „gleich live“): Interne Rufnummernmitnahme mit Unterschrift; neues Formular ablegen ohne Netznachweis
