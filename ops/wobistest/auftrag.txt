@@ -1,2 +1,2 @@
 bereitstellen
-Testumgebung /wobis-test/: Korrektur – neue Beratung bei aktiver Sperre sichtbar (15.12.2026) – Produktivumgebung bleibt unveraendert
+Testumgebung /wobis-test/: Korrektur – neue Beratung bei aktiver Sperre sichtbar (15.12.2026, 2. Anlauf) – Produktivumgebung bleibt unveraendert
