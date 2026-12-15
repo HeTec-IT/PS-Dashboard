@@ -1,2 +1,2 @@
 bereitstellen
-Wobis-Netzwerkpruefung im Beobachtungsmodus, Freigabe Diego 14.12.2026 22:34
+Produktiv-Uebernahme 15.12.2026 (Freigabe Diego 09:47/09:5x): Kundenbereiche getrennt, Modul Geparkte Beratungen, Zuordnung der Netzwerkfreigabe
