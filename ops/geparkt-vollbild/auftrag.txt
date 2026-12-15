@@ -1,0 +1,2 @@
+bereitstellen
+Produktiv 15.12.2026 (Freigabe Diego): Modul „Geparkte Beratungen“ im Vollbild mit Reitern – index.html, shell.js, hs.css (o2 + Fachhandel)

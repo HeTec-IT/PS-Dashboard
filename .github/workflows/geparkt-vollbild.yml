@@ -1,0 +1,48 @@
+# HeTec Sales – Modul „Geparkte Beratungen“ im Vollbild (Kopfzeile, Reiter) bereitstellen bzw. zurücknehmen (Freigabe Diego, 15.12.2026).
+# Tauscht nur index.html, hetec-sales/shell.js und hetec-sales/hs.css (o2 + Fachhandel) aus – nach Abgleich mit dem erwarteten Serverstand,
+# Syntaxprüfung und verschlüsselter Sicherung; bei fehlgeschlagener Nachprüfung automatisch zurück.
+# Keine Datenbank, keine Konfiguration, keine Service Worker. Programmcode liegt nur verschlüsselt im Repository.
+# Auslöser: Änderung an ops/geparkt-vollbild/auftrag.txt (erste Zeile: "bereitstellen" oder "zurueck").
+name: HeTec-Sales-Geparkt-Vollbild
+on:
+  push:
+    branches: ['ops/geparkt-vollbild']
+    paths: ['ops/geparkt-vollbild/auftrag.txt']
+permissions:
+  contents: write
+concurrency: { group: hetec-sales, cancel-in-progress: false }
+jobs:
+  geparkt:
+    if: github.repository == 'HeTec-IT/PS-Dashboard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      WB_DIR: ops/geparkt-vollbild
+    steps:
+      - uses: actions/checkout@v4
+      - name: Auftrag lesen
+        id: a
+        run: |
+          M="$(head -n 1 ops/geparkt-vollbild/auftrag.txt | tr -d '[:space:]')"
+          case "$M" in bereitstellen|zurueck) echo "modus=$M" >> "$GITHUB_OUTPUT" ;; *) echo "Unbekannter Auftrag"; exit 1 ;; esac
+      - name: Paket entschlüsseln
+        run: bash ops/geparkt-vollbild/deploy.sh entschluesseln ${{ steps.a.outputs.modus }} > /dev/null 2>&1
+      - name: Prüfen und sichern
+        if: steps.a.outputs.modus == 'bereitstellen'
+        run: |
+          bash ops/geparkt-vollbild/deploy.sh pruefen > /dev/null 2>&1
+          git config user.name "hetec-sales-geparkt-vollbild"; git config user.email "actions@users.noreply.github.com"
+          git add ops/geparkt-vollbild/sicherung-* 2>/dev/null && git commit -q -m "Geparkt-Vollbild: Sicherung ${GITHUB_RUN_ID}" && git push -q || true
+      - name: Austauschen und nachprüfen
+        run: bash ops/geparkt-vollbild/deploy.sh ${{ steps.a.outputs.modus == 'zurueck' && 'zurueck' || 'hochladen' }} > /dev/null 2>&1
+      - name: Status ablegen (ohne Geheimnisse)
+        if: always()
+        run: |
+          rm -rf /tmp/wb
+          test -f ops/geparkt-vollbild/status.json || echo '{"gesamt":"fehler","schritte":[{"schritt":"status","ergebnis":"fehlt"}]}' > ops/geparkt-vollbild/status.json
+          git config user.name "hetec-sales-geparkt-vollbild"; git config user.email "actions@users.noreply.github.com"
+          git add ops/geparkt-vollbild/status.json && git commit -q -m "Geparkt-Vollbild: Status ${GITHUB_RUN_ID}" && git pull -q --rebase && git push -q
+          grep -q '"gesamt":"ok"' ops/geparkt-vollbild/status.json
