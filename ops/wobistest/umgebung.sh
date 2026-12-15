@@ -180,6 +180,9 @@ except Exception: print("kein JSON")' "$AP/antwort" 2>/dev/null | tr -d '"\\' | 
     t="$(grep -o -i -m1 '<title>[^<]*' "$AP/antwort" 2>/dev/null | head -n 1 | sed 's/<[^>]*>//' | tr -d '"\\' | cut -c1-60)"
     merke "abruf $u" "$r | Felder: $k${t:+ | Seitentitel: $t}"
   done
+  for u in "/index.html" "/fachhandel/index.html" "/wobis-test/index.html" "/wobis-test/fachhandel/index.html"; do
+    c="$(web "$u")"; merke "startdatei $u" "$c | $(wc -c < "$AP/antwort" | tr -d ' ') Bytes | ohne Zeilenende-Zeichen: $(tr -d '\r' < "$AP/antwort" | sha256sum | cut -c1-16)"
+  done
   ende "ok"
   ;;
 *) echo "Aufruf: umgebung.sh entschluesseln | sichern | bereitstellen | entfernen | diagnose"; exit 2 ;;

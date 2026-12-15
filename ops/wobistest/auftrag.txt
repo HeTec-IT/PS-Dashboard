@@ -1,2 +1,2 @@
-bereitstellen
-Testumgebung /wobis-test/: Kundenbereiche getrennt, Modul Geparkte Beratungen (15.12.2026) – Produktivumgebung bleibt unveraendert
+diagnose
+Nur lesende Statusabfrage (3), keine Aenderung
