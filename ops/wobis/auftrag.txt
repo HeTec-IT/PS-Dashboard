@@ -1,2 +1,2 @@
 bereitstellen
-Produktiv 15.12.2026 (Freigabe Diego): Rufnummernmitnahme – Vorschau auf Android-Tablets
+Produktiv 15.12.2026 (Freigabe Diego): Benutzerverwaltung – Positionen, Bereich + Hauptstandort, Standortwechsel je Region (o2 BW/Bayern, Fachhandel BW/Bayern)
