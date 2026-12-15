@@ -1,2 +1,2 @@
-export
-Phase 0 (Freigabe Diego 15.12.2026): Produktivstand nur lesend erfassen, verschlüsselt für die Prüfsitzung. Keine Veröffentlichung.
+export-2
+Phase 0 (Freigabe Diego 15.12.2026): zweiter, gezielter Lauf – nur Programmcode der Produktivinstanz, präzisere Schwärzung, parallele Abrufe. Nur lesend, keine Veröffentlichung.

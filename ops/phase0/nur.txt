@@ -1,0 +1,1 @@
+_hetec-live,_hetec-sales,hetec-sales,fachhandel,api,admin,netzdiagnose,wobis-test,gutschein,smart-scan

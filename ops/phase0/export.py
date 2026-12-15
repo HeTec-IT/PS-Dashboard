@@ -55,6 +55,9 @@ def liste(pfad):
             except ftplib.error_perm: pass
     return erg
 
+NUR = [x.strip().strip('/') for x in os.environ.get('P0_NUR', '').split(',') if x.strip()]
+oberverzeichnisse = []
+
 def gehe(pfad, sensibel_vorfahr=None):
     global eintraege
     if eintraege > MAX_ENTRIES or time.time() - T0 > 900: return
@@ -65,6 +68,8 @@ def gehe(pfad, sensibel_vorfahr=None):
         voll = posixpath.join(pfad, name)
         typ = facts.get('type', '')
         if typ == 'dir':
+            if pfad == '/': oberverzeichnisse.append(name if not SENSIBEL.search(name) else '(geschützter Ordner)')
+            if pfad == '/' and NUR and name not in NUR: continue
             sens = sensibel_vorfahr or (voll if SENSIBEL.search(name) else None)
             gehe(voll, sens)
             continue
@@ -92,30 +97,41 @@ SCHWAERZE = [
 geheim = [g for g in (PW, DBPW, USER) if g and len(g) >= 4]
 
 uebernommen = []; geschwaerzt = []
-for voll, groesse, mod in dateien:
-    ziel = OUT + '/server' + voll
-    os.makedirs(os.path.dirname(ziel), exist_ok=True)
-    buf = bytearray()
+ftp.quit()
+import threading, concurrent.futures as cf
+lokal = threading.local()
+def hole(voll):
     for versuch in range(3):
         try:
-            buf = bytearray(); ftp.retrbinary('RETR ' + voll, buf.extend); break
-        except (ftplib.error_temp, OSError, EOFError, socket.timeout):
-            try: ftp.close()
+            if not getattr(lokal, 'f', None): lokal.f = verbinde()
+            b = bytearray(); lokal.f.retrbinary('RETR ' + voll, b.extend); return bytes(b)
+        except (ftplib.error_temp, ftplib.error_perm, OSError, EOFError, socket.timeout):
+            try: lokal.f.close()
             except Exception: pass
-            time.sleep(2); ftp = verbinde()
-    else:
-        ausgelassen.append({'pfad': voll, 'grund': 'nicht lesbar'}); continue
-    roh = bytes(buf); sha = hashlib.sha256(roh).hexdigest()
-    text = roh.decode('utf-8', errors='surrogateescape')
+            lokal.f = None; time.sleep(2)
+    return None
+def verarbeite(eintrag):
+    voll, groesse, mod = eintrag
+    roh = hole(voll)
+    if roh is None: return ('aus', {'pfad': voll, 'grund': 'nicht lesbar'})
+    sha = hashlib.sha256(roh).hexdigest(); text = roh.decode('utf-8', errors='surrogateescape')
     if voll.lower().endswith('.json') and any(p.search(text) for p in PII):
-        ausgelassen.append({'pfad': voll, 'grund': 'JSON mit möglichen personenbezogenen Daten – nicht übernommen', 'bytes': groesse}); continue
+        return ('aus', {'pfad': voll, 'grund': 'JSON mit möglichen personenbezogenen Daten – nicht übernommen', 'bytes': groesse})
     neu = text
-    for rx, ers in SCHWAERZE: neu = rx.sub(ers, neu)
+    konfig = bool(re.search(r'(/config/|config[^/]*\.php$|geheim|secret|\.env$|\.ini$|\.htaccess$)', voll, re.I))
+    for i, (rx, ers) in enumerate(SCHWAERZE):
+        if i == 0 and not konfig: continue
+        neu = rx.sub(ers, neu)
     for g in geheim: neu = neu.replace(g, '<entfernt>')
-    if neu != text: geschwaerzt.append(voll)
+    ziel = OUT + '/server' + voll; os.makedirs(os.path.dirname(ziel), exist_ok=True)
     with open(ziel, 'wb') as fh: fh.write(neu.encode('utf-8', errors='surrogateescape'))
-    uebernommen.append({'pfad': voll, 'bytes': groesse, 'geaendert': mod, 'sha256_server': sha, 'geschwaerzt': neu != text})
-ftp.quit()
+    return ('ok', {'pfad': voll, 'bytes': groesse, 'geaendert': mod, 'sha256_server': sha, 'geschwaerzt': neu != text})
+with cf.ThreadPoolExecutor(max_workers=int(os.environ.get('P0_PARALLEL', '4'))) as ex:
+    for art, d in ex.map(verarbeite, dateien):
+        if art == 'ok':
+            uebernommen.append(d)
+            if d['geschwaerzt']: geschwaerzt.append(d['pfad'])
+        else: ausgelassen.append(d)
 
 # HTTP-Kopfzeilen nur für statische Dateien und eine feste Liste ungefährlicher Adressen (GET ohne Anmeldung, keine PHP-Endpunkte außer Health/Netz)
 def kopf(url, methode='HEAD'):
@@ -137,7 +153,7 @@ for p in ['/api/health', '/api/platform/o2/netz', '/api/platform/fh/netz', '/api
     heads['GET ' + p] = kopf(SITE + p, 'GET')
 
 json.dump({'zeit': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'host': 'DomainFactory (FTPS, nur lesend)',
-           'eintraege_durchsucht': eintraege, 'uebernommen': uebernommen, 'ausgelassen': ausgelassen, 'geschwaerzt': geschwaerzt,
+           'eintraege_durchsucht': eintraege, 'oberverzeichnisse': sorted(oberverzeichnisse), 'uebernommen': uebernommen, 'ausgelassen': ausgelassen, 'geschwaerzt': geschwaerzt,
            'zusammenfassung': {k: {'dateien': v[0], 'bytes': v[1]} for k, v in sorted(stats.items())}},
           open(OUT + '/inventar.json', 'w'), ensure_ascii=False, indent=1)
 json.dump(heads, open(OUT + '/http-kopfzeilen.json', 'w'), ensure_ascii=False, indent=1)

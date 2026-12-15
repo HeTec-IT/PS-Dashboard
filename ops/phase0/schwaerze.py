@@ -17,7 +17,10 @@ for wurzel, _, namen in os.walk(sys.argv[1]):
             if any(g.encode() in roh for g in geheim): os.remove(p)
             continue
         t = roh.decode('utf-8', errors='surrogateescape'); neu = t
-        for rx, ers in REGELN: neu = rx.sub(ers, neu)
+        konfig = bool(re.search(r'(/config/|config[^/]*\.php$|geheim|secret|\.env$|\.ini$|\.htaccess$|live-config|sales-deploy)', p, re.I))
+        for i, (rx, ers) in enumerate(REGELN):
+            if i == 0 and not konfig: continue
+            neu = rx.sub(ers, neu)
         for g in geheim: neu = neu.replace(g, '<entfernt>')
         if neu != t:
             n += 1; open(p, 'wb').write(neu.encode('utf-8', errors='surrogateescape'))
