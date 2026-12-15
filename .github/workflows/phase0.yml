@@ -1,0 +1,64 @@
+# HeTec Sales – Phase 0 Sicherheitsprüfung (Freigabe Diego 15.12.2026): Produktivstand NUR LESEND erfassen.
+# Lädt per FTPS ausschließlich Programmdateien (keine Dokumente, Bilder, SQL, Logs, Daten-Ordner), schwärzt Zugangsdaten,
+# entschlüsselt die bestehenden Bereitstellungspakete (hetec-sales, wobis, wobistest) und verschlüsselt alles neu
+# ausschließlich für den öffentlichen Schlüssel ops/phase0/empfaenger-pub.pem.
+# Kein Upload, keine Änderung auf dem Server, keine Datenbank, kein Power Automate, kein Klartext im Repository oder Protokoll.
+# Auslöser: Änderung an ops/phase0/auftrag.txt.
+name: HeTec-Sales-Phase0
+on:
+  push:
+    branches: ['ops/phase0-sicherheit']
+    paths: ['ops/phase0/auftrag.txt']
+permissions:
+  contents: write
+concurrency: { group: phase0, cancel-in-progress: false }
+jobs:
+  export:
+    if: github.repository == 'HeTec-IT/PS-Dashboard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pakete entschlüsseln (nur im Runner)
+        run: |
+          set +x; umask 077; mkdir -p /tmp/p0/out/pakete /tmp/p0/enc; : > /tmp/p0/schritte
+          export KDF="${FTP_PASSWORD}|${DB_PASSWORD}|hetec-paket-v1"
+          for b in hetec-sales wobis wobistest; do
+            git fetch -q --depth 1 origin "ops/$b" 2>/dev/null || { echo "$b: Branch fehlt" >> /tmp/p0/schritte; continue; }
+            d=/tmp/p0/enc/$b; mkdir -p $d
+            for f in paket.enc paket.key.enc runner-priv.enc; do git show "FETCH_HEAD:ops/$b/$f" > $d/$f 2>/dev/null || rm -f $d/$f; done
+            [ -s $d/runner-priv.enc ] || git show "origin/ops/wobis:ops/wobis/runner-priv.enc" > $d/runner-priv.enc 2>/dev/null || true
+            if [ ! -s $d/runner-priv.enc ]; then git fetch -q --depth 1 origin ops/wobis && git show FETCH_HEAD:ops/wobis/runner-priv.enc > $d/runner-priv.enc 2>/dev/null || true; fi
+            ok=1
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 -pass env:KDF -in $d/runner-priv.enc -out $d/priv.pem 2>/dev/null || ok=0
+            [ $ok = 1 ] && openssl pkeyutl -decrypt -inkey $d/priv.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in $d/paket.key.enc -out $d/k.bin 2>/dev/null || ok=0
+            [ $ok = 1 ] && openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -md sha256 -pass file:$d/k.bin -in $d/paket.enc -out $d/paket.tgz 2>/dev/null || ok=0
+            if [ $ok = 1 ]; then mkdir -p /tmp/p0/out/pakete/$b && tar -xzf $d/paket.tgz -C /tmp/p0/out/pakete/$b && echo "$b: entschlüsselt" >> /tmp/p0/schritte; else echo "$b: nicht entschlüsselbar" >> /tmp/p0/schritte; fi
+            shred -u $d/priv.pem $d/k.bin $d/paket.tgz 2>/dev/null || true
+          done
+          python3 -I ops/phase0/schwaerze.py /tmp/p0/out/pakete >> /tmp/p0/schritte 2>&1 || { echo "pakete: Schwärzung fehlgeschlagen, Pakete entfernt" >> /tmp/p0/schritte; rm -rf /tmp/p0/out/pakete; }
+      - name: Produktivstand lesen (FTPS, nur lesend)
+        run: |
+          set +x; umask 077
+          python3 -I ops/phase0/export.py >> /tmp/p0/schritte 2>/tmp/p0/fehler || { echo "export: fehlgeschlagen ($(tail -c 300 /tmp/p0/fehler | tr -d '\n' | sed "s/${FTP_PASSWORD:-xxxx}/***/g" | cut -c1-200))" >> /tmp/p0/schritte; }
+      - name: Verschlüsseln und ablegen
+        if: always()
+        run: |
+          set +x; umask 077
+          cp /tmp/p0/schritte /tmp/p0/out/schritte.txt 2>/dev/null || true
+          tar -czf /tmp/p0/ergebnis.tgz -C /tmp/p0/out .
+          for g in "$FTP_PASSWORD" "$DB_PASSWORD"; do [ -n "$g" ] && tar -xzOf /tmp/p0/ergebnis.tgz | grep -aqF -- "$g" && { echo "Secret im Ergebnis – Abbruch"; exit 1; }; done
+          openssl rand -out /tmp/p0/n.bin 32
+          openssl enc -aes-256-cbc -pbkdf2 -iter 10000 -md sha256 -salt -pass file:/tmp/p0/n.bin -in /tmp/p0/ergebnis.tgz -out ops/phase0/ergebnis-${GITHUB_RUN_ID}.enc
+          openssl pkeyutl -encrypt -pubin -inkey ops/phase0/empfaenger-pub.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in /tmp/p0/n.bin -out ops/phase0/ergebnis-${GITHUB_RUN_ID}.key.enc
+          shred -u /tmp/p0/n.bin
+          G=$(stat -c %s ops/phase0/ergebnis-${GITHUB_RUN_ID}.enc)
+          if [ "$G" -gt 90000000 ]; then split -b 80m -d ops/phase0/ergebnis-${GITHUB_RUN_ID}.enc ops/phase0/ergebnis-${GITHUB_RUN_ID}.enc.teil-; rm ops/phase0/ergebnis-${GITHUB_RUN_ID}.enc; fi
+          { printf '{"lauf":"%s","zeit":"%s","bytes":%s,"schritte":[' "$GITHUB_RUN_ID" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$G"; sed 's/"//g; s/.*/"&"/' /tmp/p0/schritte | sed "s/[^ -~äöüÄÖÜß–]//g" | grep -o '^"[^"]*"' | cut -c1-200 | paste -sd,; printf ']}\n'; } > ops/phase0/status.json
+          rm -rf /tmp/p0
+          git config user.name "hetec-sales-phase0"; git config user.email "actions@users.noreply.github.com"
+          git add ops/phase0/ergebnis-* ops/phase0/status.json && git commit -q -m "Phase 0: Ergebnis verschlüsselt ${GITHUB_RUN_ID}" && git pull -q --rebase && git push -q

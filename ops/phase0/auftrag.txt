@@ -1,0 +1,2 @@
+export
+Phase 0 (Freigabe Diego 15.12.2026): Produktivstand nur lesend erfassen, verschlüsselt für die Prüfsitzung. Keine Veröffentlichung.
