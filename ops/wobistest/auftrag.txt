@@ -1,2 +1,2 @@
-diagnose
-Nur lesende Statusabfrage (2), keine Aenderung
+bereitstellen
+Testumgebung /wobis-test/ aktualisieren: Sperre sofort aktiv (15.12.2026) – Produktivumgebung bleibt unveraendert
