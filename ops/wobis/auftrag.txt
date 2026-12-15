@@ -1,2 +1,2 @@
 bereitstellen
-Produktiv 15.12.2026 (Freigabe Diego): Benutzerverwaltung – Positionen, Bereich + Hauptstandort, Standortwechsel je Region (o2 BW/Bayern, Fachhandel BW/Bayern)
+Produktiv 15.12.2026 (Freigabe Diego): Datenschutz im öffentlichen Code – keine Namen, Postfächer, Ablage-Links; Adressen erst nach Anmeldung vom Server
