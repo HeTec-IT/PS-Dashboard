@@ -1,2 +1,2 @@
 bereitstellen
-Produktiv 15.12.2026 (Freigabe Diego 10:27 „gleich live“): Interne Rufnummernmitnahme mit Unterschrift; neues Formular ablegen ohne Netznachweis
+Produktiv 15.12.2026 (Freigabe Diego ~11:05): QR-Download der Rufnummernmitnahme – kein Bereichswechsel im Download-Modus
