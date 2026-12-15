@@ -6,9 +6,9 @@
  },
  "zielgruppe": "bestandskunden",
  "monate": 24,
- "geprueft": "14.12.2026",
- "stand": "14.12.2026 03:30",
- "geaendertAm": "11.12.2026",
+ "geprueft": "15.12.2026",
+ "stand": "15.12.2026 09:43",
+ "geaendertAm": "15.12.2026",
  "geraete": [
   {
    "id": "451032026500",
@@ -23,7 +23,7 @@
    "uvp": 487,
    "bild": "bilder/google-pixel-10a.webp",
    "url": "https://www.o2online.de/e-shop/google/google-pixel-10a-128gb-obsidian-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
-   "beliebt": 87,
+   "beliebt": 86,
    "profil": {
     "kamera": 5,
     "akku": 4,
@@ -48,7 +48,7 @@
    "uvp": 703,
    "bild": "bilder/google-pixel-10.webp",
    "url": "https://www.o2online.de/e-shop/google/google-pixel-10-128gb-obsidian-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
-   "beliebt": 70,
+   "beliebt": 69,
    "profil": {
     "kamera": 5,
     "akku": 3,
@@ -98,7 +98,7 @@
    "uvp": 973,
    "bild": "bilder/google-pixel-10-pro.webp",
    "url": "https://www.o2online.de/e-shop/google/google-pixel-10-pro-128gb-obsidian-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
-   "beliebt": 52,
+   "beliebt": 51,
    "profil": {
     "kamera": 5,
     "akku": 3,
@@ -486,31 +486,6 @@
    }
   },
   {
-   "id": "451009086100",
-   "marke": "Samsung",
-   "modell": "Galaxy S24 Ultra",
-   "name": "Samsung Galaxy S24 Ultra",
-   "speicher": "256 GB",
-   "speicherGb": 256,
-   "preis": 1081,
-   "rate": 45,
-   "anzahlung": 1,
-   "uvp": 1081,
-   "bild": "bilder/samsung-galaxy-s24-ultra.webp",
-   "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s24-ultra-256gb-titanium-black-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
-   "beliebt": 43,
-   "profil": {
-    "kamera": 5,
-    "akku": 4,
-    "bedienung": 4,
-    "preisleistung": 3,
-    "leistung": 5,
-    "schnellladen": false,
-    "gross": true,
-    "kompakt": false
-   }
-  },
-  {
    "id": "451009099000",
    "marke": "Samsung",
    "modell": "Galaxy S25 Ultra",
@@ -524,6 +499,31 @@
    "bild": "bilder/samsung-galaxy-s25-ultra.webp",
    "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s25-ultra-256gb-titanium-gray-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 32,
+   "profil": {
+    "kamera": 5,
+    "akku": 4,
+    "bedienung": 4,
+    "preisleistung": 3,
+    "leistung": 5,
+    "schnellladen": false,
+    "gross": true,
+    "kompakt": false
+   }
+  },
+  {
+   "id": "451009086100",
+   "marke": "Samsung",
+   "modell": "Galaxy S24 Ultra",
+   "name": "Samsung Galaxy S24 Ultra",
+   "speicher": "256 GB",
+   "speicherGb": 256,
+   "preis": 1081,
+   "rate": 45,
+   "anzahlung": 1,
+   "uvp": 1081,
+   "bild": "bilder/samsung-galaxy-s24-ultra.webp",
+   "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s24-ultra-256gb-titanium-black-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+   "beliebt": 43,
    "profil": {
     "kamera": 5,
     "akku": 4,
@@ -673,7 +673,7 @@
    "uvp": 253,
    "bild": "bilder/xiaomi-redmi-17.webp",
    "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-17-128gb-blue-5g-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
-   "beliebt": 78,
+   "beliebt": 77,
    "profil": {
     "kamera": 3,
     "akku": 5,
@@ -698,7 +698,7 @@
    "uvp": 349,
    "bild": "bilder/xiaomi-redmi-note-17.webp",
    "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-note-17-128gb-purple-5g-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
-   "beliebt": 75,
+   "beliebt": 74,
    "profil": {
     "kamera": 3,
     "akku": 5,
@@ -723,7 +723,7 @@
    "uvp": 361,
    "bild": "bilder/xiaomi-redmi-note-15-pro.webp",
    "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-note-15-pro-256gb-schwarz-5g-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
-   "beliebt": 79,
+   "beliebt": 78,
    "profil": {
     "kamera": 3,
     "akku": 5,
@@ -748,7 +748,7 @@
    "uvp": 445,
    "bild": "bilder/xiaomi-redmi-note-17-pro.webp",
    "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-note-17-pro-256gb-black-5g-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
-   "beliebt": 77,
+   "beliebt": 76,
    "profil": {
     "kamera": 3,
     "akku": 5,
@@ -773,7 +773,7 @@
    "uvp": 571,
    "bild": "bilder/xiaomi-redmi-note-17-pro-max.webp",
    "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-note-17-pro-max-256gb-black-5g-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
-   "beliebt": 76,
+   "beliebt": 75,
    "profil": {
     "kamera": 5,
     "akku": 5,
@@ -798,7 +798,7 @@
    "uvp": 685,
    "bild": "bilder/xiaomi-xiaomi-17t.webp",
    "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-17t-256gb-schwarz-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
-   "beliebt": 69,
+   "beliebt": 68,
    "profil": {
     "kamera": 4,
     "akku": 5,
@@ -823,7 +823,7 @@
    "uvp": 889,
    "bild": "bilder/xiaomi-xiaomi-17t-pro.webp",
    "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-17t-pro-512gb-violett-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
-   "beliebt": 68,
+   "beliebt": 67,
    "profil": {
     "kamera": 5,
     "akku": 5,
@@ -848,7 +848,7 @@
    "uvp": 907,
    "bild": "bilder/xiaomi-xiaomi-17.webp",
    "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-17-512gb-schwarz-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
-   "beliebt": 64,
+   "beliebt": 63,
    "profil": {
     "kamera": 4,
     "akku": 5,
@@ -873,7 +873,7 @@
    "uvp": 1261,
    "bild": "bilder/xiaomi-xiaomi-17-ultra.webp",
    "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-17-ultra-512gb-schwarz-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
-   "beliebt": 63,
+   "beliebt": 62,
    "profil": {
     "kamera": 5,
     "akku": 5,
@@ -898,7 +898,7 @@
    "uvp": 1357,
    "bild": "bilder/xiaomi-xiaomi-18-pro.webp",
    "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-18-pro-256gb-velvet-red-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
-   "beliebt": 58,
+   "beliebt": 57,
    "profil": {
     "kamera": 5,
     "akku": 5,
@@ -923,7 +923,7 @@
    "uvp": 1531,
    "bild": "bilder/xiaomi-xiaomi-18-pro-max.webp",
    "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-18-pro-max-256gb-schwarz-bk-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
-   "beliebt": 60,
+   "beliebt": 59,
    "profil": {
     "kamera": 5,
     "akku": 5,
