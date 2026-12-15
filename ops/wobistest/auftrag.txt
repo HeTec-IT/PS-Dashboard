@@ -1,2 +1,2 @@
 bereitstellen
-Testumgebung /wobis-test/ aktualisieren: Sperre sofort aktiv (15.12.2026) – Produktivumgebung bleibt unveraendert
+Testumgebung /wobis-test/: Kundenbereiche getrennt, Modul Geparkte Beratungen (15.12.2026) – Produktivumgebung bleibt unveraendert

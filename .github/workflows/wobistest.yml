@@ -2,7 +2,7 @@
 # Legt ausschließlich die neuen Ordner /wobis-test/ und /_hetec-wobis/ an. Keine bestehende Datei, keine Datenbank, keine
 # Konfiguration wird verändert. Vorher verschlüsselte Rücksicherung und Abdruck der Produktivumgebung; nachher muss der
 # Abdruck identisch sein, sonst wird die Testumgebung wieder entfernt. Programmcode liegt nur verschlüsselt im Repository.
-# Auslöser: Änderung an ops/wobistest/auftrag.txt (erste Zeile: "bereitstellen", "entfernen" oder "diagnose" = nur lesende Statusabfrage).
+# Auslöser: Änderung an ops/wobistest/auftrag.txt (erste Zeile: "bereitstellen", "entfernen", "zurueck" = Stand vor dem Umbau vom 15.12.2026 wiederherstellen, oder "diagnose" = nur lesende Statusabfrage).
 name: HeTec-Sales-Wobis-Testumgebung
 on:
   push:
@@ -26,9 +26,12 @@ jobs:
         id: a
         run: |
           M="$(head -n 1 ops/wobistest/auftrag.txt | tr -d '[:space:]')"
-          case "$M" in bereitstellen|entfernen|diagnose) echo "modus=$M" >> "$GITHUB_OUTPUT" ;; *) echo "Unbekannter Auftrag"; exit 1 ;; esac
+          case "$M" in bereitstellen|entfernen|diagnose) echo "modus=$M" >> "$GITHUB_OUTPUT"; echo "paket=paket" >> "$GITHUB_OUTPUT" ;;
+            zurueck) echo "modus=bereitstellen" >> "$GITHUB_OUTPUT"; echo "paket=paket-vor-umbau" >> "$GITHUB_OUTPUT" ;; *) echo "Unbekannter Auftrag"; exit 1 ;; esac
       - name: Paket entschlüsseln
         if: steps.a.outputs.modus != 'diagnose'
+        env:
+          WT_PAKET: ${{ steps.a.outputs.paket }}
         run: bash ops/wobistest/umgebung.sh entschluesseln > /dev/null 2>&1
       - name: Prüfen und Rücksicherung
         if: steps.a.outputs.modus == 'bereitstellen'

@@ -10,6 +10,7 @@ WT="${WT_DIR:-ops/wobistest}"; SCHL="${WT_SCHLUESSEL:-ops/wobis}"; AP="${WT_ARBE
 HOST="${WT_FTP_HOST:-sxb1plzcpnl508182.prod.sxb1.secureserver.net}"; PORT="${WT_FTP_PORT:-21}"
 SITE="${WT_SITE:-https://ps.hetec-gmbh.de}"; APP="${WT_APP:-o2}"; TAPP="${WT_TESTAPP:-sales-test}"
 STATUS="$WT/status.json"; LAUF="${GITHUB_RUN_ID:-lokal}"; KENNUNG="HeTec Sales Testumgebung wobis-test"
+PAKET="${WT_PAKET:-paket}"   # paket = aktueller Stand; paket-vor-umbau = Stand vor dem Umbau (Rückweg)
 umask 077; mkdir -p "$AP"
 NETRC="$AP/netrc"; printf 'machine %s login %s password %s\n' "$HOST" "${FTP_USERNAME:-}" "${FTP_PASSWORD:-}" > "$NETRC"
 FTP=(curl -sS --ssl-reqd --ftp-pasv --netrc-file "$NETRC" --connect-timeout 25 --max-time 180)
@@ -76,8 +77,8 @@ entschluesseln)
   : > "$AP/schritte"
   export KDF="${FTP_PASSWORD:-}|${DB_PASSWORD:-}|hetec-paket-v1"
   openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 -pass env:KDF -in "$SCHL/runner-priv.enc" -out "$AP/priv.pem" 2>/dev/null || { merke "schluessel" "nicht lesbar"; ende "fehler"; }
-  openssl pkeyutl -decrypt -inkey "$AP/priv.pem" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in "$WT/paket.key.enc" -out "$AP/k.bin" 2>/dev/null \
-    && openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -md sha256 -pass "file:$AP/k.bin" -in "$WT/paket.enc" -out "$AP/paket.tgz" 2>/dev/null \
+  openssl pkeyutl -decrypt -inkey "$AP/priv.pem" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in "$WT/$PAKET.key.enc" -out "$AP/k.bin" 2>/dev/null \
+    && openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -md sha256 -pass "file:$AP/k.bin" -in "$WT/$PAKET.enc" -out "$AP/paket.tgz" 2>/dev/null \
     && tar -xzf "$AP/paket.tgz" -C "$AP" || { rm -f "$AP/priv.pem" "$AP/k.bin"; merke "paket" "nicht lesbar"; ende "fehler"; }
   shred -u "$AP/priv.pem" "$AP/k.bin" "$AP/paket.tgz" 2>/dev/null; rm -f "$AP/priv.pem" "$AP/k.bin" "$AP/paket.tgz"
   # Sicherheitsnetz: das Paket darf ausschließlich Pfade der zwei neuen Ordner enthalten
@@ -141,6 +142,9 @@ bereitstellen)
   case "$r" in "302 "*"/api/auth/login?return=%2Fwobis-test%2Fapi%2Fauth%2Flogin"*) pr "anmeldung-nur-ueber-bestehende-microsoft-anmeldung" 1 ;; *) pr "anmeldung-nur-ueber-bestehende-microsoft-anmeldung" 0 ;; esac
   X=1; for u in "/_hetec-wobis/config/config.php" "/_hetec-wobis/src/Api.php" "/_hetec-wobis/kennung.txt" "$T/_hetec-wobis/src/Api.php" "$T/admin/" "$T/_hetec-sales/config/config-o2.php"; do c="$(web "$u")"; [ "$c" = "403" ] || [ "$c" = "404" ] || X=0; done; pr "programm-und-konfiguration-von-aussen-gesperrt" $X
   c="$(web "$T/")"; [ "$c" = "200" ] && grep -qi '<html' "$AP/antwort" && pr "oberflaeche" 1 || pr "oberflaeche" 0
+  if [ -f "$AP/paket/dateien/wobis-test/index.html" ]; then [ "$(sha256sum < "$AP/antwort" | cut -d' ' -f1)" = "$(sha256sum < "$AP/paket/dateien/wobis-test/index.html" | cut -d' ' -f1)" ] && pr "eigene-startdatei-der-testumgebung" 1 || pr "eigene-startdatei-der-testumgebung" 0; fi
+  if [ -s "$AP/paket/basis.txt" ]; then G=1; while read -r u h; do web "$u" >/dev/null; [ "$(sha256sum < "$AP/antwort" | cut -d' ' -f1)" = "$h" ] || G=0; done < "$AP/paket/basis.txt"
+    if [ "$G" = "1" ]; then merke "grundlage" "eigene Startdateien beruhen auf dem aktuellen Produktivstand"; else merke "grundlage" "Hinweis: Produktiv-Startdatei wurde seit der Vorlage geändert – Testumgebung beruht auf dem Stand der Vorlage"; fi; fi
   c="$(web "$T/hetec-config.js?p=$RANDOM")"; [ "$c" = "200" ] && grep -q '"api":"/wobis-test/api"' "$AP/antwort" && grep -q "\"defaultApp\":\"$TAPP\"" "$AP/antwort" && pr "eigene-schnittstelle-und-test-mandant" 1 || pr "eigene-schnittstelle-und-test-mandant" 0
   c="$(web "$T/hetec-sales/shell.js?p=$RANDOM")"; [ "$c" = "200" ] && grep -q 'Geschützter Bereich' "$AP/antwort" && pr "sperrmeldung" 1 || pr "sperrmeldung" 0
   # Produktivumgebung: gesund und unverändert (sofort und nach Ablauf eines möglichen Programm-Zwischenspeichers)
