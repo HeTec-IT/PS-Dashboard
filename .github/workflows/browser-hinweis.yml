@@ -1,0 +1,48 @@
+# HeTec Sales – Browser-Hinweis (nur Information, keine Sperre) bereitstellen bzw. zurücknehmen (Freigabe Diego, 15.12.2026).
+# Tauscht nur hetec-sales/shell.js und fachhandel/hetec-sales/shell.js aus – nach Abgleich mit dem erwarteten Serverstand,
+# Syntaxprüfung und verschlüsselter Sicherung; bei fehlgeschlagener Nachprüfung automatisch zurück.
+# Keine Datenbank, keine Konfiguration, keine Service Worker. Programmcode liegt nur verschlüsselt im Repository.
+# Auslöser: Änderung an ops/browser-hinweis/auftrag.txt (erste Zeile: "bereitstellen" oder "zurueck").
+name: HeTec-Sales-Browser-Hinweis
+on:
+  push:
+    branches: ['ops/browser-hinweis']
+    paths: ['ops/browser-hinweis/auftrag.txt']
+permissions:
+  contents: write
+concurrency: { group: hetec-sales, cancel-in-progress: false }
+jobs:
+  hinweis:
+    if: github.repository == 'HeTec-IT/PS-Dashboard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      WB_DIR: ops/browser-hinweis
+    steps:
+      - uses: actions/checkout@v4
+      - name: Auftrag lesen
+        id: a
+        run: |
+          M="$(head -n 1 ops/browser-hinweis/auftrag.txt | tr -d '[:space:]')"
+          case "$M" in bereitstellen|zurueck) echo "modus=$M" >> "$GITHUB_OUTPUT" ;; *) echo "Unbekannter Auftrag"; exit 1 ;; esac
+      - name: Paket entschlüsseln
+        run: bash ops/browser-hinweis/deploy.sh entschluesseln ${{ steps.a.outputs.modus }} > /dev/null 2>&1
+      - name: Prüfen und sichern
+        if: steps.a.outputs.modus == 'bereitstellen'
+        run: |
+          bash ops/browser-hinweis/deploy.sh pruefen > /dev/null 2>&1
+          git config user.name "hetec-sales-browser-hinweis"; git config user.email "actions@users.noreply.github.com"
+          git add ops/browser-hinweis/sicherung-* 2>/dev/null && git commit -q -m "Browser-Hinweis: Sicherung ${GITHUB_RUN_ID}" && git push -q || true
+      - name: Austauschen und nachprüfen
+        run: bash ops/browser-hinweis/deploy.sh ${{ steps.a.outputs.modus == 'zurueck' && 'zurueck' || 'hochladen' }} > /dev/null 2>&1
+      - name: Status ablegen (ohne Geheimnisse)
+        if: always()
+        run: |
+          rm -rf /tmp/wb
+          test -f ops/browser-hinweis/status.json || echo '{"gesamt":"fehler","schritte":[{"schritt":"status","ergebnis":"fehlt"}]}' > ops/browser-hinweis/status.json
+          git config user.name "hetec-sales-browser-hinweis"; git config user.email "actions@users.noreply.github.com"
+          git add ops/browser-hinweis/status.json && git commit -q -m "Browser-Hinweis: Status ${GITHUB_RUN_ID}" && git pull -q --rebase && git push -q
+          grep -q '"gesamt":"ok"' ops/browser-hinweis/status.json
