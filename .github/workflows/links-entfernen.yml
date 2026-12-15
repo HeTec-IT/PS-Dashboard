@@ -1,0 +1,48 @@
+# HeTec Sales – alte GitHub-Verknüpfungen (Freunde werben Freunde, Aktionsmappe) aus Pencil Selling entfernen bzw. zurücknehmen (Freigabe Diego, 15.12.2026).
+# Tauscht nur index.html (o2) und fachhandel/index.html aus – nach Abgleich mit dem erwarteten Serverstand und verschlüsselter Sicherung;
+# bei fehlgeschlagener Nachprüfung automatisch zurück. Keine Datenbank, keine Konfiguration, keine Service Worker.
+# Programmcode liegt nur verschlüsselt im Repository.
+# Auslöser: Änderung an ops/links-entfernen/auftrag.txt (erste Zeile: "bereitstellen" oder "zurueck").
+name: HeTec-Sales-Links-entfernen
+on:
+  push:
+    branches: ['ops/links-entfernen']
+    paths: ['ops/links-entfernen/auftrag.txt']
+permissions:
+  contents: write
+concurrency: { group: hetec-sales, cancel-in-progress: false }
+jobs:
+  links:
+    if: github.repository == 'HeTec-IT/PS-Dashboard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      WB_DIR: ops/links-entfernen
+    steps:
+      - uses: actions/checkout@v4
+      - name: Auftrag lesen
+        id: a
+        run: |
+          M="$(head -n 1 ops/links-entfernen/auftrag.txt | tr -d '[:space:]')"
+          case "$M" in bereitstellen|zurueck) echo "modus=$M" >> "$GITHUB_OUTPUT" ;; *) echo "Unbekannter Auftrag"; exit 1 ;; esac
+      - name: Paket entschlüsseln
+        run: bash ops/links-entfernen/deploy.sh entschluesseln ${{ steps.a.outputs.modus }} > /dev/null 2>&1
+      - name: Prüfen und sichern
+        if: steps.a.outputs.modus == 'bereitstellen'
+        run: |
+          bash ops/links-entfernen/deploy.sh pruefen > /dev/null 2>&1
+          git config user.name "hetec-sales-links-entfernen"; git config user.email "actions@users.noreply.github.com"
+          git add ops/links-entfernen/sicherung-* 2>/dev/null && git commit -q -m "Links-entfernen: Sicherung ${GITHUB_RUN_ID}" && git push -q || true
+      - name: Austauschen und nachprüfen
+        run: bash ops/links-entfernen/deploy.sh ${{ steps.a.outputs.modus == 'zurueck' && 'zurueck' || 'hochladen' }} > /dev/null 2>&1
+      - name: Status ablegen (ohne Geheimnisse)
+        if: always()
+        run: |
+          rm -rf /tmp/wb
+          test -f ops/links-entfernen/status.json || echo '{"gesamt":"fehler","schritte":[{"schritt":"status","ergebnis":"fehlt"}]}' > ops/links-entfernen/status.json
+          git config user.name "hetec-sales-links-entfernen"; git config user.email "actions@users.noreply.github.com"
+          git add ops/links-entfernen/status.json && git commit -q -m "Links-entfernen: Status ${GITHUB_RUN_ID}" && git pull -q --rebase && git push -q
+          grep -q '"gesamt":"ok"' ops/links-entfernen/status.json
