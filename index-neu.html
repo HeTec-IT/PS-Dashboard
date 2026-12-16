@@ -1101,7 +1101,7 @@
          Bei neuer Version: APP_VERSION unten hochsetzen. Fertig.
          ══════════════════════════════════════════════════════════════════════ -->
     <script>
-    window.APP_VERSION = '56.0-beta.17';
+    window.APP_VERSION = '56.0-beta.18';
     // ── v55.20: gemeinsame Helfer (Flacker-Fix / Wiederherstellung) ─────────
     // Frist der automatischen Wiederherstellung: EIN Wert fuer Pruefung UND Anzeige.
     window.__PS_RESTORE_WINDOW_MS = 5 * 60 * 1000;
@@ -28873,6 +28873,93 @@ function buildMidpointPath(ctx, fp) {
   }
   ctx.lineTo(fp[fp.length - 1].x, fp[fp.length - 1].y);
 }
+// ── v56.0-beta.18: wartende (unsichtbare) Zeichenflächen ohne Dauerschleife ─────────────────────────────────
+// Ein gemeinsamer Größen-Beobachter meldet, wenn eine Fläche sichtbar wird (Seitenwechsel, Karte aufgeklappt).
+// Sicherheitsnetz für Fälle, die der Beobachter nicht sieht (z. B. Einblend-Animation mit Skalierung):
+// kurze begrenzte Bildfolge + langsame Nachschau, nur solange überhaupt etwas wartet.
+const __psRdWaiting = new Set();
+let __psRdObserver = null;
+let __psRdPoll = null;
+let __psRdBurst = 0;
+function psRedrawWaitClear(canvas) {
+  if (!canvas || !canvas.__rdWait) return;
+  canvas.__rdWait = null;
+  __psRdWaiting.delete(canvas);
+  try {
+    if (__psRdObserver) __psRdObserver.unobserve(canvas);
+  } catch (_) {}
+  if (!__psRdWaiting.size && __psRdPoll) {
+    clearInterval(__psRdPoll);
+    __psRdPoll = null;
+  }
+}
+function psRedrawFlush(canvas) {
+  const a = canvas && canvas.__rdWait;
+  if (!a) return true;
+  let w = 0,
+    h = 0;
+  try {
+    const r = canvas.getBoundingClientRect();
+    w = r.width || 0;
+    h = r.height || 0;
+  } catch (_) {}
+  if (w < 2 || h < 2) {
+    // aus dem Dokument entfernte Flächen nach 15 s vergessen (sonst blieben sie samt Strichen im Speicher)
+    if (!canvas.isConnected && Date.now() - a[3] > 15000) psRedrawWaitClear(canvas);
+    return false;
+  }
+  psRedrawWaitClear(canvas);
+  try {
+    redrawCanvas(canvas, a[0], a[1], a[2]);
+  } catch (e) {}
+  return true;
+}
+function psRedrawFlushAll() {
+  Array.from(__psRdWaiting).forEach(psRedrawFlush);
+}
+function psRedrawBurst() {
+  // begrenzte Bildfolge (höchstens ~0,7 s), eine einzige Kette für alle wartenden Flächen
+  if (__psRdBurst > 0) {
+    __psRdBurst = 40;
+    return;
+  }
+  __psRdBurst = 40;
+  const step = () => {
+    psRedrawFlushAll();
+    __psRdBurst--;
+    if (__psRdBurst > 0 && __psRdWaiting.size) requestAnimationFrame(step);else __psRdBurst = 0;
+  };
+  requestAnimationFrame(step);
+}
+function psRedrawWhenVisible(canvas, strokes, scaleFactor, key) {
+  const first = !canvas.__rdWait;
+  canvas.__rdWait = [strokes, scaleFactor, key, first ? Date.now() : canvas.__rdWait[3]];
+  if (!first) return;
+  __psRdWaiting.add(canvas);
+  if (typeof ResizeObserver !== 'undefined') {
+    if (!__psRdObserver) {
+      __psRdObserver = new ResizeObserver(entries => {
+        let offen = false;
+        entries.forEach(en => {
+          if (!psRedrawFlush(en.target)) {
+            const cr = en.contentRect;
+            if (cr && cr.width >= 2 && cr.height >= 2) offen = true; // Größe da, aber (noch) skaliert/animiert
+          }
+        });
+        if (offen) psRedrawBurst();
+      });
+    }
+    try {
+      __psRdObserver.observe(canvas);
+    } catch (_) {}
+  }
+  if (!__psRdPoll) {
+    __psRdPoll = setInterval(() => {
+      if (document.hidden) return;
+      psRedrawFlushAll();
+    }, typeof ResizeObserver !== 'undefined' ? 500 : 120);
+  }
+}
 const redrawCanvas = (canvas, strokes, scaleFactor = 1, key = '') => {
   if (!canvas) return;
   // === v46.0: NIE auf dem gerade live bezeichneten Canvas neu zeichnen ===
@@ -28900,13 +28987,13 @@ const redrawCanvas = (canvas, strokes, scaleFactor = 1, key = '') => {
     __rectH = r.height || 0;
   } catch (_) {}
   if (__rectW < 2 || __rectH < 2) {
-    requestAnimationFrame(() => {
-      try {
-        redrawCanvas(canvas, strokes, scaleFactor, key);
-      } catch (e) {}
-    });
+    // v56.0-beta.18: Zeichenfläche ist (noch) unsichtbar. Bisher startete JEDER Aufruf eine eigene Schleife, die in
+    // jedem Bild erneut versuchte zu zeichnen und nie endete – mehrere Tausend Aufrufe pro Sekunde und dauerhafte
+    // Bildberechnung auch im Leerlauf. Jetzt: letzten Stand merken und einmal zeichnen, sobald die Fläche sichtbar ist.
+    psRedrawWhenVisible(canvas, strokes, scaleFactor, key);
     return;
   }
+  psRedrawWaitClear(canvas); // sichtbar: ein wartender (älterer) Stand ist überholt
   if (key && key.startsWith('offer')) {
     const prevW = canvas.__rdW;
     const prevH = canvas.__rdH;
