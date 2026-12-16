@@ -1,0 +1,2 @@
+bereitstellen
+Produktiv 16.12.2026 (Auftrag Diego 21:29): Sicherheitsprüfung Teil 2 – Admin-Dashboard ohne feste Adresse, nicht benutzte Firebase-Schlüssel geleert, Verbindungstest o2 (3 Dateien)
