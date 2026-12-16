@@ -1,2 +1,2 @@
-export-5
-Leistungs-Patch Zeichenschleife (Freigabe Diego 16.12.2026, 19:47: Push des Branches ops/phase0-sicherheit): aktueller Programmstand der Produktivinstanz – nur lesend, keine Veroeffentlichung.
+export-6
+Anpassung Design Rechnungseinzahlung BKN/SHA und Checklisten (Auftrag Diego 17.12.2026, 00:05): aktueller Programmstand der Produktivinstanz – nur lesend, keine Veröffentlichung.
