@@ -1,0 +1,49 @@
+# HeTec Sales – Sicherheitsprüfung 16.12.2026, Teil 2 (Auftrag Diego 21:29: selbstständig umsetzen, was aus IT-Sicht richtig ist).
+# Bisheriges Admin-Dashboard: keine feste Administratoradresse und kein Name mehr im Programm (geschütztes Hauptkonto = Superadministrator-
+# Profil, Server maßgeblich; kein Schreibzugriff auf das eigene Profil bei der Anmeldung). Pencil Selling o2/Fachhandel und Admin: nicht
+# benutzte Firebase-Schlüssel geleert; Verbindungstest o2 auf eine kleine unkomprimierte Datei (keine Dekodierungs-Meldung mehr).
+# Nach Abgleich mit dem erwarteten Serverstand und verschlüsselter Sicherung; bei fehlgeschlagener Nachprüfung automatisch zurück.
+# Keine Datenbank, keine Konfiguration. Auslöser: Änderung an ops/haertung/auftrag.txt ("bereitstellen" oder "zurueck").
+name: HeTec-Sales-Haertung
+on:
+  push:
+    branches: ['ops/haertung']
+    paths: ['ops/haertung/auftrag.txt']
+permissions:
+  contents: write
+concurrency: { group: hetec-sales, cancel-in-progress: false }
+jobs:
+  patch:
+    if: github.repository == 'HeTec-IT/PS-Dashboard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      WB_DIR: ops/haertung
+    steps:
+      - uses: actions/checkout@v4
+      - name: Auftrag lesen
+        id: a
+        run: |
+          M="$(head -n 1 ops/haertung/auftrag.txt | tr -d '[:space:]')"
+          case "$M" in bereitstellen|zurueck) echo "modus=$M" >> "$GITHUB_OUTPUT" ;; *) echo "Unbekannter Auftrag"; exit 1 ;; esac
+      - name: Paket entschlüsseln
+        run: bash ops/haertung/deploy.sh entschluesseln ${{ steps.a.outputs.modus }} > /dev/null 2>&1
+      - name: Prüfen und sichern
+        if: steps.a.outputs.modus == 'bereitstellen'
+        run: |
+          bash ops/haertung/deploy.sh pruefen > /dev/null 2>&1
+          git config user.name "hetec-sales-haertung"; git config user.email "actions@users.noreply.github.com"
+          git add ops/haertung/sicherung-* 2>/dev/null && git commit -q -m "Haertung: Sicherung ${GITHUB_RUN_ID}" && git push -q || true
+      - name: Austauschen und nachprüfen
+        run: bash ops/haertung/deploy.sh ${{ steps.a.outputs.modus == 'zurueck' && 'zurueck' || 'hochladen' }} > /dev/null 2>&1
+      - name: Status ablegen (ohne Geheimnisse)
+        if: always()
+        run: |
+          rm -rf /tmp/wb
+          test -f ops/haertung/status.json || echo '{"gesamt":"fehler","schritte":[{"schritt":"status","ergebnis":"fehlt"}]}' > ops/haertung/status.json
+          git config user.name "hetec-sales-haertung"; git config user.email "actions@users.noreply.github.com"
+          git add ops/haertung/status.json && git commit -q -m "Haertung: Status ${GITHUB_RUN_ID}" && git pull -q --rebase && git push -q
+          grep -q '"gesamt":"ok"' ops/haertung/status.json
