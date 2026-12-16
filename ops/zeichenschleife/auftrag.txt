@@ -1,0 +1,2 @@
+bereitstellen
+Produktiv 16.12.2026 (Auftrag und Freigabe Diego 19:37/19:47): Leistungs-Patch Zeichenschleife – Pencil Selling o2 56.0-beta.18 und Fachhandel 57.13 (index.html, fachhandel/index.html, beide build-info.json)
