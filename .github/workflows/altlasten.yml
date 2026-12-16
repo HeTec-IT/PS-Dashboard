@@ -1,0 +1,49 @@
+# HeTec Sales – Sicherheitsprüfung 16.12.2026 (Auftrag und Freigabe Diego, 21:19): öffentlich erreichbare Altlasten schließen.
+# Sperrt eine alte Vorschau (zwei .htaccess), ersetzt eine nicht mehr benutzte Altdatei durch eine Weiterleitung und blendet die
+# PHP-Version der API aus (eine Zeile im Einstieg). Nach Abgleich mit dem erwarteten Serverstand und verschlüsselter Sicherung;
+# bei fehlgeschlagener Nachprüfung automatisch zurück. Keine Datenbank, keine Konfiguration mit Zugangsdaten, keine Programmlogik.
+# Pfade und Inhalte stehen nur im verschlüsselten Paket.
+# Auslöser: Änderung an ops/altlasten/auftrag.txt (erste Zeile: "bereitstellen" oder "zurueck").
+name: HeTec-Sales-Altlasten
+on:
+  push:
+    branches: ['ops/altlasten']
+    paths: ['ops/altlasten/auftrag.txt']
+permissions:
+  contents: write
+concurrency: { group: hetec-sales, cancel-in-progress: false }
+jobs:
+  patch:
+    if: github.repository == 'HeTec-IT/PS-Dashboard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      WB_DIR: ops/altlasten
+    steps:
+      - uses: actions/checkout@v4
+      - name: Auftrag lesen
+        id: a
+        run: |
+          M="$(head -n 1 ops/altlasten/auftrag.txt | tr -d '[:space:]')"
+          case "$M" in bereitstellen|zurueck) echo "modus=$M" >> "$GITHUB_OUTPUT" ;; *) echo "Unbekannter Auftrag"; exit 1 ;; esac
+      - name: Paket entschlüsseln
+        run: bash ops/altlasten/deploy.sh entschluesseln ${{ steps.a.outputs.modus }} > /dev/null 2>&1
+      - name: Prüfen und sichern
+        if: steps.a.outputs.modus == 'bereitstellen'
+        run: |
+          bash ops/altlasten/deploy.sh pruefen > /dev/null 2>&1
+          git config user.name "hetec-sales-altlasten"; git config user.email "actions@users.noreply.github.com"
+          git add ops/altlasten/sicherung-* 2>/dev/null && git commit -q -m "Altlasten: Sicherung ${GITHUB_RUN_ID}" && git push -q || true
+      - name: Austauschen und nachprüfen
+        run: bash ops/altlasten/deploy.sh ${{ steps.a.outputs.modus == 'zurueck' && 'zurueck' || 'hochladen' }} > /dev/null 2>&1
+      - name: Status ablegen (ohne Geheimnisse)
+        if: always()
+        run: |
+          rm -rf /tmp/wb
+          test -f ops/altlasten/status.json || echo '{"gesamt":"fehler","schritte":[{"schritt":"status","ergebnis":"fehlt"}]}' > ops/altlasten/status.json
+          git config user.name "hetec-sales-altlasten"; git config user.email "actions@users.noreply.github.com"
+          git add ops/altlasten/status.json && git commit -q -m "Altlasten: Status ${GITHUB_RUN_ID}" && git pull -q --rebase && git push -q
+          grep -q '"gesamt":"ok"' ops/altlasten/status.json
