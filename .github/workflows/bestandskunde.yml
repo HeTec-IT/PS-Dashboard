@@ -1,0 +1,49 @@
+# HeTec Sales – Pencil Selling o2, Rückmeldung aus dem Vertrieb (E-Mail 16.12.2026, Auftrag Diego: Lösung suchen und sinnvoll umsetzen).
+# Bei Kundentyp „Bestandskunde“: im Mobilfunk-Fenster je Vertrag Rufnummer (letzte 4 Ziffern) + Text (Nutzer / Hinweis); der Preis ist
+# eingeklappt und freiwillig; „Gesamtkosten alt“ erscheint erst, wenn ein Preis erfasst ist. Neukunden unverändert. Version 56.0-beta.19.
+# Zwei Dateien (index.html, build-info.json). Nach Abgleich mit dem erwarteten Serverstand und verschlüsselter Sicherung; bei
+# fehlgeschlagener Nachprüfung automatisch zurück. Keine Datenbank, keine Konfiguration.
+# Auslöser: Änderung an ops/bestandskunde/auftrag.txt ("bereitstellen" oder "zurueck").
+name: HeTec-Sales-Bestandskunde
+on:
+  push:
+    branches: ['ops/bestandskunde']
+    paths: ['ops/bestandskunde/auftrag.txt']
+permissions:
+  contents: write
+concurrency: { group: hetec-sales, cancel-in-progress: false }
+jobs:
+  patch:
+    if: github.repository == 'HeTec-IT/PS-Dashboard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      WB_DIR: ops/bestandskunde
+    steps:
+      - uses: actions/checkout@v4
+      - name: Auftrag lesen
+        id: a
+        run: |
+          M="$(head -n 1 ops/bestandskunde/auftrag.txt | tr -d '[:space:]')"
+          case "$M" in bereitstellen|zurueck) echo "modus=$M" >> "$GITHUB_OUTPUT" ;; *) echo "Unbekannter Auftrag"; exit 1 ;; esac
+      - name: Paket entschlüsseln
+        run: bash ops/bestandskunde/deploy.sh entschluesseln ${{ steps.a.outputs.modus }} > /dev/null 2>&1
+      - name: Prüfen und sichern
+        if: steps.a.outputs.modus == 'bereitstellen'
+        run: |
+          bash ops/bestandskunde/deploy.sh pruefen > /dev/null 2>&1
+          git config user.name "hetec-sales-bestandskunde"; git config user.email "actions@users.noreply.github.com"
+          git add ops/bestandskunde/sicherung-* 2>/dev/null && git commit -q -m "Bestandskunde: Sicherung ${GITHUB_RUN_ID}" && git push -q || true
+      - name: Austauschen und nachprüfen
+        run: bash ops/bestandskunde/deploy.sh ${{ steps.a.outputs.modus == 'zurueck' && 'zurueck' || 'hochladen' }} > /dev/null 2>&1
+      - name: Status ablegen (ohne Geheimnisse)
+        if: always()
+        run: |
+          rm -rf /tmp/wb
+          test -f ops/bestandskunde/status.json || echo '{"gesamt":"fehler","schritte":[{"schritt":"status","ergebnis":"fehlt"}]}' > ops/bestandskunde/status.json
+          git config user.name "hetec-sales-bestandskunde"; git config user.email "actions@users.noreply.github.com"
+          git add ops/bestandskunde/status.json && git commit -q -m "Bestandskunde: Status ${GITHUB_RUN_ID}" && git pull -q --rebase && git push -q
+          grep -q '"gesamt":"ok"' ops/bestandskunde/status.json
