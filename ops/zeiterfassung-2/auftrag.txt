@@ -1,0 +1,2 @@
+bereitstellen
+Produktiv 16.12.2026 (Auftrag Diego, Master-Prompt Zeiterfassung 2.0): Datumseingabe TT.MM.JJJJ, Feiertage am Einsatzort, Arbeitszeitprüfung (Ampel), digitaler Genehmigungsprozess (bleibt ausgeschaltet bis zur Einrichtung des Flows), Migration 0129
