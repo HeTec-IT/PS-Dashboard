@@ -1,2 +1,2 @@
-export-3
-Zeiterfassung 2.0 (Auftrag Diego 16.12.2026): aktueller Programmstand der Produktivinstanz und des Bereitstellungspakets fuer die Analyse – nur lesend, keine Veroeffentlichung.
+export-4
+Administration/Berechtigungen/Shopwechsel/Wobis (Auftrag Diego 16.12.2026): aktueller Programmstand der Produktivinstanz fuer die Analyse – nur lesend, keine Veroeffentlichung.
