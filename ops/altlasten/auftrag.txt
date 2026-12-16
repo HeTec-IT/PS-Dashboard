@@ -1,0 +1,2 @@
+bereitstellen
+Produktiv 16.12.2026 (Auftrag und Freigabe Diego 21:19): Sicherheitsprüfung – alte Vorschau gesperrt, Altdatei durch Weiterleitung ersetzt, PHP-Version der API ausgeblendet (4 Dateien)
