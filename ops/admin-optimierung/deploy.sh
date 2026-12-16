@@ -64,7 +64,8 @@ entschluessle() { # $1 Name (ohne Endung), $2 Zieldatei
 # ── einmaliger Betriebsaufruf für die Datenbank: zufälliger Name, zufälliger Schlüssel (nur in diesem Lauf bekannt), danach gelöscht ──
 runner_hoch() {
   RTOK="$(openssl rand -hex 32)"; RNAME="hs-betrieb-$(openssl rand -hex 12).php"
-  sed -e "s/__HASH__/$(printf %s "$RTOK" | sha256sum | cut -d' ' -f1)/" -e "s#__CONFIG__#$CONFIG_REL#" -e "s#__APPROOT__#$APPROOT_REL#" -e "s/__PAPP__/$APP/" "$AP/paket/runner/ops-runner.php" > "$AP/runner.php"
+  local ds=""; [ -f "$AP/paket/datenschritt.json" ] && ds="$(base64 -w0 "$AP/paket/datenschritt.json")"
+  sed -e "s/__HASH__/$(printf %s "$RTOK" | sha256sum | cut -d' ' -f1)/" -e "s#__CONFIG__#$CONFIG_REL#" -e "s#__APPROOT__#$APPROOT_REL#" -e "s/__PAPP__/$APP/" -e "s#__DATEN__#$ds#" "$AP/paket/runner/ops-runner.php" > "$AP/runner.php"
   php -l "$AP/runner.php" >/dev/null 2>&1 || return 1
   "${FTP[@]}" -T "$AP/runner.php" "$BASIS/$RNAME" >/dev/null 2>"$AP/fehler" || return 1
   echo "$RNAME" > "$AP/runner-name"
@@ -153,9 +154,10 @@ pruefen)
     tar -czf "$AP/ist.tgz" -C "$AP/ist" . && verschluessle "$AP/ist.tgz" "$WB/sicherung-$LAUF" && echo "sicherung-$LAUF" > "$WB/sicherung-aktuell.txt" && rm -f "$AP/ist.tgz" || { merke "sicherung" "fehlgeschlagen – nichts verändert"; ende "fehler"; }
     merke "sicherung" "bisheriger Dateistand verschlüsselt gesichert ($(find "$AP/ist" -type f ! -name .neu-dateien | wc -l | tr -d ' ') Dateien, $(grep -c . "$AP/ist/.neu-dateien") neue Dateien vermerkt)"
   else merke "sicherung" "nicht nötig"; fi
-  echo "$NEUES" > "$AP/neues"
+  echo "$NEUES" > "$AP/neues"; echo "$LAUF" > "$AP/geprueft"
   ;;
 hochladen|zurueck)
+  if [ "$PHASE" = "hochladen" ] && [ ! -f "$AP/geprueft" ]; then merke "hochladen" "Prüfung nicht vollständig abgeschlossen – nichts verändert"; ende "fehler"; fi
   if [ "$PHASE" = "zurueck" ]; then QUELLE="$AP/alt"; "${FTP[@]}" --list-only "$BASIS/" 2>/dev/null | tr -d '\r' | sort > "$AP/wurzel-vorher"; mkdir -p "$AP/ist"; cp -a "$AP/alt/." "$AP/ist/"; else QUELLE="$AP/final"; fi
   # Rücknahme der Dateien in umgekehrter Reihenfolge (Oberfläche → Server), danach neue Dateien löschen
   zurueck_alle() {
@@ -183,8 +185,13 @@ hochladen|zurueck)
         runner_weg || ende "fehler"
         gesund || { sleep 6; gesund; } || { merke "nach-datenschritt" "Anwendung antwortet nicht wie erwartet"; daten_zurueck; ende "fehler"; }
       fi
-      # 2) Dateien: Server (PHP) zuerst, dann Oberfläche – Reihenfolge laut ziele.txt
+      # 2) Dateien: Server (PHP) zuerst, dann Oberfläche – Reihenfolge laut ziele.txt. Kurznamen „zuerst-…“ sind rein ergänzende
+      #    Grundlagen (neue Methoden/Konstanten); danach Wartezeit, bis ein Programm-Zwischenspeicher (OPcache) sie sicher übernommen hat,
+      #    damit kein neuer Aufrufer auf eine noch alte Grundlage trifft.
+      STUFE1=0
       while IFS='|' read -r pfad key art kurz neu; do
+        if [ "$STUFE1" = "1" ] && [ "${kurz#zuerst-}" = "$kurz" ]; then sleep "${WB_WARTEN_STUFE:-65}"; merke "stufe-1" "Grundlagen aktiv (Wartezeit Zwischenspeicher)"; STUFE1=2; fi
+        [ "${kurz#zuerst-}" != "$kurz" ] && [ "$STUFE1" = "0" ] && STUFE1=1
         [ -f "$QUELLE/$pfad" ] || { merke "hochladen-$kurz" "Quelle fehlt"; zurueck_alle; daten_zurueck; ende "fehler"; }
         lade_hoch "$QUELLE/$pfad" "$pfad" || { merke "hochladen-$kurz" "fehlgeschlagen: $(sauber < "$AP/fehler")"; zurueck_alle; merke "ruecknahme" "bisheriger Dateistand wiederhergestellt"; daten_zurueck; ende "fehler"; }
       done < <(ziele)
