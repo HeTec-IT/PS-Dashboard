@@ -6,9 +6,9 @@
  },
  "zielgruppe": "bestandskunden",
  "monate": 24,
- "geprueft": "15.12.2026",
- "stand": "15.12.2026 09:43",
- "geaendertAm": "15.12.2026",
+ "geprueft": "16.12.2026",
+ "stand": "16.12.2026 06:03",
+ "geaendertAm": "16.12.2026",
  "geraete": [
   {
    "id": "451032026500",
@@ -236,31 +236,6 @@
    }
   },
   {
-   "id": "451009104500",
-   "marke": "Samsung",
-   "modell": "Galaxy A56",
-   "name": "Samsung Galaxy A56",
-   "speicher": "128 GB",
-   "speicherGb": 128,
-   "preis": 397,
-   "rate": 16.5,
-   "anzahlung": 1,
-   "uvp": 397,
-   "bild": "bilder/samsung-galaxy-a56.webp",
-   "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-a56-128gb-awesome-graphite-5g-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
-   "beliebt": 40,
-   "profil": {
-    "kamera": 3,
-    "akku": 4,
-    "bedienung": 4,
-    "preisleistung": 5,
-    "leistung": 2,
-    "schnellladen": false,
-    "gross": false,
-    "kompakt": false
-   }
-  },
-  {
    "id": "451009123100",
    "marke": "Samsung",
    "modell": "Galaxy A37",
@@ -280,6 +255,31 @@
     "bedienung": 4,
     "preisleistung": 5,
     "leistung": 3,
+    "schnellladen": false,
+    "gross": false,
+    "kompakt": false
+   }
+  },
+  {
+   "id": "451009104500",
+   "marke": "Samsung",
+   "modell": "Galaxy A56",
+   "name": "Samsung Galaxy A56",
+   "speicher": "128 GB",
+   "speicherGb": 128,
+   "preis": 397,
+   "rate": 16.5,
+   "anzahlung": 1,
+   "uvp": 397,
+   "bild": "bilder/samsung-galaxy-a56.webp",
+   "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-a56-128gb-awesome-graphite-5g-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+   "beliebt": 40,
+   "profil": {
+    "kamera": 3,
+    "akku": 4,
+    "bedienung": 4,
+    "preisleistung": 5,
+    "leistung": 2,
     "schnellladen": false,
     "gross": false,
     "kompakt": false
@@ -461,6 +461,31 @@
    }
   },
   {
+   "id": "451009086100",
+   "marke": "Samsung",
+   "modell": "Galaxy S24 Ultra",
+   "name": "Samsung Galaxy S24 Ultra",
+   "speicher": "256 GB",
+   "speicherGb": 256,
+   "preis": 1081,
+   "rate": 45,
+   "anzahlung": 1,
+   "uvp": 1081,
+   "bild": "bilder/samsung-galaxy-s24-ultra.webp",
+   "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s24-ultra-256gb-titanium-black-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
+   "beliebt": 43,
+   "profil": {
+    "kamera": 5,
+    "akku": 4,
+    "bedienung": 4,
+    "preisleistung": 3,
+    "leistung": 5,
+    "schnellladen": false,
+    "gross": true,
+    "kompakt": false
+   }
+  },
+  {
    "id": "451009117500",
    "marke": "Samsung",
    "modell": "Galaxy S26",
@@ -499,31 +524,6 @@
    "bild": "bilder/samsung-galaxy-s25-ultra.webp",
    "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s25-ultra-256gb-titanium-gray-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
    "beliebt": 32,
-   "profil": {
-    "kamera": 5,
-    "akku": 4,
-    "bedienung": 4,
-    "preisleistung": 3,
-    "leistung": 5,
-    "schnellladen": false,
-    "gross": true,
-    "kompakt": false
-   }
-  },
-  {
-   "id": "451009086100",
-   "marke": "Samsung",
-   "modell": "Galaxy S24 Ultra",
-   "name": "Samsung Galaxy S24 Ultra",
-   "speicher": "256 GB",
-   "speicherGb": 256,
-   "preis": 1081,
-   "rate": 45,
-   "anzahlung": 1,
-   "uvp": 1081,
-   "bild": "bilder/samsung-galaxy-s24-ultra.webp",
-   "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s24-ultra-256gb-titanium-black-details?ohne-tarif=ja&zielgruppe=bestandskunden&ratenzahlung=24&vertragsart=ratenzahlung",
-   "beliebt": 43,
    "profil": {
     "kamera": 5,
     "akku": 4,
