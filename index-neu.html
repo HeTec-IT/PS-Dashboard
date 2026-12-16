@@ -1101,7 +1101,7 @@
          Bei neuer Version: APP_VERSION unten hochsetzen. Fertig.
          ══════════════════════════════════════════════════════════════════════ -->
     <script>
-    window.APP_VERSION = '56.0-beta.18';
+    window.APP_VERSION = '56.0-beta.19';
     // ── v55.20: gemeinsame Helfer (Flacker-Fix / Wiederherstellung) ─────────
     // Frist der automatischen Wiederherstellung: EIN Wert fuer Pruefung UND Anzeige.
     window.__PS_RESTORE_WINDOW_MS = 5 * 60 * 1000;
@@ -4324,6 +4324,24 @@ body:not(.pdf-share-mode) .sit-card-grid[data-sit-chips] .canvas-lines{ display:
 .sit-price-sheet .sit-vps{ gap:3px; }
 .sit-price-sheet .sit-vp{ padding:1px 6px; }
 .sit-price-sheet .sit-vp .sit-bx{ height:40px; font-size:19px; }
+/* v56.0-beta.19: Bestandskunde – Rufnummer + Nutzer je Mobilfunkvertrag (Schrift 16px: sonst zoomt iOS beim Antippen) */
+.sit-vi{ display:flex; flex-direction:column; gap:5px; }
+.sit-vi-hd{ display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+.sit-vi-hd span{ font-size:12px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:#475569; white-space:nowrap; }
+.sit-vi-hd em{ margin-left:auto; font-style:normal; font-size:11px; font-weight:700; color:#64748b; }
+.sit-vi-r{ display:flex; align-items:center; flex-wrap:wrap; gap:5px 6px; }
+.sit-vi-r .l{ flex:0 0 24px; height:24px; border-radius:999px; background:#e2e8f0; color:#475569; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+.sit-vi-r.has .l{ background:#2563eb; color:#fff; }
+.sit-vi-in{ height:42px; min-width:0; border-radius:11px; border:1.5px solid #cbd5e1; background:#fff; padding:0 10px; font-family:inherit; font-size:16px; font-weight:700; color:#0f172a; outline:none; -webkit-appearance:none; appearance:none; box-sizing:border-box; touch-action:manipulation; user-select:text; -webkit-user-select:text; }
+.sit-vi-in::placeholder{ color:#94a3b8; font-weight:600; }
+.sit-vi-in:focus{ border-color:#2563eb; box-shadow:0 0 0 3px rgba(37,99,235,.18); }
+.sit-vi-in.on{ border-color:#93c5fd; background:#f8fbff; }
+.sit-vi-in.n{ flex:0 0 82px; width:82px; text-align:center; letter-spacing:.12em; font-variant-numeric:tabular-nums; }
+.sit-vi-in.t{ flex:1 1 150px; }
+.sit-vi-hint{ font-size:12.5px; font-weight:600; line-height:1.35; color:#475569; background:#f1f5f9; border-radius:11px; padding:8px 10px; }
+.sit-vi-more{ align-self:flex-start; height:34px; padding:0 12px; border-radius:999px; border:1.5px dashed #cbd5e1; background:#fff; color:#475569; font-size:12.5px; font-weight:700; font-family:inherit; cursor:pointer; touch-action:manipulation; white-space:nowrap; }
+.sit-price-c.bk .v{ font-size:13px; }
+@media print{ .sit-vi, .sit-vi-hint, .sit-vi-more{ display:none!important; } }
 .sit-sum{ grid-column:1 / -1; position:sticky; bottom:2px; z-index:3; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; padding:10px 18px; border-radius:16px; background:#f8fafc; border:1.5px solid #e2e8f0; box-shadow:0 6px 18px rgba(15,23,42,.10); }
 .sit-sum.has{ background:#eff6ff; border-color:#93c5fd; }
 .sit-sum .l{ font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#475569; }
@@ -10472,6 +10490,32 @@ const sitCostRowFor = (rows, k) => {
   const p = bs.ps[i];
   return { ...bs, k, ind: true, n: 1, label: bs.label + ' · ' + sitT('Vertrag') + ' ' + (i + 1), price: p, total: sitCostNum(p), ps: null };
 };
+// v56.0-beta.19: Bestandskunde – je Mobilfunkvertrag Rufnummer (letzte 4 Ziffern) + freier Text (wer nutzt den Vertrag / Hinweis).
+// Ablage zusaetzlich in textData._sitCost: vi = [{ n: '4859', t: 'Lisa' }, ...] (Index = Vertrag). Aeltere Staende kennen vi nicht und lassen es stehen.
+// Bewusst NICHT in sitCostTags: die Texte gehen nicht in die Auswertung/Statistik, nur auf Bildschirm, Druck und Kunden-PDF.
+const sitVertInfo = td => {
+  const o = sitCostGet(td);
+  const cnt = o.v > 0 ? Math.min(20, o.v) : 0;
+  const vi = Array.isArray(o.vi) ? o.vi : [];
+  const out = [];
+  for (let i = 0; i < cnt; i++) {
+    const x = vi[i] && typeof vi[i] === 'object' ? vi[i] : {};
+    out.push({ n: String(x.n || '').replace(/\D/g, '').slice(0, 4), t: String(x.t || '').slice(0, 40) });
+  }
+  return out;
+};
+const sitVertInfoTxt = td => sitVertInfo(td).filter(x => x.n || x.t).map(x => (x.n ? '…' + x.n : '') + (x.n && x.t ? ' ' : '') + x.t);
+const sitVertInfoSay = (td, out) => {
+  const v = sitVertInfo(td).filter(x => x.n || x.t);
+  if (!v.length) return;
+  const parts = [sitT('Rufnummern') + ': '];
+  v.forEach((x, i) => {
+    if (i) parts.push(' · ');
+    if (x.n) parts.push({ b: '…' + x.n });
+    if (x.t) parts.push((x.n ? ' ' : '') + x.t);
+  });
+  out.push(parts);
+};
 // Druck-/Auswertungstexte fuer die Karten "Gesamtkosten" und "Haushalt"
 const sitCostTags = (td, itemId) => {
   const o = sitCostGet(td);
@@ -10991,6 +11035,7 @@ const sitSentenceL = (td, itemId) => {
     if (v) say('hhv', L.hhV, [sitNumPhrase(l, L.C, v)]);
     const pc = one('pers');
     if (pc && !p) say('hhp', L.hhP, [sitNumPhrase(l, L.P, parseInt(pc, 10) || 1, pc)]);
+    sitVertInfoSay(td, out);
   } else if (itemId === 'Fernsehen') {
     const t = g('tv');
     if (t.includes('Kein TV')) say('tvk', L.tvk);
@@ -11027,6 +11072,7 @@ const sitSentence = (td, itemId) => {
       const o = sitCostGet(td);
       if (o.p > 0) say(sitT('Personen') + ': ', { b: o.p }, '.');
       if (o.v > 0) say(sitT('Mobilfunkverträge') + ': ', { b: o.v }, '.');
+      sitVertInfoSay(td, out);
     } else sitChipTagsT(td, itemId).forEach(pt => say(...pt, '.'));
     return out;
   }
@@ -11064,6 +11110,7 @@ const sitSentence = (td, itemId) => {
     else if (v) { const X = { b: v + (v === 1 ? ' Mobilfunkvertrag' : ' Mobilfunkverträge') }, be = v === 1 ? 'besteht ' : 'bestehen '; say(...V('hhv', ['Es ' + be, X, '.'], ['Aktuell ' + be, X, '.'], ['Sie haben ', X, '.'])); }
     const pc = one('pers');
     if (pc && !p) say(HL, { b: pc === '1' ? '1 Person' : pc + ' Personen' }, '.');
+    sitVertInfoSay(td, out);
   } else if (itemId === 'Fernsehen') {
     const t = g('tv');
     const TM = { Kabel: 'Kabel', Sat: 'Satellit', Streaming: 'Streaming' };
@@ -11273,7 +11320,7 @@ function SitChipsPanel({ sel, onToggle, onNote, custom, ink, cost }) {
   const prices = (b, gid) => !cost || !b.price || !b.price[gid] ? null : b.price[gid].map(k => {
     if (k === 'pers') return h(SitPersRow, { key: 'pers', pers: cost.pers, onPers: cost.onPers });
     const row = cost.rows.find(r => r.k === k);
-    return row ? h(SitPriceRow, { key: k, row, vert: cost.vert, pers: cost.pers, onVert: cost.onVert, onSplit: cost.onSplit, onApply: cost.onApply, onPad: cost.onPad, compact: cost.compact, onOpen: cost.onOpen, kbd: cost.kbd }) : null;
+    return row ? h(SitPriceRow, { key: k, row, vert: cost.vert, pers: cost.pers, onVert: cost.onVert, onSplit: cost.onSplit, onApply: cost.onApply, onPad: cost.onPad, compact: cost.compact, onOpen: cost.onOpen, kbd: cost.kbd, bk: cost.bk, info: cost.info, onInfo: cost.onInfo }) : null;
   });
   return h('div', { className: 'sit-chips-panel custom-scrollbar' }, SIT_CHIP_BLOCKS.map(b => h('div', { key: b.title, className: 'sit-chip-block ' + (b.cat || '') }, h('div', { className: 'sit-chip-title' }, h('i', null, h(Icon, { d: b.icon, size: 15 })), sitT(b.title)), b.groups.map(gid => {
     const g = SIT_CHIP_GROUPS.find(x => x.id === gid);
@@ -11294,7 +11341,7 @@ function SitChipsPanel({ sel, onToggle, onNote, custom, ink, cost }) {
         onClick: () => { onToggle(g, o[0]); if (g.id === 'geraete' && o[0] === 'Versicherung' && !on && window.psHvOeffnen) window.psHvOeffnen(); }
       }, sitT(o[0]));
     })), g.id === 'tv' && cur.includes('Kabel') ? h('div', { className: 'sit-hint' }, h('i', null, 'i'), h('span', null, sitT('Kabel zahlt der Kunde in der Regel separat (Kabelgebühren). Das spart er ggf., wenn er bei uns einen Vertrag abschließt.'))) : null, b.bars[gid] ? bar(b.bars[gid]) : null, b.plabel && b.plabel[gid] ? h('div', { className: 'sit-chip-label sit-hh' }, sitT(b.plabel[gid])) : null, prices(b, gid));
-  }))), cost && !cost.compact ? h(SitSumBar, { rows: cost.rows, pers: cost.pers }) : null);
+  }))), cost && !cost.compact ? h(SitSumBar, { rows: cost.rows, pers: cost.pers, bk: cost.bk }) : null);
 }
 // v55.91: Preisfelder direkt in der jeweiligen Kategorie (Stift schreibt ins Feld = Scribble, Tippen, Ziffernblock)
 const sitPriceClean = v => {
@@ -11969,15 +12016,20 @@ function SitPriceInput({ row, n, onApply, big }) {
     }
   });
 }
-function SitPriceRow({ row, vert, pers, onVert, onSplit, onApply, onPad, compact, onOpen, onEnter, autoFocus, kbd }) {
+function SitPriceRow({ row, vert, pers, onVert, onSplit, onApply, onPad, compact, onOpen, onEnter, autoFocus, kbd, bk, info, onInfo }) {
   const h = React.createElement;
   const isM = row.k === 'mobile';
   const n = row.n || 1;
   const has = row.total > 0;
+  // v56.0-beta.19: Bestandskunde – im Mobilfunk-Fenster stehen Rufnummer + Nutzer vorn, der Preis ist eingeklappt (freiwillig)
+  const bkM = !!bk && isM && !!onInfo;
+  const [prOpen, setPrOpen] = React.useState(false);
+  const prShow = !bkM || has || !!row.ind || prOpen;
+  const infoN = bkM && info ? info.filter(x => x.n || x.t).length : 0;
   const quick = SIT_QUICK[row.k] || [];
   const cur = has ? sitCostFmt(sitCostNum(row.price)) : '';
-  if (compact && compact !== 'inner' && isM) return h(React.Fragment, null, h(SitVertRow, { vert, pers, onVert, compact: true }), h(SitPriceRow, { row, vert, pers, onVert, onSplit, onApply, onPad, compact: 'inner', onOpen, onEnter, autoFocus, kbd }));
-  const cw = el => isM && n > 1 && onSplit ? h('div', { className: 'sit-price-cw' }, el, h('button', {
+  if (compact && compact !== 'inner' && isM) return h(React.Fragment, null, h(SitVertRow, { vert, pers, onVert, compact: true }), h(SitPriceRow, { row, vert, pers, onVert, onSplit, onApply, onPad, compact: 'inner', onOpen, onEnter, autoFocus, kbd, bk, info, onInfo }));
+  const cw = el => isM && n > 1 && onSplit && (!bkM || row.ind) ? h('div', { className: 'sit-price-cw' }, el, h('button', {
     type: 'button',
     className: 'sit-price-split sm' + (row.ind ? ' on' : ''),
     'aria-pressed': !!row.ind,
@@ -11986,22 +12038,22 @@ function SitPriceRow({ row, vert, pers, onVert, onSplit, onApply, onPad, compact
       if (!row.ind && onOpen) onOpen(row.k, e.currentTarget.parentNode);
     }
   }, sitT('Einzeln'))) : el;
-  if (compact && kbd && !row.ind) return cw(h('label', {
+  if (compact && kbd && !row.ind && !bkM) return cw(h('label', {
     className: 'sit-price-c kb' + (has ? ' has' : ''),
     'data-price': row.k
   }, h('i', null, h(Icon, { d: row.icon, size: 15 })), h('span', { className: 'l' }, sitT(row.label)), n > 1 && has ? h('span', { className: 'nx' + (isM && onOpen ? ' op' : ''), onClick: isM && onOpen ? e => { e.preventDefault(); onOpen(row.k, e.currentTarget); } : undefined }, n + ' ×') : null, h(SitPriceInput, { row, n, onApply }), h('span', { className: 'eu' }, '€')));
   if (compact) return cw(h('button', {
     type: 'button',
-    className: 'sit-price-c' + (has ? ' has' : ''),
+    className: 'sit-price-c' + (has || infoN ? ' has' : '') + (bkM ? ' bk' : ''),
     'data-price': row.k,
     onClick: e => onOpen(row.k, e.currentTarget)
-  }, h('i', null, h(Icon, { d: row.icon, size: 15 })), h('span', { className: 'l' }, sitT(row.label)), h('span', { className: 'v' }, has ? (row.ind ? sitCostFmt(row.total) + ' €' : n > 1 ? n + ' × ' + cur + ' €' : cur + ' €') : sitT('Preis')), h('span', { className: 'pn' }, h(Icon, { d: ICONS.Pen, size: 14 }))));
-  return h('div', { className: 'sit-price' + (has ? ' has' : ''), 'data-price': row.k }, h('div', { className: 'sit-price-hd' }, h('i', null, h(Icon, { d: row.icon, size: 15 })), sitT(row.label), h('em', null, isM ? 'je Vertrag' : 'mtl.')), isM ? h(SitVertRow, { vert, pers, onVert }) : null, row.ind ? h(SitVertPrices, { row, onApply, onPad, onEnter, autoFocus, kbd }) : quick.length ? h('div', { className: 'sit-qp' }, quick.map(q => h('button', {
+  }, h('i', null, h(Icon, { d: row.icon, size: 15 })), h('span', { className: 'l' }, sitT(row.label)), h('span', { className: 'v' }, has ? (row.ind ? sitCostFmt(row.total) + ' €' : n > 1 ? n + ' × ' + cur + ' €' : cur + ' €') : bkM ? (infoN ? infoN + '/' + (vert || n) + ' zugeordnet' : 'Rufnr. / Nutzer') : sitT('Preis')), h('span', { className: 'pn' }, h(Icon, { d: ICONS.Pen, size: 14 }))));
+  return h('div', { className: 'sit-price' + (has ? ' has' : ''), 'data-price': row.k }, h('div', { className: 'sit-price-hd' }, h('i', null, h(Icon, { d: row.icon, size: 15 })), sitT(row.label), h('em', null, isM ? 'je Vertrag' : 'mtl.')), isM ? h(SitVertRow, { vert, pers, onVert }) : null, bkM ? h(SitVertInfo, { vert, info: info || [], onInfo, onEnter }) : null, bkM && !prShow ? h('button', { type: 'button', className: 'sit-vi-more', 'data-vi-more': '1', onClick: () => setPrOpen(true) }, 'Preis erfassen (freiwillig)') : null, !prShow ? null : row.ind ? h(SitVertPrices, { row, onApply, onPad, onEnter, autoFocus, kbd }) : quick.length ? h('div', { className: 'sit-qp' }, quick.map(q => h('button', {
     key: q,
     type: 'button',
     className: cur === q ? 'on' : '',
     onClick: () => onApply(row.k, n, cur === q ? '' : q)
-  }, q))) : null, row.ind ? null : h('div', { className: 'sit-price-line' }, kbd ? h(SitPriceInput, { row, n, onApply, big: true }) : h(SitBoxPrice, {
+  }, q))) : null, row.ind || !prShow ? null : h('div', { className: 'sit-price-line' }, kbd ? h(SitPriceInput, { row, n, onApply, big: true }) : h(SitBoxPrice, {
     row,
     onSet: v => onApply(row.k, n, v),
     onPad,
@@ -12012,7 +12064,7 @@ function SitPriceRow({ row, vert, pers, onVert, onSplit, onApply, onPad, compact
     className: 'sit-price-kb',
     'aria-label': row.label + ' – Ziffernblock',
     onClick: e => onPad(row.k, e.currentTarget)
-  }, h(Icon, { d: ICONS.Keyboard, size: 18 }))), isM && n > 1 && onSplit ? h('div', { className: 'sit-price-ft' }, h('button', { type: 'button', className: 'sit-price-split' + (row.ind ? ' on' : ''), 'aria-pressed': !!row.ind, onClick: () => onSplit(!row.ind) }, sitT('Preise einzeln')), has ? h('div', { className: 'sit-price-tot' }, row.ind ? (row.ps.filter(Boolean).length > 1 ? row.ps.filter(Boolean).join(' + ') + ' = ' : '') : n + ' × ' + cur + ' € = ', h('b', null, sitCostFmt(row.total) + ' €')) : null) : n > 1 && has ? h('div', { className: 'sit-price-tot' }, n + ' × ' + cur + ' € = ', h('b', null, sitCostFmt(row.total) + ' €')) : null);
+  }, h(Icon, { d: ICONS.Keyboard, size: 18 }))), !prShow ? null : isM && n > 1 && onSplit ? h('div', { className: 'sit-price-ft' }, h('button', { type: 'button', className: 'sit-price-split' + (row.ind ? ' on' : ''), 'aria-pressed': !!row.ind, onClick: () => onSplit(!row.ind) }, sitT('Preise einzeln')), has ? h('div', { className: 'sit-price-tot' }, row.ind ? (row.ps.filter(Boolean).length > 1 ? row.ps.filter(Boolean).join(' + ') + ' = ' : '') : n + ' × ' + cur + ' € = ', h('b', null, sitCostFmt(row.total) + ' €')) : null) : n > 1 && has ? h('div', { className: 'sit-price-tot' }, n + ' × ' + cur + ' € = ', h('b', null, sitCostFmt(row.total) + ' €')) : null);
 }
 // v55.145: Mobilfunk "Preise einzeln" – je Vertrag eine Zeile (gleiche Schnellpreise + Ziffernkaestchen); die Schnellpreise gelten fuer die markierte Zeile und springen zur naechsten
 function SitVertPrices({ row, onApply, onPad, onEnter, autoFocus, kbd }) {
@@ -12050,9 +12102,88 @@ function SitVertPrices({ row, onApply, onPad, onEnter, autoFocus, kbd }) {
     }));
   })));
 }
-function SitSumBar({ rows, pers }) {
+// v56.0-beta.19: Bestandskunde – Rufnummer (letzte 4 Ziffern) + Text je Mobilfunkvertrag.
+// Normale Textfelder: Tastatur, Bildschirmtastatur und Stift-Handschrift des Geraets (iPad „Kritzeln") schreiben direkt hinein.
+// Der Stand wird beim Verlassen des Felds, kurz nach dem Tippen und beim Schliessen des Fensters uebernommen.
+function SitVertInfoIn({ kind, idx, value, onCommit, onEnter }) {
+  const h = React.createElement;
+  const [v, setV] = React.useState(value || '');
+  const vRef = React.useRef(value || '');
+  const sent = React.useRef(value || '');
+  const foc = React.useRef(false);
+  const tm = React.useRef(null);
+  const cb = React.useRef(onCommit);
+  cb.current = onCommit;
+  const flush = () => {
+    clearTimeout(tm.current);
+    tm.current = null;
+    if (vRef.current !== sent.current) {
+      sent.current = vRef.current;
+      try { cb.current(vRef.current); } catch (_) {}
+    }
+  };
+  React.useEffect(() => {
+    if (!foc.current && (value || '') !== sent.current) {
+      sent.current = value || '';
+      vRef.current = value || '';
+      setV(value || '');
+    }
+  }, [value]);
+  React.useEffect(() => () => flush(), []);
+  const clean = x => kind === 'n' ? String(x).replace(/\D/g, '').slice(0, 4) : String(x).replace(/[\r\n\t]+/g, ' ').slice(0, 40);
+  const next = el => {
+    const all = Array.from(document.querySelectorAll('input[data-vi]')).filter(x => x.offsetParent !== null);
+    const nx = all[all.indexOf(el) + 1];
+    if (nx) { try { nx.focus(); } catch (_) {} return true; }
+    return false;
+  };
+  return h('input', {
+    type: 'text',
+    className: 'sit-vi-in ' + kind + (v ? ' on' : ''),
+    'data-vi': kind + idx,
+    inputMode: kind === 'n' ? 'numeric' : 'text',
+    pattern: kind === 'n' ? '[0-9]*' : undefined,
+    maxLength: kind === 'n' ? 4 : 40,
+    autoComplete: 'off',
+    autoCorrect: 'off',
+    autoCapitalize: kind === 'n' ? 'off' : 'words',
+    spellCheck: false,
+    enterKeyHint: 'next',
+    placeholder: kind === 'n' ? '····' : 'Nutzer / Hinweis',
+    'aria-label': 'Vertrag ' + (idx + 1) + (kind === 'n' ? ' – Rufnummer, letzte 4 Ziffern' : ' – wer nutzt den Vertrag, Hinweis'),
+    value: v,
+    onFocus: () => { foc.current = true; },
+    onChange: e => {
+      const c = clean(e.target.value);
+      vRef.current = c;
+      setV(c);
+      clearTimeout(tm.current);
+      tm.current = setTimeout(flush, 700);
+      // 4 Ziffern voll -> weiter ins Textfeld derselben Zeile
+      if (kind === 'n' && c.length === 4 && e.target.selectionStart === 4) next(e.target);
+    },
+    onBlur: () => { foc.current = false; flush(); },
+    onKeyDown: e => {
+      e.stopPropagation();
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      if (!next(e.currentTarget)) {
+        try { e.currentTarget.blur(); } catch (_) {}
+        if (onEnter) onEnter();
+      }
+    }
+  });
+}
+function SitVertInfo({ vert, info, onInfo, onEnter }) {
+  const h = React.createElement;
+  if (!(vert > 0)) return h('div', { className: 'sit-vi-hint', 'data-sit-vi': '0' }, 'Bestandskunde: zuerst die Anzahl der Verträge wählen – danach je Vertrag Rufnummer und Nutzer eintragen.');
+  return h('div', { className: 'sit-vi', 'data-sit-vi': String(vert) }, h('div', { className: 'sit-vi-hd' }, h('span', null, 'Rufnummer & Nutzer'), h('em', null, 'letzte 4 Ziffern · wer nutzt den Vertrag?')), info.slice(0, vert).map((x, i) => h('div', { key: i, className: 'sit-vi-r' + (x.n || x.t ? ' has' : '') }, h('span', { className: 'l', 'aria-hidden': 'true' }, i + 1), h(SitVertInfoIn, { kind: 'n', idx: i, value: x.n, onCommit: val => onInfo(i, 'n', val) }), h(SitVertInfoIn, { kind: 't', idx: i, value: x.t, onCommit: val => onInfo(i, 't', val), onEnter }))));
+}
+function SitSumBar({ rows, pers, bk }) {
   const h = React.createElement;
   const sum = rows.reduce((a, r) => a + r.total, 0);
+  // v56.0-beta.19: Bestandskunde – "Gesamtkosten alt" erst zeigen, wenn ueberhaupt ein Preis erfasst ist (Nutzen vor Preis)
+  if (bk && !(sum > 0)) return null;
   return h('div', { className: 'sit-sum' + (sum > 0 ? ' has' : ''), 'data-sit-sum': '1' }, h('span', { className: 'l' }, 'Ihre Gesamtkosten alt'), h('span', { className: 'v' }, sitCostFmt(sum) + ' €'), h('span', { className: 's' }, (pers > 0 && sum > 0 ? sitCostFmt(sum / pers) + ' € pro Person · ' : '') + 'inkl. Hardware & Weitere'));
 }
 // Eingabefenster fuer eine Sparte: Anzahl x Preis, Ziffernblock; Stift schreibt direkt ins Feld (Scribble)
@@ -38986,6 +39117,18 @@ function App() {
     textDataLive.current = { ...textDataLive.current, [SIT_COST_KEY]: json };
     setTextData(prev => ({ ...prev, [SIT_COST_KEY]: json }));
   };
+  // v56.0-beta.19: Bestandskunde – Rufnummer (letzte 4 Ziffern) / Text eines Mobilfunkvertrags setzen
+  const setSitVertInfo = (i, field, val) => {
+    if (!(i >= 0 && i < 20) || field !== 'n' && field !== 't') return;
+    const o = sitCostGet(textDataLive.current);
+    const vi = Array.isArray(o.vi) ? o.vi.map(x => x && typeof x === 'object' ? x : {}) : [];
+    while (vi.length <= i) vi.push({});
+    const clean = field === 'n' ? String(val || '').replace(/\D/g, '').slice(0, 4) : String(val || '').replace(/[\r\n\t]+/g, ' ').slice(0, 40);
+    if ((vi[i][field] || '') === clean) return;
+    vi[i] = { ...vi[i], [field]: clean };
+    sitCostWrite(JSON.stringify({ ...o, vi }));
+  };
+  const sitIstBestand = customerType === 'Bestandskunde';
   // Hat die Schnellauswahl fuer diese Sparte schon einen Preis erfasst (auch Einzelpreise), darf getippter Freitext ihn nicht ueberschreiben
   const sitFixNow = k => {
     const rec = (sitCostGet(textDataLive.current).r || {})[k];
@@ -49554,6 +49697,8 @@ input::placeholder,textarea::placeholder{color:transparent!important;opacity:0!i
       const rows = sitCostRows(textData, costState);
       const sum = rows.reduce((a, r) => a + r.total, 0);
       const co = sitCostGet(textData);
+      // v56.0-beta.19: Bestandskunde – "Gesamtkosten alt" erst zeigen, wenn ein Preis erfasst ist (Nutzen vor Preis)
+      if (sitIstBestand && !(sum > 0)) return null;
       return /*#__PURE__*/React.createElement("span", {
         className: "sit-sum-pill" + (sum > 0 ? ' has' : ''),
         "data-sit-sum": "1"
@@ -49715,7 +49860,7 @@ input::placeholder,textarea::placeholder{color:transparent!important;opacity:0!i
       }
     })), _chipTags.length > 0 && /*#__PURE__*/React.createElement("div", {
       className: "sit-answer-tags"
-    }, _chipTags.map((t, ti) => /*#__PURE__*/React.createElement("span", {
+    }, (item.id === 'Haushalt' ? _chipTags.concat(sitVertInfoTxt(textData)) : _chipTags).map((t, ti) => /*#__PURE__*/React.createElement("span", {
       key: ti,
       className: "sit-answer-tag"
     }, t)), sitSentenceEl(textData, item.id)), /*#__PURE__*/React.createElement("div", {
@@ -49825,6 +49970,9 @@ input::placeholder,textarea::placeholder{color:transparent!important;opacity:0!i
         inkMode: sitInkMode,
         compact: sitCompact,
         kbd: inputMode === 'keyboard',
+        bk: sitIstBestand,
+        info: sitVertInfo(textData),
+        onInfo: setSitVertInfo,
         onOpen: (k, el) => {
           let r = null;
           try {
@@ -49852,7 +50000,8 @@ input::placeholder,textarea::placeholder{color:transparent!important;opacity:0!i
     const sr = sitPriceSheet.r;
     const W = 420;
     const left = sr ? Math.max(8, Math.min(window.innerWidth - W - 8, sr.left)) : 40;
-    const anchor = sr && sr.top > window.innerHeight / 2 ? { left, bottom: Math.max(8, window.innerHeight - sr.top + 8), width: W } : { left, top: sr ? Math.max(8, Math.min(sr.bottom + 8, window.innerHeight - 440)) : 80, width: W };
+    // v56.0-beta.19: Bestandskunde/Mobilfunk – Fenster oben anheften, damit die Textfelder nicht unter der Bildschirmtastatur liegen
+    const anchor = sitIstBestand && sitPriceSheet.k === 'mobile' ? { left, top: 8, width: W } : sr && sr.top > window.innerHeight / 2 ? { left, bottom: Math.max(8, window.innerHeight - sr.top + 8), width: W } : { left, top: sr ? Math.max(8, Math.min(sr.bottom + 8, window.innerHeight - 440)) : 80, width: W };
     return /*#__PURE__*/React.createElement("div", {
       className: "sit-pop-back",
       onClick: e => {
@@ -49870,6 +50019,9 @@ input::placeholder,textarea::placeholder{color:transparent!important;opacity:0!i
       onApply: applySitCost,
       onEnter: () => setSitPriceSheet(null),
       autoFocus: true,
+      bk: sitIstBestand,
+      info: sitVertInfo(textData),
+      onInfo: setSitVertInfo,
       onPad: (k, el) => {
         setSitPriceSheet(null);
         openSitPad(k, el);
