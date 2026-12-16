@@ -1,0 +1,2 @@
+bereitstellen
+Produktiv 16.12.2026 (Wunsch Diego): Modul „Einzahlungen“ heißt „Rechnungseinzahlung BKN und SHA“
