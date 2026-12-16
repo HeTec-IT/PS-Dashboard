@@ -1,2 +1,2 @@
-export-4
-Administration/Berechtigungen/Shopwechsel/Wobis (Auftrag Diego 16.12.2026): aktueller Programmstand der Produktivinstanz fuer die Analyse – nur lesend, keine Veroeffentlichung.
+export-5
+Leistungs-Patch Zeichenschleife (Freigabe Diego 16.12.2026, 19:47: Push des Branches ops/phase0-sicherheit): aktueller Programmstand der Produktivinstanz – nur lesend, keine Veroeffentlichung.
