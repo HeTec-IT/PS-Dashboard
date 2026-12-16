@@ -1,2 +1,2 @@
-export-2
-Phase 0 (Freigabe Diego 15.12.2026): zweiter, gezielter Lauf – nur Programmcode der Produktivinstanz, präzisere Schwärzung, parallele Abrufe. Nur lesend, keine Veröffentlichung.
+export-3
+Zeiterfassung 2.0 (Auftrag Diego 16.12.2026): aktueller Programmstand der Produktivinstanz und des Bereitstellungspakets fuer die Analyse – nur lesend, keine Veroeffentlichung.
