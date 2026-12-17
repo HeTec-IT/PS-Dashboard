@@ -39,6 +39,7 @@ gesund() {
   h="$("${WEB[@]}" "$SITE/api/health?p=$RANDOM" 2>/dev/null | tr -d ' \n')"
   c="$("${WEB[@]}" -o /dev/null -w '%{http_code}' "$SITE/api/platform/$APP/netz?p=$RANDOM" 2>/dev/null)"
   z="$("${WEB[@]}" -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' -d '{}' "$SITE/api/zk/$APP/list?p=$RANDOM" 2>/dev/null)"
+  printf 'health=%s netz=%s zk=%s' "$(printf '%s' "$h" | tr -cd 'A-Za-z0-9{}:",_-' | cut -c1-80)" "$c" "$z" > "$AP/gesund-diag" 2>/dev/null || true
   [ "$h" = '{"ok":true}' ] && [ "$c" = "$NETZ_CODE" ] && [ "$z" = "401" ]
 }
 lade_hoch() { # $1 lokale Datei, $2 Serverpfad – erst unter Zwischennamen, dann umbenennen (kein halb geschriebener Stand)
@@ -118,7 +119,7 @@ analyse)
   ;;
 pruefen)
   [ -n "${FTP_USERNAME:-}" ] && [ -n "${FTP_PASSWORD:-}" ] || { merke "zugang" "fehlt"; ende "fehler"; }
-  gesund || { merke "vorher" "Anwendung antwortet vor der Änderung nicht wie erwartet – nichts verändert"; ende "fehler"; }
+  gesund || { sleep 8; gesund; } || { merke "vorher" "Anwendung antwortet vor der Änderung nicht wie erwartet – nichts verändert ($(cat "$AP/gesund-diag" 2>/dev/null))"; ende "fehler"; }
   merke "vorher" "Anwendung gesund"
   "${FTP[@]}" --list-only "$BASIS/" 2>"$AP/fehler" | tr -d '\r' | sort > "$AP/wurzel-vorher" || { merke "verbindung" "fehlgeschlagen: $(sauber < "$AP/fehler")"; ende "fehler"; }
   mkdir -p "$AP/ist" "$AP/final"; NEUES=0; : > "$AP/ist/.neu-dateien"

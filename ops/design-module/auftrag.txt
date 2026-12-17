@@ -1,2 +1,2 @@
 bereitstellen
-Patch 17.12.2026: Design Einzahlung/Checklisten, aktueller Standort, Unterschrift am Tablet, Checkliste teilen (Auftrag Diego).
+Patch 17.12.2026: Design Einzahlung/Checklisten, aktueller Standort, Unterschrift am Tablet, Checkliste teilen (Auftrag Diego). Lauf 2.
