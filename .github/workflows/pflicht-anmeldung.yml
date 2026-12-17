@@ -1,0 +1,56 @@
+# HeTec Sales – Pflicht-Anmeldung am gemeinsamen Windows-PC (Auftrag Diego, 17.12.2026): Auf Windows-PCs verlangt Microsoft bei jeder Anmeldung
+# E-Mail-Adresse und Passwort neu (prompt=login); eine in Edge/Windows vorhandene Anmeldung (Shop-Konto, Kollege von vorhin) wird nie still übernommen,
+# keine gemerkte Adresse am PC. Tablets und Smartphones unverändert. Kein Datenschritt, keine Datenbankänderung, Entra-Registrierung unverändert.
+#   bereitstellen – tauscht nur die im verschlüsselten Paket genannten Dateien (Abgleich mit dem erwarteten Serverstand, verschlüsselte Sicherung);
+#                   Nachprüfung, bei Fehler automatisch zurück.
+#   zurueck       – gesicherter Dateistand zurück.
+# Programmcode nur verschlüsselt im Repository. Auslöser: Änderung an ops/pflicht-anmeldung/auftrag.txt (erste Zeile = Auftrag).
+name: HeTec-Sales-Pflicht-Anmeldung
+on:
+  push:
+    branches: ['ops/pflicht-anmeldung']
+    paths: ['ops/pflicht-anmeldung/auftrag.txt']
+permissions:
+  contents: write
+concurrency: { group: hetec-sales, cancel-in-progress: false }
+jobs:
+  anmeldung:
+    if: github.repository == 'HeTec-IT/PS-Dashboard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      WB_DIR: ops/pflicht-anmeldung
+    steps:
+      - uses: actions/checkout@v4
+      - name: Auftrag lesen
+        id: a
+        run: |
+          M="$(head -n 1 ops/pflicht-anmeldung/auftrag.txt | tr -d '[:space:]')"
+          case "$M" in analyse|bereitstellen|zurueck) echo "modus=$M" >> "$GITHUB_OUTPUT" ;; *) echo "Unbekannter Auftrag"; exit 1 ;; esac
+      - name: Paket entschlüsseln
+        run: bash ops/pflicht-anmeldung/deploy.sh entschluesseln ${{ steps.a.outputs.modus }} > /dev/null 2>&1
+      - name: Analyse (nur lesend)
+        if: steps.a.outputs.modus == 'analyse'
+        run: bash ops/pflicht-anmeldung/deploy.sh analyse > /dev/null 2>&1
+      - name: Prüfen und sichern
+        if: steps.a.outputs.modus == 'bereitstellen'
+        run: |
+          bash ops/pflicht-anmeldung/deploy.sh pruefen > /dev/null 2>&1
+          git config user.name "hetec-sales-pflicht-anmeldung"; git config user.email "actions@users.noreply.github.com"
+          git add ops/pflicht-anmeldung/sicherung-* 2>/dev/null && git commit -q -m "Pflicht-Anmeldung: Sicherung ${GITHUB_RUN_ID}" && git push -q || true
+      - name: Datenschritt, Austauschen und nachprüfen
+        if: steps.a.outputs.modus != 'analyse'
+        run: bash ops/pflicht-anmeldung/deploy.sh ${{ steps.a.outputs.modus == 'zurueck' && 'zurueck' || 'hochladen' }} > /dev/null 2>&1
+      - name: Status ablegen (ohne Geheimnisse)
+        if: always()
+        run: |
+          rm -rf /tmp/wb
+          test -f ops/pflicht-anmeldung/status.json || echo '{"gesamt":"fehler","schritte":[{"schritt":"status","ergebnis":"fehlt"}]}' > ops/pflicht-anmeldung/status.json
+          git config user.name "hetec-sales-pflicht-anmeldung"; git config user.email "actions@users.noreply.github.com"
+          git add ops/pflicht-anmeldung/status.json
+          git add ops/pflicht-anmeldung/analyse-* 2>/dev/null || true
+          git commit -q -m "Pflicht-Anmeldung: Status ${GITHUB_RUN_ID}" && git pull -q --rebase && git push -q
+          grep -q '"gesamt":"ok"' ops/pflicht-anmeldung/status.json
