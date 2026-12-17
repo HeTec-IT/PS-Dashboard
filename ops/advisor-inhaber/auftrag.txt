@@ -1,2 +1,2 @@
 bereitstellen
-Smart Advisor nur für den Inhaber sichtbar, für die Shops ausgeblendet (Auftrag Diego, 17.12.2026).
+Smart Advisor nur für den Inhaber sichtbar, für die Shops ausgeblendet (Auftrag Diego, 17.12.2026). Lauf 2.
