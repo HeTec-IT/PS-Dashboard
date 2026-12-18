@@ -1,0 +1,56 @@
+# HeTec Sales – Archiv der Region (Auftrag Diego, 18.12.2026): Führungskräfte ab Vertriebsleitung sehen auf der Archiv-Seite, was die Standorte
+# ihrer Region (o2 BW, o2 Bayern, Fachhandel BW, Fachhandel Bayern) in den letzten 24 Stunden archiviert haben – mit Standort, Mitarbeiter, Art und
+# Stand, ohne Rufnummern, unter dem bestehenden Netzwerkschutz. Nur lesen. Berechtigung an der Stufe, nicht an Personen. Keine Datenbankänderung.
+#   bereitstellen – tauscht nur die im verschlüsselten Paket genannten Dateien in zwei Stufen (Abgleich mit dem erwarteten Serverstand,
+#                   verschlüsselte Sicherung); Nachprüfung, bei Fehler automatisch zurück.
+#   zurueck       – gesicherter Dateistand zurück.
+# Programmcode nur verschlüsselt im Repository. Auslöser: Änderung an ops/archiv-region/auftrag.txt (erste Zeile = Auftrag).
+name: HeTec-Sales-Archiv-Region
+on:
+  push:
+    branches: ['ops/archiv-region']
+    paths: ['ops/archiv-region/auftrag.txt']
+permissions:
+  contents: write
+concurrency: { group: hetec-sales, cancel-in-progress: false }
+jobs:
+  archivregion:
+    if: github.repository == 'HeTec-IT/PS-Dashboard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      WB_DIR: ops/archiv-region
+    steps:
+      - uses: actions/checkout@v4
+      - name: Auftrag lesen
+        id: a
+        run: |
+          M="$(head -n 1 ops/archiv-region/auftrag.txt | tr -d '[:space:]')"
+          case "$M" in analyse|bereitstellen|zurueck) echo "modus=$M" >> "$GITHUB_OUTPUT" ;; *) echo "Unbekannter Auftrag"; exit 1 ;; esac
+      - name: Paket entschlüsseln
+        run: bash ops/archiv-region/deploy.sh entschluesseln ${{ steps.a.outputs.modus }} > /dev/null 2>&1
+      - name: Analyse (nur lesend)
+        if: steps.a.outputs.modus == 'analyse'
+        run: bash ops/archiv-region/deploy.sh analyse > /dev/null 2>&1
+      - name: Prüfen und sichern
+        if: steps.a.outputs.modus == 'bereitstellen'
+        run: |
+          bash ops/archiv-region/deploy.sh pruefen > /dev/null 2>&1
+          git config user.name "hetec-sales-archiv-region"; git config user.email "actions@users.noreply.github.com"
+          git add ops/archiv-region/sicherung-* 2>/dev/null && git commit -q -m "Archiv-Region: Sicherung ${GITHUB_RUN_ID}" && git push -q || true
+      - name: Datenschritt, Austauschen und nachprüfen
+        if: steps.a.outputs.modus != 'analyse'
+        run: bash ops/archiv-region/deploy.sh ${{ steps.a.outputs.modus == 'zurueck' && 'zurueck' || 'hochladen' }} > /dev/null 2>&1
+      - name: Status ablegen (ohne Geheimnisse)
+        if: always()
+        run: |
+          rm -rf /tmp/wb
+          test -f ops/archiv-region/status.json || echo '{"gesamt":"fehler","schritte":[{"schritt":"status","ergebnis":"fehlt"}]}' > ops/archiv-region/status.json
+          git config user.name "hetec-sales-archiv-region"; git config user.email "actions@users.noreply.github.com"
+          git add ops/archiv-region/status.json
+          git add ops/archiv-region/analyse-* 2>/dev/null || true
+          git commit -q -m "Archiv-Region: Status ${GITHUB_RUN_ID}" && git pull -q --rebase && git push -q
+          grep -q '"gesamt":"ok"' ops/archiv-region/status.json
