@@ -1,0 +1,58 @@
+# HeTec Sales – Angebots-Screenshot am PC (Auftrag Diego, 21.12.2026): Im Dialog „o2-Vorschlag einlesen“ steht am Windows-PC „Angebots-Screenshot“
+# statt „Angebot fotografieren“/QR-Scanner: Snipping Tool öffnet sich, der Screenshot wird mit STRG + V eingefügt, lokal mit der
+# Smart-Capture-Erkennung gelesen und direkt übernommen – ohne Tablet. Tablets unverändert. Dazu die Korrektur „Smart Capture: weitere
+# Seite hinzufügen“ (Seiten wurden fälschlich als „bereits erfasst“ abgewiesen, Hinweis nicht lesbar).
+# Nur Dateien der Oberfläche. Kein Servercode, keine Datenbankänderung.
+#   bereitstellen – tauscht nur die im verschlüsselten Paket genannten Dateien in zwei Stufen (Abgleich mit dem erwarteten Serverstand,
+#                   verschlüsselte Sicherung); Nachprüfung, bei Fehler automatisch zurück.
+#   zurueck       – gesicherter Dateistand zurück.
+# Programmcode nur verschlüsselt im Repository. Auslöser: Änderung an ops/angebots-screenshot/auftrag.txt (erste Zeile = Auftrag).
+name: HeTec-Sales-Angebots-Screenshot
+on:
+  push:
+    branches: ['ops/angebots-screenshot']
+    paths: ['ops/angebots-screenshot/auftrag.txt']
+permissions:
+  contents: write
+concurrency: { group: hetec-sales, cancel-in-progress: false }
+jobs:
+  angebotsscreenshot:
+    if: github.repository == 'HeTec-IT/PS-Dashboard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      WB_DIR: ops/angebots-screenshot
+    steps:
+      - uses: actions/checkout@v4
+      - name: Auftrag lesen
+        id: a
+        run: |
+          M="$(head -n 1 ops/angebots-screenshot/auftrag.txt | tr -d '[:space:]')"
+          case "$M" in analyse|bereitstellen|zurueck) echo "modus=$M" >> "$GITHUB_OUTPUT" ;; *) echo "Unbekannter Auftrag"; exit 1 ;; esac
+      - name: Paket entschlüsseln
+        run: bash ops/angebots-screenshot/deploy.sh entschluesseln ${{ steps.a.outputs.modus }} > /dev/null 2>&1
+      - name: Analyse (nur lesend)
+        if: steps.a.outputs.modus == 'analyse'
+        run: bash ops/angebots-screenshot/deploy.sh analyse > /dev/null 2>&1
+      - name: Prüfen und sichern
+        if: steps.a.outputs.modus == 'bereitstellen'
+        run: |
+          bash ops/angebots-screenshot/deploy.sh pruefen > /dev/null 2>&1
+          git config user.name "hetec-sales-angebots-screenshot"; git config user.email "actions@users.noreply.github.com"
+          git add ops/angebots-screenshot/sicherung-* 2>/dev/null && git commit -q -m "Angebots-Screenshot: Sicherung ${GITHUB_RUN_ID}" && git push -q || true
+      - name: Datenschritt, Austauschen und nachprüfen
+        if: steps.a.outputs.modus != 'analyse'
+        run: bash ops/angebots-screenshot/deploy.sh ${{ steps.a.outputs.modus == 'zurueck' && 'zurueck' || 'hochladen' }} > /dev/null 2>&1
+      - name: Status ablegen (ohne Geheimnisse)
+        if: always()
+        run: |
+          rm -rf /tmp/wb
+          test -f ops/angebots-screenshot/status.json || echo '{"gesamt":"fehler","schritte":[{"schritt":"status","ergebnis":"fehlt"}]}' > ops/angebots-screenshot/status.json
+          git config user.name "hetec-sales-angebots-screenshot"; git config user.email "actions@users.noreply.github.com"
+          git add ops/angebots-screenshot/status.json
+          git add ops/angebots-screenshot/analyse-* 2>/dev/null || true
+          git commit -q -m "Angebots-Screenshot: Status ${GITHUB_RUN_ID}" && git pull -q --rebase && git push -q
+          grep -q '"gesamt":"ok"' ops/angebots-screenshot/status.json
