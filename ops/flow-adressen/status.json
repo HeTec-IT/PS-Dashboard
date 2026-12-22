@@ -1,6 +1,6 @@
 {
- "lauf": "51001017782",
- "zeit": "2026-12-22T07:32:13Z",
+ "lauf": "51002595566",
+ "zeit": "2026-12-22T07:42:24Z",
  "auftrag": "pruefen",
  "gesamt": "ok",
  "schritte": [
@@ -57,6 +57,22 @@
    "ergebnis": "'archiv_upload' => ['url' => '<adresse>"
   },
   {
+   "schritt": "oeffentlich",
+   "ergebnis": "48 ausgelieferte Dateien geprüft, mit Flow-Adresse: keine"
+  },
+  {
+   "schritt": "schutz",
+   "ergebnis": "_hetec-sales/.htaccess: sperrt jeden Abruf"
+  },
+  {
+   "schritt": "schutz",
+   "ergebnis": "_hetec-sales/config/.htaccess: sperrt jeden Abruf"
+  },
+  {
+   "schritt": "schutz",
+   "ergebnis": ".htaccess: vorhanden, nennt _hetec"
+  },
+  {
    "schritt": "ordner",
    "ergebnis": "fachhandel: 18 Einträge, JSON: build-info.json"
   },
@@ -75,6 +91,10 @@
   {
    "schritt": "abruf",
    "ergebnis": "fachhandel/pixel-geraete.json: HTTP 404, /pixel-geraete.json: HTTP 200"
+  },
+  {
+   "schritt": "abruf-konfiguration",
+   "ergebnis": "direkter Aufruf der Konfigurationsdatei: HTTP 403, Inhalt mit Adresse: nein (0 Zeichen)"
   },
   {
    "schritt": "ergebnis",
