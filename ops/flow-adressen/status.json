@@ -1,6 +1,6 @@
 {
- "lauf": "51000535997",
- "zeit": "2026-12-22T07:29:17Z",
+ "lauf": "51000750495",
+ "zeit": "2026-12-22T07:30:32Z",
  "auftrag": "pruefen",
  "gesamt": "ok",
  "schritte": [
@@ -22,15 +22,11 @@
   },
   {
    "schritt": "konfiguration",
-   "ergebnis": "Ablage o2: bisherige Adresse nicht gefunden"
+   "ergebnis": "config-o2.php: 68f976da×1, 6e4980d3×1, 78ada592×1, 9838c910×1, b2b28ed9×1, c19dac48×1"
   },
   {
    "schritt": "konfiguration",
-   "ergebnis": "Ablage Fachhandel: bisherige Adresse nicht gefunden"
-  },
-  {
-   "schritt": "konfiguration",
-   "ergebnis": "Folgetermin: bisherige Adresse nicht gefunden"
+   "ergebnis": "config-sales-test.php: 6e4980d3×1, 78ada592×1, 9838c910×1, b2b28ed9×1"
   },
   {
    "schritt": "ordner",
