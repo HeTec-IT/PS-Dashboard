@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# HeTec Sales – Shop-Auswahl nach der Anmeldung (Freigabe Diego, 22.12.2026): tauscht genau die Dateien des verschlüsselten Pakets aus.
+# HeTec Sales – Auslieferung geprüfter Änderungen (Shop-Auswahl 22.12.2026, Systemprüfung 22.12.2026): tauscht genau die Dateien des verschlüsselten Pakets aus.
 #   pruefen       – nur lesend: Serverstand = geprüfter Ausgangsstand? Syntax? Anwendung gesund?
 #   bereitstellen – prüfen, verschlüsselt sichern, austauschen (Server zuerst), nachprüfen; bei Fehler automatisch zurück.
 #   zurueck       – letzte Sicherung wieder einspielen.
@@ -63,6 +63,21 @@ def gesund(name, versuche=4):
         if i < versuche - 1: time.sleep(15 * WARTEN)
     art = 'Besucherprüfung des Hosters' if re.search(rb'One moment|wsidchk', t) else 'andere Antwort'
     merke(name, f'Anwendung antwortet nicht wie erwartet: health {s} ({art}), o2 {n}, Fachhandel {k}, zk {z}'); return False
+def kopf(pfad):
+    q = urllib.request.Request(SITE + pfad, headers={'User-Agent': 'HeTec-Betrieb', 'Accept-Encoding': 'gzip'})
+    try:
+        with urllib.request.urlopen(q, timeout=40) as r: return r.status, {a.lower(): b for a, b in r.headers.items()}, len(r.read())
+    except urllib.error.HTTPError as e: return e.code, {a.lower(): b for a, b in e.headers.items()}, 0
+    except Exception: return 0, {}, 0
+def sicherheit():  # nur lesend, nur im Auftrag „pruefen“: Kopfzeilen und nicht öffentliche Pfade (keine Inhalte, keine Zugangsdaten)
+    try:
+        N = ['strict-transport-security', 'content-security-policy', 'x-content-type-options', 'x-frame-options', 'referrer-policy', 'permissions-policy', 'cache-control', 'content-encoding', 'server', 'x-powered-by']
+        for name, pfad in (('kopfzeilen-seite', '/'), ('kopfzeilen-api', '/api/health'), ('kopfzeilen-datei', '/hetec-sales/hs.css')):
+            s, k, n = kopf(pfad); merke(name, f'{s}, {n} Bytes übertragen; ' + '; '.join(f'{x}={k[x][:44]}' if x in k else f'{x}=–' for x in N[:5]))
+            merke(name + '-2', '; '.join(f'{x}={k[x][:44]}' if x in k else f'{x}=–' for x in N[5:]))
+        P = ['/_hetec-live/src/Api.php', '/_hetec-live/bootstrap.php', '/_hetec-sales/config/config-o2.php', '/_hetec-live/sql/', '/.git/HEAD', '/.env', '/api/core.php', '/api/', '/hetec-sales/', '/composer.json']
+        merke('nicht-oeffentlich', ', '.join(f'{x}={kopf(x)[0]}' for x in P))
+    except Exception as e: merke('sicherheit', 'nicht ermittelt (' + type(e).__name__ + ')')
 def zuruecksetzen(alt, dateien):
     for p in reversed(dateien): lade(p, alt[p])
     gut = all(hole(p) == alt[p] for p in dateien); time.sleep(8 * WARTEN); g = gesund('ruecknahme-zustand', 6)
@@ -91,7 +106,7 @@ try:
             open(T + '/s' + e, 'wb').write(neu[p])
             if subprocess.run(['php', '-l', T + '/s.php'] if e == '.php' else ['node', '--check', T + '/s.js'], capture_output=True).returncode: merke('syntax', kurz + ': fehlerhaft – nichts verändert'); ende(False)
     merke('syntax', 'fehlerfrei')
-    if auftrag == 'pruefen': ende(True)
+    if auftrag == 'pruefen': sicherheit(); ende(True)
     schliesse(packe(alt), 'sicherung-' + LAUF); open(HIER + '/sicherung-aktuell.txt', 'w').write('sicherung-' + LAUF + '\n'); merke('sicherung', f'{len(alt)} Dateien verschlüsselt gesichert')
     geaendert = True; stufe = ''
     for z in ziele:

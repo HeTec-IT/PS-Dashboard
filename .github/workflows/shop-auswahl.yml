@@ -1,4 +1,4 @@
-# HeTec Sales – Shop-Auswahl nach der Anmeldung (Freigabe Diego, 22.12.2026). Auslöser: Änderung an ops/shop-auswahl/auftrag.txt (erste Zeile = Auftrag).
+# HeTec Sales – Auslieferung geprüfter Änderungen (Shop-Auswahl und Systemprüfung, Auftrag Diego 22.12.2026). Auslöser: Änderung an ops/shop-auswahl/auftrag.txt (erste Zeile = Auftrag).
 #   pruefen – nur lesend | bereitstellen – sichern, austauschen, nachprüfen, bei Fehler automatisch zurück | zurueck – letzte Sicherung wieder einspielen
 # Programmcode und Sicherung nur verschlüsselt im Repository; keine Datenbank- und keine Konfigurationsänderung.
 name: HeTec-Sales-Shop-Auswahl
