@@ -98,6 +98,14 @@ try:
                   + ', '.join(k for k in ('archiv_upload', 'archiv_api', 'folgetermin_12', 'folgetermin', 'body_key', 'fachhandel') if k in t))
             m = re.search(r"'archiv_upload'[^\n]{0,40}", t) or re.search(r"'archiv_upload'.{0,40}", t, re.S)
             if m: merke('form', re.sub(r'[A-Za-z0-9]{12,}', '…', re.sub(r'\s+', ' ', m[0])))
+        # Fachhandel-Preise: Übertragung meldet seit 16.12. fehlende Zieldateien – woher liest die Live-App die Preise?
+        try:
+            for d in ('fachhandel', '.'):
+                l = sorted(n.rsplit('/', 1)[-1] for n in f.nlst(d)); merke('ordner', f'{d}: {len(l)} Einträge, JSON: ' + (', '.join(n for n in l if n.endswith('.json')) or 'keine'))
+            t = hole(f, 'fachhandel/index.html').decode('utf-8', 'replace')
+            merke('preise-fachhandel', ' | '.join(sorted(set(re.findall(r"[^'\"`\s(]{0,30}(?:-preise|pixel-geraete)\.json", t)))) or 'keine Preisdatei im Quelltext')
+            for n in ('telekom-tv-preise.json', 'pixel-geraete.json'): merke('abruf', f'fachhandel/{n}: HTTP {web("/fachhandel/" + n)[0]}, /{n}: HTTP {web("/" + n)[0]}')
+        except Exception as e: merke('preise-fachhandel', type(e).__name__)
         merke('ergebnis', 'nur gelesen, nichts verändert'); f.quit(); ende(True)
     if fehler: merke('umstellen', 'abgebrochen – nichts verändert'); f.quit(); ende(False)
     aend = {}
