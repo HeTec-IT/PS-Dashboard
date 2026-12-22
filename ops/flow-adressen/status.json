@@ -1,13 +1,9 @@
 {
- "lauf": "51097412580",
- "zeit": "2026-12-22T15:36:07Z",
- "auftrag": "umstellen",
+ "lauf": "51097920897",
+ "zeit": "2026-12-22T15:37:00Z",
+ "auftrag": "volltest",
  "gesamt": "ok",
  "schritte": [
-  {
-   "schritt": "vorher",
-   "ergebnis": "Anwendung gesund"
-  },
   {
    "schritt": "secret",
    "ergebnis": "Ablage o2: FLOW_ARCHIV_UPLOAD gültig (Prüfwert a7cfd611)"
@@ -22,39 +18,27 @@
   },
   {
    "schritt": "konfiguration",
-   "ergebnis": "config-o2.php: 68f976da×1, 6e4980d3×1, 78ada592×1, 9838c910×1, b2b28ed9×1, c19dac48×1"
+   "ergebnis": "config-o2.php: 78ada592×1, b2b28ed9×1, c19dac48×1"
   },
   {
    "schritt": "konfiguration",
    "ergebnis": "config-sales-test.php: 6e4980d3×1, 78ada592×1, 9838c910×1, b2b28ed9×1"
   },
   {
-   "schritt": "leerprobe",
-   "ergebnis": "Ablage o2: neu HTTP 202, bisher HTTP 202 – gleich"
+   "schritt": "konfiguration",
+   "ergebnis": "Ablage Fachhandel: bisherige Adresse nicht gefunden"
   },
   {
-   "schritt": "leerprobe",
-   "ergebnis": "Ablage Fachhandel: neu HTTP 202, bisher HTTP 202 – gleich"
+   "schritt": "volltest",
+   "ergebnis": "Ablage o2: HTTP 202"
   },
   {
-   "schritt": "leerprobe",
-   "ergebnis": "Folgetermin: neu HTTP 422, bisher HTTP 422 – gleich"
+   "schritt": "volltest",
+   "ergebnis": "Ablage Fachhandel: HTTP 202"
   },
   {
-   "schritt": "nachweis",
-   "ergebnis": "Ablage o2: Server nutzt neue Adresse ja"
-  },
-  {
-   "schritt": "nachweis",
-   "ergebnis": "Ablage Fachhandel: Server nutzt neue Adresse ja"
-  },
-  {
-   "schritt": "nachweis",
-   "ergebnis": "Folgetermin: Server nutzt neue Adresse ja"
-  },
-  {
-   "schritt": "umstellen",
-   "ergebnis": "1 Konfigurationsdatei umgestellt, Anwendung gesund"
+   "schritt": "volltest",
+   "ergebnis": "Folgetermin: HTTP 200"
   }
  ]
 }
