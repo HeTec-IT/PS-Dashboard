@@ -1,16 +1,44 @@
 {
- "lauf": "51096661784",
- "zeit": "2026-12-22T15:32:42Z",
+ "lauf": "51097194291",
+ "zeit": "2026-12-22T15:33:54Z",
  "auftrag": "testen",
- "gesamt": "fehler",
+ "gesamt": "ok",
  "schritte": [
   {
-   "schritt": "zustand",
-   "ergebnis": "health HTTP 200 (Besucherprüfung des Hosters), netz HTTP 200"
+   "schritt": "secret",
+   "ergebnis": "Ablage o2: FLOW_ARCHIV_UPLOAD gültig (Prüfwert a7cfd611)"
   },
   {
-   "schritt": "vorher",
-   "ergebnis": "Anwendung antwortet nicht wie erwartet – nichts verändert"
+   "schritt": "secret",
+   "ergebnis": "Ablage Fachhandel: FLOW_FH_ARCHIV_UPLOAD gültig (Prüfwert 31d1298c)"
+  },
+  {
+   "schritt": "secret",
+   "ergebnis": "Folgetermin: FLOW_FOLGETERMIN_12 gültig (Prüfwert 10e6d64b)"
+  },
+  {
+   "schritt": "konfiguration",
+   "ergebnis": "config-o2.php: 68f976da×1, 6e4980d3×1, 78ada592×1, 9838c910×1, b2b28ed9×1, c19dac48×1"
+  },
+  {
+   "schritt": "konfiguration",
+   "ergebnis": "config-sales-test.php: 6e4980d3×1, 78ada592×1, 9838c910×1, b2b28ed9×1"
+  },
+  {
+   "schritt": "leerprobe",
+   "ergebnis": "Ablage o2: neu HTTP 202, bisher HTTP 202 – gleich"
+  },
+  {
+   "schritt": "leerprobe",
+   "ergebnis": "Ablage Fachhandel: neu HTTP 202, bisher HTTP 202 – gleich"
+  },
+  {
+   "schritt": "leerprobe",
+   "ergebnis": "Folgetermin: neu HTTP 422, bisher HTTP 422 – gleich"
+  },
+  {
+   "schritt": "testen",
+   "ergebnis": "nichts verändert"
   }
  ]
 }
