@@ -1,0 +1,58 @@
+name: Fachhandel-Preise aktualisieren
+
+# Nur die zwei Dateien, die im Fachhandel anders sind als bei o2 (Pixel-Empfehlung ohne Preise, MagentaTV mit Vorteilsmonaten).
+# Alle übrigen Preisdateien sind identisch und kommen aus dem Hauptverzeichnis. Bis 22.12.2026 lief das im Repository
+# PS-Dashboard-Telekom; privat gestellte Repositories können sich gegenseitig nicht lesen.
+on:
+  schedule:
+    - cron: '10 12 * * *'   # ca. 13:10 Uhr (Winterzeit), vor der Übertragung um 12:40 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fachhandel-preise
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Browser installieren
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Pixel-Geräte (ohne Preise) lesen
+        id: pixel
+        continue-on-error: true
+        run: node fachhandel-preise/scripts/pixel-geraete.mjs
+      - name: Telekom-TV-Preise lesen
+        id: tv
+        continue-on-error: true
+        run: node fachhandel-preise/scripts/telekom-tv-preise.mjs
+      - name: Speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add fachhandel-preise/pixel-geraete.json fachhandel-preise/telekom-tv-preise.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Fachhandel-Preise aktualisiert"
+          for i in 1 2 3 4 5 6; do
+            git pull --rebase -X theirs -q && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((RANDOM % 12 + 4))
+          done
+          exit 1
+      - name: Ergebnis
+        if: steps.pixel.outcome == 'failure' || steps.tv.outcome == 'failure'
+        run: |
+          echo "::error::Mindestens eine Quelle war nicht lesbar – dort bleiben die bisherigen Werte"
+          exit 1

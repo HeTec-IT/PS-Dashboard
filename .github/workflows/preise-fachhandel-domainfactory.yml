@@ -1,11 +1,11 @@
 name: Fachhandel-Preise nach DomainFactory
 
-# Pencil Selling Fachhandel (HeTec Sales, Geschäftsbereich Fachhandel): überträgt NUR geprüfte Preisdateien des unveränderten
-# Repositorys PS-Dashboard-Telekom (main) in die Fachhandel-Verzeichnisse. Eigene Quelle und eigene Ziele – die o2-Preise
+# Pencil Selling Fachhandel (HeTec Sales, Geschäftsbereich Fachhandel): überträgt NUR geprüfte Preisdateien dieses Repositorys in die
+# Fachhandel-Verzeichnisse (gemeinsame Preise aus dem Hauptverzeichnis, abweichende aus fachhandel-preise/). Eigene Ziele – die o2-Preise
 # (Workflow „Preise nach DomainFactory“, Ziele /sales-test und /) werden nie berührt. Fehlende Ziele werden übersprungen.
 on:
   schedule:
-    - cron: '40 12 * * *'   # nach den Preis-Workflows von PS-Dashboard-Telekom (11:05–11:58 UTC)
+    - cron: '40 12 * * *'   # nach den Preis-Workflows (11:05–11:58 UTC) und „Fachhandel-Preise aktualisieren“ (12:10 UTC)
     - cron: '50 4 * * *'    # nach „TV-Preise aktualisieren“ (04:17 UTC)
   workflow_dispatch:
 
@@ -25,10 +25,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: HeTec-IT/PS-Dashboard-Telekom
           ref: main
-          path: fh
           persist-credentials: false
+      - name: Fachhandel-Preise zusammenstellen
+        run: |
+          mkdir fh
+          cp disney-preise.json kabel-preise.json netflix-preise.json tv-preise.json vodafone-tv-preise.json fh/
+          cp fachhandel-preise/pixel-geraete.json fachhandel-preise/telekom-tv-preise.json fh/
       - name: Dateien prüfen (gültiges JSON, Preise enthalten)
         working-directory: fh
         run: |
@@ -59,13 +62,15 @@ jobs:
           ftpc() { lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -e "$OPTS; $1; bye" "ftp://$HOST:21"; }
           for z in $DF_ZIELE; do
             p="${z%/}"; d="${p:-/}"
-            # Nur Dateien ersetzen, die im Ziel bereits existieren (im Live-Verzeichnis keine neuen Dateien, keine App-Dateien)
+            # Nur Preisdateien, nie App-Dateien
             vorhanden=" $(ftpc "cls -1 $d" 2>/dev/null | sed 's#.*/##' | tr '\n' ' ') "
             # Fachhandel-Verzeichnis noch nicht veröffentlicht (z. B. Produktiv vor FACHHANDEL_LIVE): überspringen, nichts anlegen
             if ! echo "$vorhanden" | grep -q "index.html"; then echo "### $d noch nicht vorhanden – übersprungen" >> "$GITHUB_STEP_SUMMARY"; continue; fi
             CMDS=""; LISTE=""
             for f in *-preise.json pixel-geraete.json; do
-              if echo "$vorhanden" | grep -q " $f "; then CMDS="$CMDS put $f -o $f.tmp; rm -f $f; mv $f.tmp $f;"; LISTE="$LISTE $f"; else echo "::warning::$d$( [ "$d" = / ] || echo /)$f fehlt im Ziel – nicht angelegt"; fi
+              if echo "$vorhanden" | grep -q " $f "; then CMDS="$CMDS put $f -o $f.tmp; rm -f $f; mv $f.tmp $f;"; LISTE="$LISTE $f"
+              # Live-Verzeichnis Fachhandel: seit 16.12.2026 fehlten dort alle Preisdateien (HTTP 404) – die sieben bekannten Dateien wieder anlegen
+              elif [ "$d" = "/fachhandel" ]; then CMDS="$CMDS put $f -o $f.tmp; mv $f.tmp $f;"; LISTE="$LISTE $f"; else echo "::warning::$d$( [ "$d" = / ] || echo /)$f fehlt im Ziel – nicht angelegt"; fi
             done
             [ -n "$CMDS" ] || { echo "::error::Keine Preisdateien in $d gefunden – nichts übertragen"; exit 1; }
             if ftpc "cd $d; $CMDS" > /tmp/out.txt 2>&1; then echo "### Preise übertragen nach $d:$LISTE" >> "$GITHUB_STEP_SUMMARY"
