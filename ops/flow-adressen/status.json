@@ -1,6 +1,6 @@
 {
- "lauf": "51000750495",
- "zeit": "2026-12-22T07:30:32Z",
+ "lauf": "51001017782",
+ "zeit": "2026-12-22T07:32:13Z",
  "auftrag": "pruefen",
  "gesamt": "ok",
  "schritte": [
@@ -55,6 +55,26 @@
   {
    "schritt": "form",
    "ergebnis": "'archiv_upload' => ['url' => '<adresse>"
+  },
+  {
+   "schritt": "ordner",
+   "ergebnis": "fachhandel: 18 Einträge, JSON: build-info.json"
+  },
+  {
+   "schritt": "ordner",
+   "ergebnis": ".: 54 Einträge, JSON: admin.manifest.json, build-info.json, disney-preise.json, fachhandel.manifest.json, kabel-preise.json, netflix-preise.json, pixel-geraete.json, rollout.json, telekom-tv-preise.json, tv-preise.json, vodafone-tv-preise.json"
+  },
+  {
+   "schritt": "preise-fachhandel",
+   "ergebnis": "disney-preise.json | kabel-preise.json | netflix-preise.json | pixel-geraete.json | telekom-tv-preise.json | tv-preise.json | vodafone-tv-preise.json"
+  },
+  {
+   "schritt": "abruf",
+   "ergebnis": "fachhandel/telekom-tv-preise.json: HTTP 404, /telekom-tv-preise.json: HTTP 200"
+  },
+  {
+   "schritt": "abruf",
+   "ergebnis": "fachhandel/pixel-geraete.json: HTTP 404, /pixel-geraete.json: HTTP 200"
   },
   {
    "schritt": "ergebnis",
