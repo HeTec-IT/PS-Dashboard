@@ -1,9 +1,13 @@
 {
- "lauf": "51096244050",
- "zeit": "2026-12-22T15:30:23Z",
+ "lauf": "51096661784",
+ "zeit": "2026-12-22T15:32:42Z",
  "auftrag": "testen",
  "gesamt": "fehler",
  "schritte": [
+  {
+   "schritt": "zustand",
+   "ergebnis": "health HTTP 200 (Besucherprüfung des Hosters), netz HTTP 200"
+  },
   {
    "schritt": "vorher",
    "ergebnis": "Anwendung antwortet nicht wie erwartet – nichts verändert"
