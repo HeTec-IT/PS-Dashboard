@@ -1,0 +1,57 @@
+# HeTec Sales – Vertragsabschluss: Name und Rufnummer sind Pflicht (Auftrag Diego, 22.12.2026). Nach der Unterschrift verlangt ein Fenster beide
+# Angaben; schon Getipptes ist vorbelegt. Parken: Name Pflicht, Rufnummer wird wie bisher nachgetragen. Der Name geht in den Suchindex, damit
+# Verträge über den Namen auffindbar sind. Dateinamen, Betreff, unterschriebenes PDF, Archivierung und Angebote unverändert.
+# Nur die beiden Pencil-Selling-Seiten. Kein Servercode, keine Datenbankänderung.
+#   bereitstellen – tauscht nur die im verschlüsselten Paket genannten Dateien in zwei Stufen (Abgleich mit dem erwarteten Serverstand,
+#                   verschlüsselte Sicherung); Nachprüfung, bei Fehler automatisch zurück.
+#   zurueck       – gesicherter Dateistand zurück.
+# Programmcode nur verschlüsselt im Repository. Auslöser: Änderung an ops/name-pflicht/auftrag.txt (erste Zeile = Auftrag).
+name: HeTec-Sales-Name-Pflicht
+on:
+  push:
+    branches: ['ops/name-pflicht']
+    paths: ['ops/name-pflicht/auftrag.txt']
+permissions:
+  contents: write
+concurrency: { group: hetec-sales, cancel-in-progress: false }
+jobs:
+  namepflicht:
+    if: github.repository == 'HeTec-IT/PS-Dashboard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      WB_DIR: ops/name-pflicht
+    steps:
+      - uses: actions/checkout@v4
+      - name: Auftrag lesen
+        id: a
+        run: |
+          M="$(head -n 1 ops/name-pflicht/auftrag.txt | tr -d '[:space:]')"
+          case "$M" in analyse|bereitstellen|zurueck) echo "modus=$M" >> "$GITHUB_OUTPUT" ;; *) echo "Unbekannter Auftrag"; exit 1 ;; esac
+      - name: Paket entschlüsseln
+        run: bash ops/name-pflicht/deploy.sh entschluesseln ${{ steps.a.outputs.modus }} > /dev/null 2>&1
+      - name: Analyse (nur lesend)
+        if: steps.a.outputs.modus == 'analyse'
+        run: bash ops/name-pflicht/deploy.sh analyse > /dev/null 2>&1
+      - name: Prüfen und sichern
+        if: steps.a.outputs.modus == 'bereitstellen'
+        run: |
+          bash ops/name-pflicht/deploy.sh pruefen > /dev/null 2>&1
+          git config user.name "hetec-sales-name-pflicht"; git config user.email "actions@users.noreply.github.com"
+          git add ops/name-pflicht/sicherung-* 2>/dev/null && git commit -q -m "Name-Pflicht: Sicherung ${GITHUB_RUN_ID}" && git push -q || true
+      - name: Datenschritt, Austauschen und nachprüfen
+        if: steps.a.outputs.modus != 'analyse'
+        run: bash ops/name-pflicht/deploy.sh ${{ steps.a.outputs.modus == 'zurueck' && 'zurueck' || 'hochladen' }} > /dev/null 2>&1
+      - name: Status ablegen (ohne Geheimnisse)
+        if: always()
+        run: |
+          rm -rf /tmp/wb
+          test -f ops/name-pflicht/status.json || echo '{"gesamt":"fehler","schritte":[{"schritt":"status","ergebnis":"fehlt"}]}' > ops/name-pflicht/status.json
+          git config user.name "hetec-sales-name-pflicht"; git config user.email "actions@users.noreply.github.com"
+          git add ops/name-pflicht/status.json
+          git add ops/name-pflicht/analyse-* 2>/dev/null || true
+          git commit -q -m "Name-Pflicht: Status ${GITHUB_RUN_ID}" && git pull -q --rebase && git push -q
+          grep -q '"gesamt":"ok"' ops/name-pflicht/status.json
