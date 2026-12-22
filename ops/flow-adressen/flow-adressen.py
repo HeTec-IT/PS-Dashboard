@@ -88,7 +88,17 @@ try:
         if any(z.values()): dateien[n] = t; merke('konfiguration', f'{n}: ' + ', '.join(f'{a[:8]}×{c}' for a, c in sorted(z.items()) if c))
     for sec, a, name in FLOWS:
         if not gefunden[a]: merke('konfiguration', f'{name}: bisherige Adresse nicht gefunden')
-    if auftrag == 'pruefen': merke('ergebnis', 'nur gelesen, nichts verändert'); f.quit(); ende(True)
+    if auftrag == 'pruefen':
+        # Diagnose ohne Inhalte: Dateinamen, Zeichenzahl und Anzahl der Kennungen in beliebiger Schreibweise
+        merke('ordner', ORDNER + ': ' + (', '.join(namen) or 'keine PHP-Datei'))
+        for n in namen:
+            t = hole(f, f'{ORDNER}/{n}').decode('utf-8', 'replace')
+            merke('diagnose', f"{n}: {len(t)} Zeichen, Flow-Kennungen " + (', '.join(f'{a[:8]}×{t.lower().count(a.replace("-", "")) + t.lower().count(a)}' for a in sorted(ALT) if a in t.lower() or a.replace('-', '') in t.lower()) or 'keine')
+                  + f", powerplatform×{t.count('powerplatform')}, sig×{t.count('sig=')}, workflows×{t.count('workflows')}, base64_decode×{t.count('base64_decode')}, require×{len(re.findall(r'(?:require|include)', t))}, Flow-Namen: "
+                  + ', '.join(k for k in ('archiv_upload', 'archiv_api', 'folgetermin_12', 'folgetermin', 'body_key', 'fachhandel') if k in t))
+            m = re.search(r"'archiv_upload'[^\n]{0,40}", t) or re.search(r"'archiv_upload'.{0,40}", t, re.S)
+            if m: merke('form', re.sub(r'[A-Za-z0-9]{12,}', '…', re.sub(r'\s+', ' ', m[0])))
+        merke('ergebnis', 'nur gelesen, nichts verändert'); f.quit(); ende(True)
     if fehler: merke('umstellen', 'abgebrochen – nichts verändert'); f.quit(); ende(False)
     aend = {}
     for n, t in dateien.items():
