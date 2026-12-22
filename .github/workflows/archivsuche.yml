@@ -1,0 +1,57 @@
+# HeTec Sales – Archivsuche (Auftrag Diego, 22.12.2026): Kunden werden auch mit Tippfehlern und in anderer Schreibweise gefunden (Müller, Mueller,
+# Miller), mit Vor- oder Nachname allein und auch dann, wenn nur der Nachname gespeichert ist. Genaue Treffer zuerst, ähnliche Namen getrennt.
+# Bei sehr häufigen Namen erscheinen die neuesten Kunden zuerst. Neue Archivnamen verlieren keine Sonderbuchstaben mehr (José, Yıldız).
+# Berechtigungen, Datenbankstruktur, Archivierung und Flows unverändert; Suchschlüssel vorhandener Einträge ergänzt der Kontroll-Lauf selbst.
+#   bereitstellen – tauscht nur die im verschlüsselten Paket genannten Dateien in zwei Stufen (Abgleich mit dem erwarteten Serverstand,
+#                   verschlüsselte Sicherung); Nachprüfung, bei Fehler automatisch zurück.
+#   zurueck       – gesicherter Dateistand zurück.
+# Programmcode nur verschlüsselt im Repository. Auslöser: Änderung an ops/archivsuche/auftrag.txt (erste Zeile = Auftrag).
+name: HeTec-Sales-Archivsuche
+on:
+  push:
+    branches: ['ops/archivsuche']
+    paths: ['ops/archivsuche/auftrag.txt']
+permissions:
+  contents: write
+concurrency: { group: hetec-sales, cancel-in-progress: false }
+jobs:
+  archivsuche:
+    if: github.repository == 'HeTec-IT/PS-Dashboard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      WB_DIR: ops/archivsuche
+    steps:
+      - uses: actions/checkout@v4
+      - name: Auftrag lesen
+        id: a
+        run: |
+          M="$(head -n 1 ops/archivsuche/auftrag.txt | tr -d '[:space:]')"
+          case "$M" in analyse|bereitstellen|zurueck) echo "modus=$M" >> "$GITHUB_OUTPUT" ;; *) echo "Unbekannter Auftrag"; exit 1 ;; esac
+      - name: Paket entschlüsseln
+        run: bash ops/archivsuche/deploy.sh entschluesseln ${{ steps.a.outputs.modus }} > /dev/null 2>&1
+      - name: Analyse (nur lesend)
+        if: steps.a.outputs.modus == 'analyse'
+        run: bash ops/archivsuche/deploy.sh analyse > /dev/null 2>&1
+      - name: Prüfen und sichern
+        if: steps.a.outputs.modus == 'bereitstellen'
+        run: |
+          bash ops/archivsuche/deploy.sh pruefen > /dev/null 2>&1
+          git config user.name "hetec-sales-archivsuche"; git config user.email "actions@users.noreply.github.com"
+          git add ops/archivsuche/sicherung-* 2>/dev/null && git commit -q -m "Archivsuche: Sicherung ${GITHUB_RUN_ID}" && git push -q || true
+      - name: Datenschritt, Austauschen und nachprüfen
+        if: steps.a.outputs.modus != 'analyse'
+        run: bash ops/archivsuche/deploy.sh ${{ steps.a.outputs.modus == 'zurueck' && 'zurueck' || 'hochladen' }} > /dev/null 2>&1
+      - name: Status ablegen (ohne Geheimnisse)
+        if: always()
+        run: |
+          rm -rf /tmp/wb
+          test -f ops/archivsuche/status.json || echo '{"gesamt":"fehler","schritte":[{"schritt":"status","ergebnis":"fehlt"}]}' > ops/archivsuche/status.json
+          git config user.name "hetec-sales-archivsuche"; git config user.email "actions@users.noreply.github.com"
+          git add ops/archivsuche/status.json
+          git add ops/archivsuche/analyse-* 2>/dev/null || true
+          git commit -q -m "Archivsuche: Status ${GITHUB_RUN_ID}" && git pull -q --rebase && git push -q
+          grep -q '"gesamt":"ok"' ops/archivsuche/status.json
