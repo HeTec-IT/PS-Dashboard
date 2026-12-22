@@ -1,7 +1,7 @@
 {
- "lauf": "51197450984",
- "zeit": "2026-12-22T23:26:46Z",
- "auftrag": "pruefen",
+ "lauf": "51197679836",
+ "zeit": "2026-12-22T23:29:14Z",
+ "auftrag": "bereitstellen",
  "gesamt": "ok",
  "schritte": [
   {
@@ -25,32 +25,24 @@
    "ergebnis": "fehlerfrei"
   },
   {
-   "schritt": "kopfzeilen-seite",
-   "ergebnis": "200, 1611353 Bytes übertragen; strict-transport-security=max-age=31536000; content-security-policy=object-src 'none'; base-uri 'self'; frame-an; x-content-type-options=nosniff; x-frame-options=SAMEORIGIN; referrer-policy=strict-origin-when-cross-origin"
+   "schritt": "sicherung",
+   "ergebnis": "2 Dateien verschlüsselt gesichert"
   },
   {
-   "schritt": "kopfzeilen-seite-2",
-   "ergebnis": "permissions-policy=geolocation=(), microphone=(), camera=(self); cache-control=no-cache; content-encoding=gzip; server=Apache; x-powered-by=–"
+   "schritt": "austausch",
+   "ergebnis": "2 Dateien ausgetauscht"
   },
   {
-   "schritt": "kopfzeilen-api",
-   "ergebnis": "200, 11 Bytes übertragen; strict-transport-security=max-age=31536000; content-security-policy=object-src 'none'; base-uri 'self'; frame-an; x-content-type-options=nosniff; x-frame-options=SAMEORIGIN; referrer-policy=strict-origin-when-cross-origin"
+   "schritt": "nachpruefung",
+   "ergebnis": "alle Dateien stimmen, Website liefert sie aus"
   },
   {
-   "schritt": "kopfzeilen-api-2",
-   "ergebnis": "permissions-policy=geolocation=(), microphone=(), camera=(self); cache-control=no-store; content-encoding=–; server=Apache; x-powered-by=–"
+   "schritt": "nachher",
+   "ergebnis": "Anwendung gesund"
   },
   {
-   "schritt": "kopfzeilen-datei",
-   "ergebnis": "200, 35676 Bytes übertragen; strict-transport-security=max-age=31536000; content-security-policy=object-src 'none'; base-uri 'self'; frame-an; x-content-type-options=nosniff; x-frame-options=SAMEORIGIN; referrer-policy=strict-origin-when-cross-origin"
-  },
-  {
-   "schritt": "kopfzeilen-datei-2",
-   "ergebnis": "permissions-policy=geolocation=(), microphone=(), camera=(self); cache-control=no-cache; content-encoding=gzip; server=Apache; x-powered-by=–"
-  },
-  {
-   "schritt": "nicht-oeffentlich",
-   "ergebnis": "/_hetec-live/src/Api.php=403, /_hetec-live/bootstrap.php=403, /_hetec-sales/config/config-o2.php=403, /_hetec-live/sql/=403, /.git/HEAD=403, /.env=403, /api/core.php=403, /api/=404, /hetec-sales/=403, /composer.json=404"
+   "schritt": "nachher-2",
+   "ergebnis": "Anwendung gesund"
   }
  ]
 }
