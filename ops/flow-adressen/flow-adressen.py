@@ -98,6 +98,23 @@ try:
                   + ', '.join(k for k in ('archiv_upload', 'archiv_api', 'folgetermin_12', 'folgetermin', 'body_key', 'fachhandel') if k in t))
             m = re.search(r"'archiv_upload'[^\n]{0,40}", t) or re.search(r"'archiv_upload'.{0,40}", t, re.S)
             if m: merke('form', re.sub(r'[A-Za-z0-9]{12,}', '…', re.sub(r'\s+', ' ', m[0])))
+        # Liefert die Website irgendwo eine Flow-Adresse aus? (alle Seiten/Skripte der Live-Ordner lesen, nur zählen)
+        muster = re.compile(r'[?&](?:amp;)?sig=[A-Za-z0-9%_\-]{20,}|/workflows/[0-9a-f]{32}/', re.I); geprueft = 0; treffer = []
+        for d in ('', 'hetec-sales', 'fachhandel', 'fachhandel/hetec-sales', 'admin'):
+            try: l = f.nlst(d or '.')
+            except ftplib.Error: continue
+            for n in l:
+                n = n.rsplit('/', 1)[-1]
+                if not re.search(r'\.(html?|m?js|json|webmanifest|css)$', n, re.I): continue
+                try: t = hole(f, (d + '/' if d else '') + n).decode('utf-8', 'replace')
+                except ftplib.Error: continue
+                geprueft += 1
+                if muster.search(t): treffer.append((d + '/' if d else '') + n)
+        merke('oeffentlich', f'{geprueft} ausgelieferte Dateien geprüft, mit Flow-Adresse: ' + (', '.join(treffer) or 'keine'))
+        for n in ('_hetec-sales/.htaccess', '_hetec-sales/config/.htaccess', '.htaccess'):
+            try:
+                t = hole(f, n).decode('utf-8', 'replace'); merke('schutz', n + ': ' + ('sperrt jeden Abruf' if re.search(r'Require all denied|Deny from all', t, re.I) and n != '.htaccess' else 'vorhanden' + (', nennt _hetec' if '_hetec' in t else '')))
+            except ftplib.Error: merke('schutz', n + ': nicht vorhanden')
         # Fachhandel-Preise: Übertragung meldet seit 16.12. fehlende Zieldateien – woher liest die Live-App die Preise?
         try:
             for d in ('fachhandel', '.'):
@@ -106,6 +123,7 @@ try:
             merke('preise-fachhandel', ' | '.join(sorted(set(re.findall(r"[^'\"`\s(]{0,30}(?:-preise|pixel-geraete)\.json", t)))) or 'keine Preisdatei im Quelltext')
             for n in ('telekom-tv-preise.json', 'pixel-geraete.json'): merke('abruf', f'fachhandel/{n}: HTTP {web("/fachhandel/" + n)[0]}, /{n}: HTTP {web("/" + n)[0]}')
         except Exception as e: merke('preise-fachhandel', type(e).__name__)
+        st, t = web('/_hetec-sales/config/config-o2.php'); merke('abruf-konfiguration', f'direkter Aufruf der Konfigurationsdatei: HTTP {st}, Inhalt mit Adresse: ' + ('JA' if 'powerplatform' in t or 'sig=' in t else 'nein') + f' ({len(t)} Zeichen)')
         merke('ergebnis', 'nur gelesen, nichts verändert'); f.quit(); ende(True)
     if fehler: merke('umstellen', 'abgebrochen – nichts verändert'); f.quit(); ende(False)
     aend = {}
