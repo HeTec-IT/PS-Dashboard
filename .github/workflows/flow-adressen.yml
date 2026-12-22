@@ -1,0 +1,35 @@
+# HeTec Sales – neue Power-Automate-Adressen (Auftrag Diego, 22.12.2026): ersetzt in der Serverkonfiguration ausschließlich die Adressen
+# der drei weiter genutzten bisherigen Flows. Neue Adressen kommen nur aus den Repository-Secrets, stehen nie im Repository oder Protokoll.
+#   pruefen   – NUR LESEND: wo stehen die bisherigen Adressen, sind die Secrets gültig?
+#   umstellen – Adressen ersetzen, Nachprüfung, bei Fehler automatisch zurück.
+# Auslöser: Änderung an ops/flow-adressen/auftrag.txt (erste Zeile = Auftrag).
+name: HeTec-Sales-Flow-Adressen
+on:
+  push:
+    branches: ['ops/flow-adressen']
+    paths: ['ops/flow-adressen/auftrag.txt']
+permissions:
+  contents: write
+concurrency: { group: hetec-sales, cancel-in-progress: false }
+jobs:
+  flowadressen:
+    if: github.repository == 'HeTec-IT/PS-Dashboard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      FLOW_ARCHIV_UPLOAD: ${{ secrets.FLOW_ARCHIV_UPLOAD }}
+      FLOW_FH_ARCHIV_UPLOAD: ${{ secrets.FLOW_FH_ARCHIV_UPLOAD }}
+      FLOW_FOLGETERMIN_12: ${{ secrets.FLOW_FOLGETERMIN_12 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ausführen (Ergebnis nur in status.json, ohne Adressen)
+        run: python3 -I ops/flow-adressen/flow-adressen.py > /dev/null 2>&1 || true
+      - name: Status ablegen
+        if: always()
+        run: |
+          test -f ops/flow-adressen/status.json || echo '{"gesamt":"fehler","schritte":[{"schritt":"status","ergebnis":"fehlt"}]}' > ops/flow-adressen/status.json
+          git config user.name "hetec-sales-flow-adressen"; git config user.email "actions@users.noreply.github.com"
+          git add ops/flow-adressen/status.json && git commit -q -m "Flow-Adressen: Status ${GITHUB_RUN_ID}" && git pull -q --rebase && git push -q
+          grep -q '"gesamt": "ok"' ops/flow-adressen/status.json
