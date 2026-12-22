@@ -1,0 +1,40 @@
+{
+ "lauf": "51000322396",
+ "zeit": "2026-12-22T07:27:50Z",
+ "auftrag": "pruefen",
+ "gesamt": "ok",
+ "schritte": [
+  {
+   "schritt": "vorher",
+   "ergebnis": "Anwendung gesund"
+  },
+  {
+   "schritt": "secret",
+   "ergebnis": "Ablage o2: FLOW_ARCHIV_UPLOAD ist leer"
+  },
+  {
+   "schritt": "secret",
+   "ergebnis": "Ablage Fachhandel: FLOW_FH_ARCHIV_UPLOAD ist leer"
+  },
+  {
+   "schritt": "secret",
+   "ergebnis": "Folgetermin: FLOW_FOLGETERMIN_12 ist leer"
+  },
+  {
+   "schritt": "konfiguration",
+   "ergebnis": "Ablage o2: bisherige Adresse nicht gefunden"
+  },
+  {
+   "schritt": "konfiguration",
+   "ergebnis": "Ablage Fachhandel: bisherige Adresse nicht gefunden"
+  },
+  {
+   "schritt": "konfiguration",
+   "ergebnis": "Folgetermin: bisherige Adresse nicht gefunden"
+  },
+  {
+   "schritt": "ergebnis",
+   "ergebnis": "nur gelesen, nichts verändert"
+  }
+ ]
+}
