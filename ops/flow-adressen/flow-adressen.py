@@ -103,8 +103,10 @@ def text(a): return f'HTTP {a[0]}' + (f' ({a[1]})' if a[1] else '')
 auftrag = open(os.path.join(HIER, 'auftrag.txt'), encoding='utf-8').readline().strip()
 if auftrag not in ('pruefen', 'testen', 'umstellen', 'volltest'): merke('auftrag', 'unbekannt'); ende(False)
 try:
-    if not gesund(): merke('vorher', 'Anwendung antwortet nicht wie erwartet – nichts verändert'); ende(False)
-    merke('vorher', 'Anwendung gesund')
+    # Die Website selbst wird nur für „umstellen“ (Schutz vor/nach der Änderung) und „pruefen“ gebraucht; Flow-Tests laufen direkt gegen Power Automate.
+    if auftrag in ('umstellen', 'pruefen'):
+        if not gesund(): merke('vorher', 'Anwendung antwortet nicht wie erwartet – nichts verändert'); ende(False)
+        merke('vorher', 'Anwendung gesund')
     neu = {}; fehler = False
     for sec, alt, name in FLOWS:
         u = U(sec, '').strip()
