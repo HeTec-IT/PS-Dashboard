@@ -1,7 +1,7 @@
 {
- "lauf": "51145079096",
- "zeit": "2026-12-22T19:11:03Z",
- "auftrag": "bereitstellen",
+ "lauf": "51145939817",
+ "zeit": "2026-12-22T19:14:17Z",
+ "auftrag": "pruefen",
  "gesamt": "fehler",
  "schritte": [
   {
@@ -10,71 +10,11 @@
   },
   {
    "schritt": "vorher",
-   "ergebnis": "Anwendung gesund"
+   "ergebnis": "Anwendung antwortet nicht wie erwartet: health 200 (Besucherprüfung des Hosters), o2 200, Fachhandel 200, zk 200"
   },
   {
-   "schritt": "bestand",
-   "ergebnis": "Module/Revision.php: entspricht dem geprüften Ausgangsstand"
-  },
-  {
-   "schritt": "bestand",
-   "ergebnis": "ps-stats.js: entspricht dem geprüften Ausgangsstand"
-  },
-  {
-   "schritt": "bestand",
-   "ergebnis": "fachhandel/ps-stats.js: entspricht dem geprüften Ausgangsstand"
-  },
-  {
-   "schritt": "bestand",
-   "ergebnis": "hetec-sales/hs-erweiterung.js: entspricht dem geprüften Ausgangsstand"
-  },
-  {
-   "schritt": "bestand",
-   "ergebnis": "fachhandel/hetec-sales/hs-erweiterung.js: entspricht dem geprüften Ausgangsstand"
-  },
-  {
-   "schritt": "bestand",
-   "ergebnis": "hetec-sales/shell.js: entspricht dem geprüften Ausgangsstand"
-  },
-  {
-   "schritt": "bestand",
-   "ergebnis": "fachhandel/hetec-sales/shell.js: entspricht dem geprüften Ausgangsstand"
-  },
-  {
-   "schritt": "bestand",
-   "ergebnis": "hetec-sales/hs.css: entspricht dem geprüften Ausgangsstand"
-  },
-  {
-   "schritt": "bestand",
-   "ergebnis": "fachhandel/hetec-sales/hs.css: entspricht dem geprüften Ausgangsstand"
-  },
-  {
-   "schritt": "bestand",
-   "ergebnis": "index.html: entspricht dem geprüften Ausgangsstand"
-  },
-  {
-   "schritt": "bestand",
-   "ergebnis": "fachhandel/index.html: entspricht dem geprüften Ausgangsstand"
-  },
-  {
-   "schritt": "syntax",
-   "ergebnis": "fehlerfrei"
-  },
-  {
-   "schritt": "sicherung",
-   "ergebnis": "11 Dateien verschlüsselt gesichert"
-  },
-  {
-   "schritt": "nach-server",
-   "ergebnis": "Anwendung gesund"
-  },
-  {
-   "schritt": "fehler",
-   "ergebnis": "ValueError"
-  },
-  {
-   "schritt": "ruecknahme",
-   "ergebnis": "FEHLGESCHLAGEN (ValueError) – bitte sofort prüfen"
+   "schritt": "ergebnis",
+   "ergebnis": "nichts verändert"
   }
  ]
 }
