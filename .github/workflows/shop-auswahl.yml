@@ -1,0 +1,31 @@
+# HeTec Sales – Shop-Auswahl nach der Anmeldung (Freigabe Diego, 22.12.2026). Auslöser: Änderung an ops/shop-auswahl/auftrag.txt (erste Zeile = Auftrag).
+#   pruefen – nur lesend | bereitstellen – sichern, austauschen, nachprüfen, bei Fehler automatisch zurück | zurueck – letzte Sicherung wieder einspielen
+# Programmcode und Sicherung nur verschlüsselt im Repository; keine Datenbank- und keine Konfigurationsänderung.
+name: HeTec-Sales-Shop-Auswahl
+on:
+  push:
+    branches: ['ops/shop-auswahl']
+    paths: ['ops/shop-auswahl/auftrag.txt']
+permissions:
+  contents: write
+concurrency: { group: hetec-sales, cancel-in-progress: false }
+jobs:
+  shopauswahl:
+    if: github.repository == 'HeTec-IT/PS-Dashboard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ausführen (Ergebnis nur in status.json)
+        run: python3 -I ops/shop-auswahl/bereitstellen.py > /dev/null 2>&1 || true
+      - name: Status und verschlüsselte Sicherung ablegen
+        if: always()
+        run: |
+          test -f ops/shop-auswahl/status.json || echo '{"gesamt": "fehler", "schritte": []}' > ops/shop-auswahl/status.json
+          git config user.name "hetec-sales-shop-auswahl"; git config user.email "actions@users.noreply.github.com"
+          git add ops/shop-auswahl && git commit -q -m "Shop-Auswahl: Status ${GITHUB_RUN_ID}" && git pull -q --rebase && git push -q
+          grep -q '"gesamt": "ok"' ops/shop-auswahl/status.json
