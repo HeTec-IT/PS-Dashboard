@@ -1,0 +1,40 @@
+{
+ "lauf": "51116375924",
+ "zeit": "2026-12-22T16:58:21Z",
+ "auftrag": "pruefen",
+ "gesamt": "ok",
+ "schritte": [
+  {
+   "schritt": "paket",
+   "ergebnis": "entschlüsselt, 5 Dateien"
+  },
+  {
+   "schritt": "vorher",
+   "ergebnis": "Anwendung gesund"
+  },
+  {
+   "schritt": "bestand",
+   "ergebnis": "Module/Platform.php: entspricht dem geprüften Ausgangsstand"
+  },
+  {
+   "schritt": "bestand",
+   "ergebnis": "hetec-sales/hs.css: entspricht dem geprüften Ausgangsstand"
+  },
+  {
+   "schritt": "bestand",
+   "ergebnis": "fachhandel/hetec-sales/hs.css: entspricht dem geprüften Ausgangsstand"
+  },
+  {
+   "schritt": "bestand",
+   "ergebnis": "hetec-sales/shell.js: entspricht dem geprüften Ausgangsstand"
+  },
+  {
+   "schritt": "bestand",
+   "ergebnis": "fachhandel/hetec-sales/shell.js: entspricht dem geprüften Ausgangsstand"
+  },
+  {
+   "schritt": "syntax",
+   "ergebnis": "fehlerfrei"
+  }
+ ]
+}
