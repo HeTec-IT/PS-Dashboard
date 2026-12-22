@@ -1,104 +1,12 @@
 {
- "lauf": "51002595566",
- "zeit": "2026-12-22T07:42:24Z",
- "auftrag": "pruefen",
- "gesamt": "ok",
+ "lauf": "51096244050",
+ "zeit": "2026-12-22T15:30:23Z",
+ "auftrag": "testen",
+ "gesamt": "fehler",
  "schritte": [
   {
    "schritt": "vorher",
-   "ergebnis": "Anwendung gesund"
-  },
-  {
-   "schritt": "secret",
-   "ergebnis": "Ablage o2: FLOW_ARCHIV_UPLOAD ist leer"
-  },
-  {
-   "schritt": "secret",
-   "ergebnis": "Ablage Fachhandel: FLOW_FH_ARCHIV_UPLOAD ist leer"
-  },
-  {
-   "schritt": "secret",
-   "ergebnis": "Folgetermin: FLOW_FOLGETERMIN_12 ist leer"
-  },
-  {
-   "schritt": "konfiguration",
-   "ergebnis": "config-o2.php: 68f976da×1, 6e4980d3×1, 78ada592×1, 9838c910×1, b2b28ed9×1, c19dac48×1"
-  },
-  {
-   "schritt": "konfiguration",
-   "ergebnis": "config-sales-test.php: 6e4980d3×1, 78ada592×1, 9838c910×1, b2b28ed9×1"
-  },
-  {
-   "schritt": "ordner",
-   "ergebnis": "_hetec-sales/config: config-demo.php, config-o2.php, config-sales-auto-test.php, config-sales-test.php"
-  },
-  {
-   "schritt": "diagnose",
-   "ergebnis": "config-demo.php: 7874 Zeichen, Flow-Kennungen keine, powerplatform×0, sig×0, workflows×0, base64_decode×0, require×0, Flow-Namen: fachhandel"
-  },
-  {
-   "schritt": "diagnose",
-   "ergebnis": "config-o2.php: 5940 Zeichen, Flow-Kennungen 68f976da×1, 6e4980d3×1, 78ada592×1, 9838c910×1, b2b28ed9×1, c19dac48×1, powerplatform×6, sig×6, workflows×6, base64_decode×0, require×1, Flow-Namen: archiv_upload, archiv_api, folgetermin_12, folgetermin, body_key, fachhandel"
-  },
-  {
-   "schritt": "form",
-   "ergebnis": "'archiv_upload' => ['url' => '<adresse>"
-  },
-  {
-   "schritt": "diagnose",
-   "ergebnis": "config-sales-auto-test.php: 8737 Zeichen, Flow-Kennungen keine, powerplatform×0, sig×0, workflows×0, base64_decode×0, require×0, Flow-Namen: archiv_api, fachhandel"
-  },
-  {
-   "schritt": "diagnose",
-   "ergebnis": "config-sales-test.php: 11001 Zeichen, Flow-Kennungen 6e4980d3×1, 78ada592×1, 9838c910×1, b2b28ed9×1, powerplatform×4, sig×4, workflows×4, base64_decode×0, require×1, Flow-Namen: archiv_upload, archiv_api, folgetermin_12, folgetermin, fachhandel"
-  },
-  {
-   "schritt": "form",
-   "ergebnis": "'archiv_upload' => ['url' => '<adresse>"
-  },
-  {
-   "schritt": "oeffentlich",
-   "ergebnis": "48 ausgelieferte Dateien geprüft, mit Flow-Adresse: keine"
-  },
-  {
-   "schritt": "schutz",
-   "ergebnis": "_hetec-sales/.htaccess: sperrt jeden Abruf"
-  },
-  {
-   "schritt": "schutz",
-   "ergebnis": "_hetec-sales/config/.htaccess: sperrt jeden Abruf"
-  },
-  {
-   "schritt": "schutz",
-   "ergebnis": ".htaccess: vorhanden, nennt _hetec"
-  },
-  {
-   "schritt": "ordner",
-   "ergebnis": "fachhandel: 18 Einträge, JSON: build-info.json"
-  },
-  {
-   "schritt": "ordner",
-   "ergebnis": ".: 54 Einträge, JSON: admin.manifest.json, build-info.json, disney-preise.json, fachhandel.manifest.json, kabel-preise.json, netflix-preise.json, pixel-geraete.json, rollout.json, telekom-tv-preise.json, tv-preise.json, vodafone-tv-preise.json"
-  },
-  {
-   "schritt": "preise-fachhandel",
-   "ergebnis": "disney-preise.json | kabel-preise.json | netflix-preise.json | pixel-geraete.json | telekom-tv-preise.json | tv-preise.json | vodafone-tv-preise.json"
-  },
-  {
-   "schritt": "abruf",
-   "ergebnis": "fachhandel/telekom-tv-preise.json: HTTP 404, /telekom-tv-preise.json: HTTP 200"
-  },
-  {
-   "schritt": "abruf",
-   "ergebnis": "fachhandel/pixel-geraete.json: HTTP 404, /pixel-geraete.json: HTTP 200"
-  },
-  {
-   "schritt": "abruf-konfiguration",
-   "ergebnis": "direkter Aufruf der Konfigurationsdatei: HTTP 403, Inhalt mit Adresse: nein (0 Zeichen)"
-  },
-  {
-   "schritt": "ergebnis",
-   "ergebnis": "nur gelesen, nichts verändert"
+   "ergebnis": "Anwendung antwortet nicht wie erwartet – nichts verändert"
   }
  ]
 }
