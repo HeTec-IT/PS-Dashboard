@@ -1,6 +1,6 @@
 {
- "lauf": "51000322396",
- "zeit": "2026-12-22T07:27:50Z",
+ "lauf": "51000535997",
+ "zeit": "2026-12-22T07:29:17Z",
  "auftrag": "pruefen",
  "gesamt": "ok",
  "schritte": [
@@ -31,6 +31,34 @@
   {
    "schritt": "konfiguration",
    "ergebnis": "Folgetermin: bisherige Adresse nicht gefunden"
+  },
+  {
+   "schritt": "ordner",
+   "ergebnis": "_hetec-sales/config: config-demo.php, config-o2.php, config-sales-auto-test.php, config-sales-test.php"
+  },
+  {
+   "schritt": "diagnose",
+   "ergebnis": "config-demo.php: 7874 Zeichen, Flow-Kennungen keine, powerplatform×0, sig×0, workflows×0, base64_decode×0, require×0, Flow-Namen: fachhandel"
+  },
+  {
+   "schritt": "diagnose",
+   "ergebnis": "config-o2.php: 5940 Zeichen, Flow-Kennungen 68f976da×1, 6e4980d3×1, 78ada592×1, 9838c910×1, b2b28ed9×1, c19dac48×1, powerplatform×6, sig×6, workflows×6, base64_decode×0, require×1, Flow-Namen: archiv_upload, archiv_api, folgetermin_12, folgetermin, body_key, fachhandel"
+  },
+  {
+   "schritt": "form",
+   "ergebnis": "'archiv_upload' => ['url' => '<adresse>"
+  },
+  {
+   "schritt": "diagnose",
+   "ergebnis": "config-sales-auto-test.php: 8737 Zeichen, Flow-Kennungen keine, powerplatform×0, sig×0, workflows×0, base64_decode×0, require×0, Flow-Namen: archiv_api, fachhandel"
+  },
+  {
+   "schritt": "diagnose",
+   "ergebnis": "config-sales-test.php: 11001 Zeichen, Flow-Kennungen 6e4980d3×1, 78ada592×1, 9838c910×1, b2b28ed9×1, powerplatform×4, sig×4, workflows×4, base64_decode×0, require×1, Flow-Namen: archiv_upload, archiv_api, folgetermin_12, folgetermin, fachhandel"
+  },
+  {
+   "schritt": "form",
+   "ergebnis": "'archiv_upload' => ['url' => '<adresse>"
   },
   {
    "schritt": "ergebnis",
