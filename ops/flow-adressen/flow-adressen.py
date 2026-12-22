@@ -63,8 +63,9 @@ def gesund():
     for _ in range(3):
         s, t = web(f'/api/health?p={time.time()}'); n, _t = web(f'/api/platform/o2/netz?p={time.time()}')
         if s == 200 and re.sub(r'\s', '', t) == '{"ok":true}' and n == 401: return True
-        time.sleep(min(8, WARTEN))
-    return False
+        time.sleep(min(20, WARTEN))
+    seite = 'Besucherprüfung des Hosters' if re.search(r'One moment|wsidchk', t) else 'HTML-Seite' if '<' in t[:200] else 'Text' if t else 'leer'
+    merke('zustand', f'health HTTP {s} ({seite}), netz HTTP {n}'); return False
 
 # ── Flow-Prüfungen ───────────────────────────────────────────────────────────────────────────────
 HEUTE = datetime.now(timezone.utc).strftime('%Y-%m-%d'); LAUF = re.sub(r'\D', '', U('GITHUB_RUN_ID', '0'))[-6:] or '0'
