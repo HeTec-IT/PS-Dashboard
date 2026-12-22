@@ -1,7 +1,9 @@
 # HeTec Sales – neue Power-Automate-Adressen (Auftrag Diego, 22.12.2026): ersetzt in der Serverkonfiguration ausschließlich die Adressen
 # der drei weiter genutzten bisherigen Flows. Neue Adressen kommen nur aus den Repository-Secrets, stehen nie im Repository oder Protokoll.
 #   pruefen   – NUR LESEND: wo stehen die bisherigen Adressen, sind die Secrets gültig?
+#   testen    – neue und bisherige Flows mit Leerproben vergleichen (falscher Schlüssel / unbekannter Shop: legt nichts an).
 #   umstellen – Adressen ersetzen, Nachprüfung, bei Fehler automatisch zurück.
+#   volltest  – je Flow ein echter Durchlauf mit gekennzeichneten Testdaten.
 # Auslöser: Änderung an ops/flow-adressen/auftrag.txt (erste Zeile = Auftrag).
 name: HeTec-Sales-Flow-Adressen
 on:

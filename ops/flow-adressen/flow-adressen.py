@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Ersetzt in _hetec-sales/config/*.php nur die Adressen der drei weiter genutzten bisherigen Flows. Keine Adresse, kein Schlüssel in Ausgabe/Status.
-import ftplib, hashlib, io, json, os, re, ssl, subprocess, sys, tempfile, time, urllib.error, urllib.request
+import base64, ftplib, hashlib, io, json, os, re, ssl, subprocess, sys, tempfile, time, urllib.error, urllib.request
 from datetime import datetime, timezone
 U = os.environ.get
 HOST, PORT = U('FA_HOST', 'sxb1plzcpnl508182.prod.sxb1.secureserver.net'), int(U('FA_PORT', '21'))
@@ -66,8 +66,41 @@ def gesund():
         time.sleep(min(8, WARTEN))
     return False
 
+# ── Flow-Prüfungen ───────────────────────────────────────────────────────────────────────────────
+HEUTE = datetime.now(timezone.utc).strftime('%Y-%m-%d'); LAUF = re.sub(r'\D', '', U('GITHUB_RUN_ID', '0'))[-6:] or '0'
+def rufe(url, daten):  # -> (HTTP-Status, Fehlerkennung des Dienstes oder '')
+    if U('FA_FLOWBASIS'): url = re.sub(r'^https://[^/]+', U('FA_FLOWBASIS'), url)
+    q = urllib.request.Request(url, data=json.dumps(daten).encode(), headers={'Content-Type': 'text/plain;charset=UTF-8', 'User-Agent': 'HeTec-Betrieb'}, method='POST')
+    try:
+        with urllib.request.urlopen(q, timeout=110) as a: return a.status, ''
+    except urllib.error.HTTPError as e:
+        try: k = json.loads(e.read(4000).decode('utf-8', 'replace')).get('error'); k = k.get('code', '') if isinstance(k, dict) else ''
+        except Exception: k = ''
+        return e.code, re.sub(r'[^A-Za-z]', '', str(k))[:50]
+    except Exception as e: return 0, type(e).__name__
+def leerprobe(name, url):  # legt nichts an: Ablage mit falschem Schlüssel, Folgetermin mit unbekanntem Shop
+    if name == 'Folgetermin': return rufe(url, {'shop': 'TEST-Unbekannt', 'agent': 'TEST', 'kunde': 'TEST Flow-Pruefung', 'email': '', 'datum': HEUTE, 'zeit': '23:30'})
+    return rufe(url, {'key': 'pruefung-ohne-gueltigen-schluessel', 'type': 'angebot', 'dsl': 'nein', 'agent': 'TEST', 'shop': 'TEST-Unbekannt', 'date': HEUTE, 'ts': HEUTE + 'T00:00:00.000Z',
+                      'archiveFileName': 'TEST.pdf', 'archiveSubject': 'TEST', 'pdfBase64': 'VEVTVA=='})
+def pdf(text):
+    o = [b'<</Type/Catalog/Pages 2 0 R>>', b'<</Type/Pages/Kids[3 0 R]/Count 1>>', b'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>']
+    c = b'BT /F1 18 Tf 60 760 Td (' + text.encode('ascii') + b') Tj ET'
+    o += [b'<</Length %d>>stream\n' % len(c) + c + b'\nendstream', b'<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>']
+    b = b'%PDF-1.4\n'; pos = []
+    for i, x in enumerate(o, 1): pos.append(len(b)); b += b'%d 0 obj\n' % i + x + b'\nendobj\n'
+    x = len(b); b += b'xref\n0 6\n0000000000 65535 f \n' + b''.join(b'%010d 00000 n \n' % q for q in pos)
+    return b + b'trailer<</Size 6/Root 1 0 R>>\nstartxref\n%d\n%%%%EOF\n' % x
+def volltest(name, url, schluessel):  # echter Durchlauf mit klar gekennzeichneten Testdaten
+    if name == 'Folgetermin':  # wie der Knopf „Testtermin senden“ der App; heute 23:30, damit keine Erinnerung ausgelöst wird, ohne E-Mail-Adresse
+        return rufe(url, {'shop': 'Aalen', 'agent': 'TEST (Flow-Prüfung)', 'kunde': 'TESTTERMIN – bitte löschen', 'email': '', 'datum': HEUTE, 'zeit': '23:30'})
+    k = 'TEST-Flowpruefung--' + LAUF; datei = f'PENCIL_{k}_Test_Angebot_{HEUTE}.pdf' if name == 'Ablage o2' else f'PENCIL_Test_Angebot_{HEUTE}_{k}.pdf'
+    inhalt = pdf('TEST - Flow-Pruefung ' + ('o2' if name == 'Ablage o2' else 'Fachhandel') + ' - bitte loeschen')
+    return rufe(url, {'key': schluessel, 'type': 'angebot', 'dsl': 'nein', 'agent': 'TEST', 'shop': 'Test', 'date': HEUTE, 'ts': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z'),
+                      'archiveFileName': datei, 'archiveSubject': f'PENCIL|angebot|{HEUTE}|TEST', 'pdfBase64': base64.b64encode(inhalt).decode()})
+def text(a): return f'HTTP {a[0]}' + (f' ({a[1]})' if a[1] else '')
+
 auftrag = open(os.path.join(HIER, 'auftrag.txt'), encoding='utf-8').readline().strip()
-if auftrag not in ('pruefen', 'umstellen'): merke('auftrag', 'unbekannt'); ende(False)
+if auftrag not in ('pruefen', 'testen', 'umstellen', 'volltest'): merke('auftrag', 'unbekannt'); ende(False)
 try:
     if not gesund(): merke('vorher', 'Anwendung antwortet nicht wie erwartet – nichts verändert'); ende(False)
     merke('vorher', 'Anwendung gesund')
@@ -88,6 +121,29 @@ try:
         if any(z.values()): dateien[n] = t; merke('konfiguration', f'{n}: ' + ', '.join(f'{a[:8]}×{c}' for a, c in sorted(z.items()) if c))
     for sec, a, name in FLOWS:
         if not gefunden[a]: merke('konfiguration', f'{name}: bisherige Adresse nicht gefunden')
+    live = dateien.get('config-o2.php', '')
+    if auftrag == 'volltest':  # Adressen und Schlüssel so nehmen, wie der Server sie benutzt
+        gut = True
+        for sec, a, name in FLOWS:
+            u = neu.get(a); i = live.find(u) if u else -1
+            if i < 0 or live.count(u) != 1: merke('volltest', f'{name}: neue Adresse steht nicht (eindeutig) in der Serverkonfiguration'); gut = False; continue
+            m = re.search(r"'body_key'\s*=>\s*'([^']+)'", live[i + len(u):i + len(u) + 200])
+            if name != 'Folgetermin' and not m: merke('volltest', f'{name}: Schlüssel nicht gefunden'); gut = False; continue
+            e = volltest(name, u, m[1] if m else ''); ok = e[0] == (200 if name == 'Folgetermin' else 202) or e[0] == 200; gut &= ok
+            merke('volltest', f'{name}: {text(e)}' + ('' if ok else ' – NICHT wie erwartet'))
+        f.quit(); ende(gut)
+    def leerproben(zeige_alt):  # neue Flows müssen genauso antworten wie die bisherigen
+        gut = True; alte = {}
+        for sec, a, name in FLOWS:
+            m = rx(a).search(live); alte[name] = leerprobe(name, m[0]) if m and zeige_alt else None
+        for sec, a, name in FLOWS:
+            e = leerprobe(name, neu[a]); v = alte[name]
+            ok = (e == v) if v else (e[0] in ((202,) if name != 'Folgetermin' else (400, 404, 422, 503)) and not e[1]); gut &= ok and not (e[0] in (0, 401) or e[1])
+            merke('leerprobe', f'{name}: neu {text(e)}' + (f', bisher {text(v)}' if v else '') + (' – gleich' if v and e == v else '' if ok else ' – ABWEICHUNG'))
+        return gut
+    if auftrag == 'testen':
+        if fehler: merke('testen', 'abgebrochen – Secrets unvollständig'); f.quit(); ende(False)
+        g = leerproben(True); merke('testen', 'nichts verändert'); f.quit(); ende(g)
     if auftrag == 'pruefen':
         # Diagnose ohne Inhalte: Dateinamen, Zeichenzahl und Anzahl der Kennungen in beliebiger Schreibweise
         merke('ordner', ORDNER + ': ' + (', '.join(namen) or 'keine PHP-Datei'))
@@ -126,6 +182,10 @@ try:
         st, t = web('/_hetec-sales/config/config-o2.php'); merke('abruf-konfiguration', f'direkter Aufruf der Konfigurationsdatei: HTTP {st}, Inhalt mit Adresse: ' + ('JA' if 'powerplatform' in t or 'sig=' in t else 'nein') + f' ({len(t)} Zeichen)')
         merke('ergebnis', 'nur gelesen, nichts verändert'); f.quit(); ende(True)
     if fehler: merke('umstellen', 'abgebrochen – nichts verändert'); f.quit(); ende(False)
+    if not any(rx(a).search(live) for _, a, _ in FLOWS): merke('umstellen', 'nichts zu ändern'); f.quit(); ende(True)
+    f.quit()
+    if not leerproben(True): merke('umstellen', 'abgebrochen – mindestens ein neuer Flow antwortet anders als der bisherige, nichts verändert'); ende(False)
+    f = verbinde()
     aend = {}
     for n, t in dateien.items():
         if n != 'config-o2.php': continue  # nur Produktiv; die alten Testumgebungen bekommen keine neuen Adressen
@@ -147,6 +207,8 @@ try:
     except Exception as e: zurueck('Hochladen fehlgeschlagen: ' + type(e).__name__)
     f.quit(); time.sleep(WARTEN)
     if not gesund(): zurueck('Anwendung antwortet nach der Umstellung nicht wie erwartet')
-    merke('umstellen', f'{len(aend)} Konfigurationsdatei(en) umgestellt, Anwendung gesund'); ende(True)
+    f = verbinde(); t = hole(f, f'{ORDNER}/config-o2.php').decode('utf-8', 'surrogateescape'); f.quit()
+    for sec, a, name in FLOWS: merke('nachweis', f'{name}: Server nutzt neue Adresse ' + ('ja' if t.count(neu[a]) == 1 and not rx(a).search(t) else 'NEIN'))
+    merke('umstellen', f'{len(aend)} Konfigurationsdatei umgestellt, Anwendung gesund'); ende(all(t.count(neu[a]) == 1 and not rx(a).search(t) for _, a, _ in FLOWS))
 except SystemExit: raise
 except Exception as e: merke('fehler', type(e).__name__); ende(False)
