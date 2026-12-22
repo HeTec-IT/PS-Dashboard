@@ -41,7 +41,7 @@ def hole(p):
             if i == 2: raise
             time.sleep(3 * WARTEN); FT[0] = verbinde()
 def lade(p, b):  # erst Zwischenname, prüfen, dann umbenennen – nie ein halb geschriebener Stand
-    ordner, n = p.rsplit('/', 1); tmp = f'{ordner}/.{n}.sa-{LAUF}'
+    ordner, n = p.rsplit('/', 1) if '/' in p else ('', p); tmp = (ordner + '/' if ordner else '') + f'.{n}.sa-{LAUF}'  # auch Dateien im Hauptordner (index.html, ps-stats.js)
     for i in range(3):
         try:
             FT[0].storbinary('STOR ' + tmp, io.BytesIO(b))
