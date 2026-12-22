@@ -1,0 +1,55 @@
+# HeTec Sales – Überschrift der Anmeldeseite (Wunsch Diego, 22.12.2026): „HeTec Sales“ statt „Pencil Selling“ in o2 und Fachhandel.
+# Nur der Text der Überschrift. Microsoft-Anmeldung, Servercode und Datenbank bleiben unverändert.
+#   bereitstellen – tauscht nur die im verschlüsselten Paket genannten Dateien in zwei Stufen (Abgleich mit dem erwarteten Serverstand,
+#                   verschlüsselte Sicherung); Nachprüfung, bei Fehler automatisch zurück.
+#   zurueck       – gesicherter Dateistand zurück.
+# Programmcode nur verschlüsselt im Repository. Auslöser: Änderung an ops/anmeldetitel/auftrag.txt (erste Zeile = Auftrag).
+name: HeTec-Sales-Anmeldetitel
+on:
+  push:
+    branches: ['ops/anmeldetitel']
+    paths: ['ops/anmeldetitel/auftrag.txt']
+permissions:
+  contents: write
+concurrency: { group: hetec-sales, cancel-in-progress: false }
+jobs:
+  anmeldetitel:
+    if: github.repository == 'HeTec-IT/PS-Dashboard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      WB_DIR: ops/anmeldetitel
+    steps:
+      - uses: actions/checkout@v4
+      - name: Auftrag lesen
+        id: a
+        run: |
+          M="$(head -n 1 ops/anmeldetitel/auftrag.txt | tr -d '[:space:]')"
+          case "$M" in analyse|bereitstellen|zurueck) echo "modus=$M" >> "$GITHUB_OUTPUT" ;; *) echo "Unbekannter Auftrag"; exit 1 ;; esac
+      - name: Paket entschlüsseln
+        run: bash ops/anmeldetitel/deploy.sh entschluesseln ${{ steps.a.outputs.modus }} > /dev/null 2>&1
+      - name: Analyse (nur lesend)
+        if: steps.a.outputs.modus == 'analyse'
+        run: bash ops/anmeldetitel/deploy.sh analyse > /dev/null 2>&1
+      - name: Prüfen und sichern
+        if: steps.a.outputs.modus == 'bereitstellen'
+        run: |
+          bash ops/anmeldetitel/deploy.sh pruefen > /dev/null 2>&1
+          git config user.name "hetec-sales-anmeldetitel"; git config user.email "actions@users.noreply.github.com"
+          git add ops/anmeldetitel/sicherung-* 2>/dev/null && git commit -q -m "Anmeldetitel: Sicherung ${GITHUB_RUN_ID}" && git push -q || true
+      - name: Datenschritt, Austauschen und nachprüfen
+        if: steps.a.outputs.modus != 'analyse'
+        run: bash ops/anmeldetitel/deploy.sh ${{ steps.a.outputs.modus == 'zurueck' && 'zurueck' || 'hochladen' }} > /dev/null 2>&1
+      - name: Status ablegen (ohne Geheimnisse)
+        if: always()
+        run: |
+          rm -rf /tmp/wb
+          test -f ops/anmeldetitel/status.json || echo '{"gesamt":"fehler","schritte":[{"schritt":"status","ergebnis":"fehlt"}]}' > ops/anmeldetitel/status.json
+          git config user.name "hetec-sales-anmeldetitel"; git config user.email "actions@users.noreply.github.com"
+          git add ops/anmeldetitel/status.json
+          git add ops/anmeldetitel/analyse-* 2>/dev/null || true
+          git commit -q -m "Anmeldetitel: Status ${GITHUB_RUN_ID}" && git pull -q --rebase && git push -q
+          grep -q '"gesamt":"ok"' ops/anmeldetitel/status.json
