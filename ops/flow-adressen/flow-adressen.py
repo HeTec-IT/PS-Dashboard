@@ -19,7 +19,7 @@ def ende(ok):
     json.dump({'lauf': U('GITHUB_RUN_ID', 'lokal'), 'zeit': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'auftrag': auftrag,
                'gesamt': 'ok' if ok else 'fehler', 'schritte': schritte}, open(os.path.join(HIER, 'status.json'), 'w'), ensure_ascii=False, indent=1)
     sys.exit(0 if ok else 1)
-def rx(kennung): return re.compile(r'https://[^\s\'"<>\\]*/workflows/' + re.escape(kennung) + r'/[^\s\'"<>\\]*', re.I)
+def rx(kennung): return re.compile(r'https://[^\s\'"<>\\]*/workflows/' + kennung.replace('-', '-?') + r'/[^\s\'"<>\\]*', re.I)
 def kennung(url):
     m = re.search(r'/workflows/([0-9a-f-]{32,36})/', url, re.I); return m[1].lower() if m else ''
 def gueltig(url):
@@ -102,6 +102,7 @@ try:
     if fehler: merke('umstellen', 'abgebrochen – nichts verändert'); f.quit(); ende(False)
     aend = {}
     for n, t in dateien.items():
+        if n != 'config-o2.php': continue  # nur Produktiv; die alten Testumgebungen bekommen keine neuen Adressen
         x = t
         for a, u in neu.items(): x = rx(a).sub(lambda m, u=u: u, x)
         if x == t: continue
